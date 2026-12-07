@@ -1,0 +1,17 @@
+{
+  "kept": 6,
+  "by_language_and_split": {
+    "python/dev": 4,
+    "python/final": 2
+  },
+  "rejections": {
+    "python/no_successful_run": 2,
+    "python/no_test_command": 10,
+    "python/no_workflows": 1,
+    "python/non_ubuntu_runner": 4,
+    "python/uses_secrets": 4,
+    "python/uses_services": 1
+  },
+  "api_calls": 158,
+  "cache_hits": 0
+}

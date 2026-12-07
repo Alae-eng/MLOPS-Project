@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://github.com/0xRadikal/Free-Telegram-Proxy",
+    "commit": "c89affc07b64536b86c2d11e970f8ceca2a66aa9",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "0xRadikal/Free-Telegram-Proxy",
+    "default_branch": "main",
+    "stars": 289
+  },
+  {
+    "url": "https://github.com/BerriAI/moyai",
+    "commit": "f625e490d90129f9bcb3985fd5f9a1f79d27c254",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/aws-quickstart.yml",
+    "full_name": "BerriAI/moyai",
+    "default_branch": "main",
+    "stars": 362
+  },
+  {
+    "url": "https://github.com/can4hou6joeng4/boss-agent-cli",
+    "commit": "1d7b0d9382c6adddb399b95bdaaf1592037913d5",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "can4hou6joeng4/boss-agent-cli",
+    "default_branch": "master",
+    "stars": 2343
+  },
+  {
+    "url": "https://github.com/henriquesebastiao/downtify",
+    "commit": "7162b43de18bb7a48e7505629a81228d99cb0a78",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/codspeed.yml",
+    "full_name": "henriquesebastiao/downtify",
+    "default_branch": "main",
+    "stars": 1307
+  },
+  {
+    "url": "https://github.com/jlbadano/ig-mcp",
+    "commit": "0386c20bd1b3fb65acb6b3a1992073538a991f3e",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "jlbadano/ig-mcp",
+    "default_branch": "main",
+    "stars": 211
+  },
+  {
+    "url": "https://github.com/tenpy/tenpy",
+    "commit": "3d848b9191c0b62b80f75ba93cbac20596195d15",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/pytest.yml",
+    "full_name": "tenpy/tenpy",
+    "default_branch": "main",
+    "stars": 505
+  }
+]
