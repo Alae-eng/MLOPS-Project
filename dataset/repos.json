@@ -7,56 +7,506 @@
     "original_workflow": ".github/workflows/ci.yml",
     "full_name": "0xRadikal/Free-Telegram-Proxy",
     "default_branch": "main",
-    "stars": 289
+    "stars": 290
   },
   {
-    "url": "https://github.com/BerriAI/moyai",
-    "commit": "f625e490d90129f9bcb3985fd5f9a1f79d27c254",
+    "url": "https://github.com/51bodila/quant-trading-math",
+    "commit": "19e52378e8ac499bd833d51c35bb6efbadf4315c",
     "language": "python",
     "split": "final",
-    "original_workflow": ".github/workflows/aws-quickstart.yml",
-    "full_name": "BerriAI/moyai",
+    "original_workflow": ".github/workflows/tests.yml",
+    "full_name": "51bodila/quant-trading-math",
     "default_branch": "main",
-    "stars": 362
+    "stars": 2543
   },
   {
-    "url": "https://github.com/can4hou6joeng4/boss-agent-cli",
-    "commit": "1d7b0d9382c6adddb399b95bdaaf1592037913d5",
-    "language": "python",
-    "split": "dev",
-    "original_workflow": ".github/workflows/ci.yml",
-    "full_name": "can4hou6joeng4/boss-agent-cli",
-    "default_branch": "master",
-    "stars": 2343
-  },
-  {
-    "url": "https://github.com/henriquesebastiao/downtify",
-    "commit": "7162b43de18bb7a48e7505629a81228d99cb0a78",
-    "language": "python",
-    "split": "dev",
-    "original_workflow": ".github/workflows/codspeed.yml",
-    "full_name": "henriquesebastiao/downtify",
-    "default_branch": "main",
-    "stars": 1307
-  },
-  {
-    "url": "https://github.com/jlbadano/ig-mcp",
-    "commit": "0386c20bd1b3fb65acb6b3a1992073538a991f3e",
+    "url": "https://github.com/AaronL725/grok-register",
+    "commit": "229ea20e3a9104f130335d42a2b48a8a27721ec4",
     "language": "python",
     "split": "final",
-    "original_workflow": ".github/workflows/ci.yml",
-    "full_name": "jlbadano/ig-mcp",
+    "original_workflow": ".github/workflows/tests.yml",
+    "full_name": "AaronL725/grok-register",
     "default_branch": "main",
-    "stars": 211
+    "stars": 2477
   },
   {
-    "url": "https://github.com/tenpy/tenpy",
-    "commit": "3d848b9191c0b62b80f75ba93cbac20596195d15",
+    "url": "https://github.com/Akkudoktor-EOS/EOS",
+    "commit": "b22e0e0b6e95a1d77d1b01b327baa3391b1bbeff",
     "language": "python",
-    "split": "dev",
+    "split": "final",
     "original_workflow": ".github/workflows/pytest.yml",
-    "full_name": "tenpy/tenpy",
+    "full_name": "Akkudoktor-EOS/EOS",
     "default_branch": "main",
-    "stars": 505
+    "stars": 1773
+  },
+  {
+    "url": "https://github.com/Chain-Love/chain-love",
+    "commit": "2228747da1acda5f4f0658a78181536b7fcd2a2b",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/link-check-tests.yaml",
+    "full_name": "Chain-Love/chain-love",
+    "default_branch": "main",
+    "stars": 355
+  },
+  {
+    "url": "https://github.com/Comfy-Org/comfy-cli",
+    "commit": "9d93025475b4085fc9bbe8454e8271f08908ca46",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/adr-validation.yml",
+    "full_name": "Comfy-Org/comfy-cli",
+    "default_branch": "main",
+    "stars": 1077
+  },
+  {
+    "url": "https://github.com/HA-Pulse/home-assistant-global-health-score",
+    "commit": "2902aa8da6578396d17c71918b4b36b0f64cd5a6",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "HA-Pulse/home-assistant-global-health-score",
+    "default_branch": "main",
+    "stars": 550
+  },
+  {
+    "url": "https://github.com/InferMatrixLab/InferRSI",
+    "commit": "9997413276db9afbaf47267fdb11216db6b070cf",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/ci-merge.yml",
+    "full_name": "InferMatrixLab/InferRSI",
+    "default_branch": "main",
+    "stars": 273
+  },
+  {
+    "url": "https://github.com/PyThaiNLP/pythainlp",
+    "commit": "67234512d73205a05f9074dfd153f9538258a43d",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/corpus.yml",
+    "full_name": "PyThaiNLP/pythainlp",
+    "default_branch": "main",
+    "stars": 1177
+  },
+  {
+    "url": "https://github.com/Sagargupta16/awesome-mcp-servers",
+    "commit": "4a5166931d65a7b360daf3502b052a59b573d5af",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/lint.yml",
+    "full_name": "Sagargupta16/awesome-mcp-servers",
+    "default_branch": "main",
+    "stars": 428
+  },
+  {
+    "url": "https://github.com/Sarthzk/internship-tracker",
+    "commit": "3c7b33a98cac9ab127c42e8ebca77034a128aef3",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/tests.yml",
+    "full_name": "Sarthzk/internship-tracker",
+    "default_branch": "main",
+    "stars": 200
+  },
+  {
+    "url": "https://github.com/ScrappyCocco/HowLongToBeat-PythonAPI",
+    "commit": "08b6472b23f92045ab295d4e17a0f235ee4582e4",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/python-test-pr.yml",
+    "full_name": "ScrappyCocco/HowLongToBeat-PythonAPI",
+    "default_branch": "master",
+    "stars": 152
+  },
+  {
+    "url": "https://github.com/SemiAnalysisAI/InferenceX",
+    "commit": "32da29d820e322e142c192a939f5c26b949e2888",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "SemiAnalysisAI/InferenceX",
+    "default_branch": "main",
+    "stars": 2171
+  },
+  {
+    "url": "https://github.com/Senpi-ai/senpi-skills",
+    "commit": "2ebb87538def1c5866086f0ddafab3e2709cbb9e",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/tests.yml",
+    "full_name": "Senpi-ai/senpi-skills",
+    "default_branch": "main",
+    "stars": 150
+  },
+  {
+    "url": "https://github.com/Vinay-Umrethe/heretic",
+    "commit": "0abca192def13803e003a9f40a4349c6796bd16e",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "Vinay-Umrethe/heretic",
+    "default_branch": "master",
+    "stars": 967
+  },
+  {
+    "url": "https://github.com/astral-sh/python-build-standalone",
+    "commit": "5d2891e2794974592251109ae3b3cd5dad819d23",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/check.yml",
+    "full_name": "astral-sh/python-build-standalone",
+    "default_branch": "main",
+    "stars": 4603
+  },
+  {
+    "url": "https://github.com/bashu/django-spurl",
+    "commit": "7afb109a9f71f1881108acfca6ebc5288a76a3cb",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/test.yml",
+    "full_name": "bashu/django-spurl",
+    "default_branch": "develop",
+    "stars": 184
+  },
+  {
+    "url": "https://github.com/bboe/firebreak",
+    "commit": "2b63c115db13825ae598f040ffc312618c43298c",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/simulator.yml",
+    "full_name": "bboe/firebreak",
+    "default_branch": "main",
+    "stars": 134
+  },
+  {
+    "url": "https://github.com/bghira/SimpleTuner",
+    "commit": "7050898a71f620a8f0c5b7343f62e502eb46be40",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/python-tests.yaml",
+    "full_name": "bghira/SimpleTuner",
+    "default_branch": "main",
+    "stars": 2966
+  },
+  {
+    "url": "https://github.com/brekkylab/backlot",
+    "commit": "584bc347160c1064cd1202f8ab233c0c700ed81f",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "brekkylab/backlot",
+    "default_branch": "main",
+    "stars": 227
+  },
+  {
+    "url": "https://github.com/chisomobanzi/Serpentine3D",
+    "commit": "21e525565d4b3f3b338f690b285bd2b9e939488c",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "chisomobanzi/Serpentine3D",
+    "default_branch": "main",
+    "stars": 187
+  },
+  {
+    "url": "https://github.com/clearcotelabs/clearcote-browser",
+    "commit": "6c0b833b8eb8e00b17f763a5ebb0ac3b0edb6bf6",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/mcp-ci.yml",
+    "full_name": "clearcotelabs/clearcote-browser",
+    "default_branch": "main",
+    "stars": 305
+  },
+  {
+    "url": "https://github.com/cuihuan/awesome-ai-gateway",
+    "commit": "0d58b9ecdcc7a222cbae4ed1819f6dc4e16fd6d6",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "cuihuan/awesome-ai-gateway",
+    "default_branch": "main",
+    "stars": 168
+  },
+  {
+    "url": "https://github.com/daymade/claude-code-skills",
+    "commit": "ed2b2e5c538f1f21563053c4f10ceb4366ef13c8",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "daymade/claude-code-skills",
+    "default_branch": "main",
+    "stars": 1568
+  },
+  {
+    "url": "https://github.com/debops/debops",
+    "commit": "b9f883598b1f01becce9b74ee2924023ba68e89a",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/continuous-integration.yml",
+    "full_name": "debops/debops",
+    "default_branch": "master",
+    "stars": 1430
+  },
+  {
+    "url": "https://github.com/deepgram/deepgram-python-sdk",
+    "commit": "8ea628bd4360ec691ed2f5c696216ef34ef1a08e",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "deepgram/deepgram-python-sdk",
+    "default_branch": "main",
+    "stars": 492
+  },
+  {
+    "url": "https://github.com/diefenbach/django-lfs",
+    "commit": "ece52c0552af5d6ba8302fb64827640aaa2997d8",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "diefenbach/django-lfs",
+    "default_branch": "main",
+    "stars": 640
+  },
+  {
+    "url": "https://github.com/elastic/elasticsearch-py",
+    "commit": "77cf979058864adf442cdce430f8f43b97c685dd",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "elastic/elasticsearch-py",
+    "default_branch": "main",
+    "stars": 4392
+  },
+  {
+    "url": "https://github.com/facebookresearch/audioseal",
+    "commit": "6e3302335731932182e0d8ae2b3731097990b1ae",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/lint_and_test.yaml",
+    "full_name": "facebookresearch/audioseal",
+    "default_branch": "main",
+    "stars": 814
+  },
+  {
+    "url": "https://github.com/google-deepmind/mujoco_warp",
+    "commit": "1105bb643558dbec069656f9ca4ca68f7831d69c",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "google-deepmind/mujoco_warp",
+    "default_branch": "main",
+    "stars": 1692
+  },
+  {
+    "url": "https://github.com/h5py/h5py",
+    "commit": "2f21f8610bf52f6b3e977f23b147a8d57b1e3de4",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/lowlevel-api-docs.yml",
+    "full_name": "h5py/h5py",
+    "default_branch": "master",
+    "stars": 2266
+  },
+  {
+    "url": "https://github.com/hogeheer499-commits/strix-halo-guide",
+    "commit": "dc5eaf409b8e998818048343ddb296e622a1bcde",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/validate.yml",
+    "full_name": "hogeheer499-commits/strix-halo-guide",
+    "default_branch": "main",
+    "stars": 378
+  },
+  {
+    "url": "https://github.com/huggingface/legion",
+    "commit": "86ce5d31cf3196a985bb0c930d16da817e755019",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "huggingface/legion",
+    "default_branch": "main",
+    "stars": 139
+  },
+  {
+    "url": "https://github.com/jfmlima/shelly-manager",
+    "commit": "2b30b3bdd2cd574525f620c89b11e464746f70d7",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/api-ci.yml",
+    "full_name": "jfmlima/shelly-manager",
+    "default_branch": "main",
+    "stars": 133
+  },
+  {
+    "url": "https://github.com/kael-odin/awesome-academic-research-skills",
+    "commit": "43dbee88125bbe055826711e3af12a76a73c8b2a",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "kael-odin/awesome-academic-research-skills",
+    "default_branch": "main",
+    "stars": 347
+  },
+  {
+    "url": "https://github.com/lambdasec/frame",
+    "commit": "561026d2c37494a8320d2ef7475fe824d75cffb7",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/tests.yml",
+    "full_name": "lambdasec/frame",
+    "default_branch": "main",
+    "stars": 143
+  },
+  {
+    "url": "https://github.com/lightseekorg/tokenspeed",
+    "commit": "d16345c370e7b2ff397d575d7eba867a48a8839b",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ascend-npu-tests.yml",
+    "full_name": "lightseekorg/tokenspeed",
+    "default_branch": "main",
+    "stars": 3045
+  },
+  {
+    "url": "https://github.com/mistralai/mistral-common",
+    "commit": "a6fe53786fc53beb1d4eb596acc8ed9151e7829a",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yaml",
+    "full_name": "mistralai/mistral-common",
+    "default_branch": "main",
+    "stars": 976
+  },
+  {
+    "url": "https://github.com/nicedreamzapp/claude-code-local",
+    "commit": "e5db8b12df11bff381d678a6ded2dc03b44e5d77",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "nicedreamzapp/claude-code-local",
+    "default_branch": "main",
+    "stars": 3644
+  },
+  {
+    "url": "https://github.com/nstarman/quax",
+    "commit": "d1a4f3ab15e0442c9c7be98834ad5937e95d2ccb",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "nstarman/quax",
+    "default_branch": "main",
+    "stars": 146
+  },
+  {
+    "url": "https://github.com/oaslananka/kicad-mcp-pro",
+    "commit": "584d4b45287daf6d3179a8a7e5c5e9350397afdf",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/advanced-testing.yml",
+    "full_name": "oaslananka/kicad-mcp-pro",
+    "default_branch": "main",
+    "stars": 293
+  },
+  {
+    "url": "https://github.com/patrick-toulme/pyptx",
+    "commit": "22bd9e199bda70ad4e2c1ea86512cf7f45c3b726",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "patrick-toulme/pyptx",
+    "default_branch": "main",
+    "stars": 391
+  },
+  {
+    "url": "https://github.com/pschanely/CrossHair",
+    "commit": "32191d3767007bb904b883b927c6e42f8b583304",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/test_hypothesis_integration.yml",
+    "full_name": "pschanely/CrossHair",
+    "default_branch": "main",
+    "stars": 1385
+  },
+  {
+    "url": "https://github.com/rhel-lightspeed/linux-mcp-server",
+    "commit": "51fdaeba356c6160efc93628c06db6e19c459517",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "rhel-lightspeed/linux-mcp-server",
+    "default_branch": "main",
+    "stars": 333
+  },
+  {
+    "url": "https://github.com/stdlogits/neuron-lens",
+    "commit": "90f823803570f920683d5fd85249a9b38807d2c3",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/tests.yml",
+    "full_name": "stdlogits/neuron-lens",
+    "default_branch": "main",
+    "stars": 125
+  },
+  {
+    "url": "https://github.com/sybil-solutions/local-ai-registry",
+    "commit": "dd7ea0c4b53c5cb772e2991e33d63fbaad76946f",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "sybil-solutions/local-ai-registry",
+    "default_branch": "main",
+    "stars": 543
+  },
+  {
+    "url": "https://github.com/teorth/erdosproblems",
+    "commit": "7d339eaf336c38d06859b3eb533efacc4b9e7cc3",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/tests.yml",
+    "full_name": "teorth/erdosproblems",
+    "default_branch": "main",
+    "stars": 899
+  },
+  {
+    "url": "https://github.com/tfjgeorge/nngeometry",
+    "commit": "d4293d24117e07cb9a424aa758f51623f20c416b",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/test.yml",
+    "full_name": "tfjgeorge/nngeometry",
+    "default_branch": "main",
+    "stars": 225
+  },
+  {
+    "url": "https://github.com/thetahealth/mirobody-eval",
+    "commit": "b79632543be875810a413f7fd5ede0571b09481b",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "full_name": "thetahealth/mirobody-eval",
+    "default_branch": "main",
+    "stars": 486
+  },
+  {
+    "url": "https://github.com/unslothai/unsloth-zoo",
+    "commit": "a81652f71015b68297043947d8211f399c6f93b1",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/consolidated-tests-ci.yml",
+    "full_name": "unslothai/unsloth-zoo",
+    "default_branch": "main",
+    "stars": 370
+  },
+  {
+    "url": "https://github.com/zed-industries/awesome-gpui",
+    "commit": "a48cb44c18779c704408908f25241fce359a2a31",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/validate.yml",
+    "full_name": "zed-industries/awesome-gpui",
+    "default_branch": "main",
+    "stars": 2049
   }
 ]

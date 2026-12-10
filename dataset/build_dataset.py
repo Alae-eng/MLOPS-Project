@@ -20,6 +20,8 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import yaml
+
 from github_client import GitHubClient
 
 # ---- settings you may want to change --------------------------------------
@@ -53,21 +55,86 @@ STAGE_RANK = {name: i for i, name in enumerate(STAGES)}
 
 
 # ---- filters ---------------------------------------------------------------
+# The workflow file is parsed as YAML, so each check looks at the right place
+# (the trigger list, the run: commands, runs-on:) and comments are ignored.
+
+def load_workflow(text):
+    """Parse workflow YAML. Return a dict with a jobs: mapping, or None."""
+    try:
+        wf = yaml.safe_load(text)
+    except yaml.YAMLError:
+        return None
+    if not isinstance(wf, dict) or not isinstance(wf.get("jobs"), dict):
+        return None
+    return wf
+
+
+def triggers(wf):
+    """Event names under on:, which may be a string, a list or a mapping."""
+    # PyYAML follows YAML 1.1, where a bare `on` means True, so the key `on:`
+    # comes back as the boolean True.
+    on = wf.get("on", wf.get(True))
+    if isinstance(on, str):
+        return {on}
+    if isinstance(on, (list, dict)):
+        return set(on)
+    return set()
+
+
+def strings_in(value):
+    """Every string value inside a parsed YAML value."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for v in value.values():
+            yield from strings_in(v)
+    elif isinstance(value, list):
+        for v in value:
+            yield from strings_in(v)
+
+
+def run_commands(job):
+    """The shell commands of a job's run: steps."""
+    steps = job.get("steps") or []
+    return [s["run"] for s in steps if isinstance(s, dict) and isinstance(s.get("run"), str)]
+
+
+def runner_names(job):
+    """runs-on values, plus matrix values, since runs-on is often ${{ matrix.os }}."""
+    strategy = job.get("strategy")
+    matrix = strategy.get("matrix") if isinstance(strategy, dict) else None
+    return list(strings_in(job.get("runs-on"))) + list(strings_in(matrix))
+
+
 def check_workflow_text(text, language, allow_secrets=False, allow_services=False,
                         allow_non_ubuntu=False):
-    """Return None if the workflow text is acceptable, else a reject-reason string."""
-    if not re.search(r"\b(push|pull_request)\b", text):
+    """Return None if the workflow is acceptable, else a reject-reason string."""
+    wf = load_workflow(text)
+    if wf is None:
+        return "workflow_unreadable"
+    jobs = [j for j in wf["jobs"].values() if isinstance(j, dict)]
+
+    if not triggers(wf) & {"push", "pull_request"}:
         return "no_trigger"
-    if not re.search(TEST_PATTERNS.get(language, r"\btest\b"), text):
+
+    commands = "\n".join(cmd for job in jobs for cmd in run_commands(job))
+    if not re.search(TEST_PATTERNS.get(language, r"\btest\b"), commands):
         return "no_test_command"
+
     if not allow_secrets:
-        used = set(re.findall(r"secrets\.([A-Za-z0-9_]+)", text)) - {"GITHUB_TOKEN"}
-        if used:
+        used = set()
+        for s in strings_in(wf):
+            used |= set(re.findall(r"secrets\.([A-Za-z0-9_]+)", s))
+        if used - {"GITHUB_TOKEN"}:
             return "uses_secrets"
-    if not allow_services and re.search(r"^\s*services\s*:", text, re.M):
+
+    if not allow_services and any("services" in job for job in jobs):
         return "uses_services"
-    if not allow_non_ubuntu and re.search(r"self-hosted|windows-|macos-", text):
-        return "non_ubuntu_runner"
+
+    if not allow_non_ubuntu:
+        names = " ".join(n for job in jobs for n in runner_names(job)).lower()
+        if re.search(r"self-hosted|windows|macos", names):
+            return "non_ubuntu_runner"
     return None
 
 

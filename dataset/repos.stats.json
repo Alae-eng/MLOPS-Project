@@ -1,17 +1,19 @@
 {
-  "kept": 6,
+  "kept": 51,
   "by_language_and_split": {
-    "python/dev": 4,
-    "python/final": 2
+    "python/dev": 12,
+    "python/final": 39
   },
   "rejections": {
-    "python/no_successful_run": 2,
-    "python/no_test_command": 10,
-    "python/no_workflows": 1,
-    "python/non_ubuntu_runner": 4,
-    "python/uses_secrets": 4,
-    "python/uses_services": 1
+    "python/no_successful_run": 5,
+    "python/no_test_command": 65,
+    "python/no_trigger": 9,
+    "python/no_workflows": 24,
+    "python/non_ubuntu_runner": 14,
+    "python/stale_run": 1,
+    "python/uses_secrets": 18,
+    "python/uses_services": 3
   },
-  "api_calls": 158,
-  "cache_hits": 0
+  "api_calls": 819,
+  "cache_hits": 106
 }

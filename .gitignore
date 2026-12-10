@@ -1,2 +1,6 @@
 .env
 venv/
+dataset/__pycache__/
+dataset/cache/
+docs/**
+test/__pycache__/
