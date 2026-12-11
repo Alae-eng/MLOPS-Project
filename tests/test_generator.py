@@ -1,0 +1,164 @@
+"""Tests for generator/ that don't need Ollama (the model is faked).
+
+Run from the project root:  pytest tests/
+"""
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from generator import checks, core as gen_mod  # noqa: E402
+from generator.core import GeneratorInfraError, _facts, generate, generate_detailed  # noqa: E402
+from generator.samples import SAMPLES  # noqa: E402
+
+GOOD = """name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: pytest
+"""
+
+FACTS = _facts(SAMPLES[0])  # pip, requirements.txt, pytest, 3.11
+
+
+@pytest.fixture(autouse=True)
+def no_actionlint(monkeypatch):
+    # Keep tests independent of whether actionlint is installed.
+    monkeypatch.setattr(checks, "find_actionlint", lambda: None)
+
+
+# ---- clean_output ---------------------------------------------------------
+
+def test_clean_strips_fences_and_prose():
+    raw = "Here is your workflow:\n```yaml\n" + GOOD + "```\nThis runs tests on push."
+    assert checks.clean_output(raw) == GOOD
+
+
+def test_clean_leaves_plain_yaml_alone():
+    assert checks.clean_output(GOOD) == GOOD
+
+
+# ---- pin_actions ----------------------------------------------------------
+
+def test_pin_rewrites_wrong_versions():
+    text = "- uses: actions/checkout@v9\n- uses: 'actions/setup-python@v2'\n- uses: actions/checkout\n"
+    pinned = checks.pin_actions(text)
+    assert pinned.count("actions/checkout@v7") == 2
+    assert "actions/setup-python@v7" in pinned
+
+
+def test_pin_leaves_unknown_actions_for_validate():
+    text = "- uses: actions/cache@v4\n"
+    assert checks.pin_actions(text) == text
+
+
+# ---- validate -------------------------------------------------------------
+
+def test_good_workflow_passes():
+    assert checks.validate(GOOD, FACTS) == []
+
+
+def test_bad_yaml():
+    assert "not valid YAML" in checks.validate("jobs: [\n", FACTS)[0]
+
+
+def test_missing_test_command():
+    errors = checks.validate(GOOD.replace("      - run: pytest\n", ""), FACTS)
+    assert any("run: pytest" in e for e in errors)
+
+
+def test_unquoted_float_version():
+    text = GOOD.replace('python-version: "3.11"', "python-version: 3.10")
+    assert any("quoted" in e for e in checks.validate(text, _facts({**SAMPLES[0], "version": "3.10"})))
+
+
+def test_unknown_action_rejected():
+    text = GOOD.replace("      - run: pytest\n", "      - uses: actions/cache@v4\n      - run: pytest\n")
+    assert any("not allowed" in e for e in checks.validate(text, FACTS))
+
+
+def test_missing_trigger_and_windows():
+    text = GOOD.replace("on: [push, pull_request]", "on: [push]").replace("ubuntu-latest", "windows-latest")
+    errors = checks.validate(text, FACTS)
+    assert any("pull_request" in e for e in errors)
+    assert any("ubuntu" in e for e in errors)
+
+
+def test_secrets_rejected():
+    text = GOOD.replace("      - run: pytest\n", "      - run: pytest\n        env:\n          K: ${{ secrets.API_KEY }}\n")
+    assert any("secrets" in e for e in checks.validate(text, FACTS))
+
+
+# ---- _facts (defaults for None) -------------------------------------------
+
+def test_defaults_when_everything_is_none():
+    f = _facts(SAMPLES[6])
+    assert f["python_version"] == "3.12"
+    assert f["commands"] == ["pip install -r requirements.txt", "pytest"]
+
+
+def test_poetry_gets_tool_install_and_docker():
+    f = _facts(SAMPLES[2])
+    assert f["commands"] == ["pip install poetry", "poetry install", "poetry run pytest"]
+    assert "docker build" in f["required_commands"]
+
+
+def test_given_commands_are_kept_as_is():
+    f = _facts(SAMPLES[1])
+    assert f["commands"] == ["pip install -e .[test]", "python -m pytest tests/"]
+
+
+# ---- generate() retry loop ------------------------------------------------
+
+def fake_model(monkeypatch, answers):
+    calls = []
+
+    def chat(messages):
+        calls.append(messages)
+        return answers[min(len(calls) - 1, len(answers) - 1)]
+
+    monkeypatch.setattr(gen_mod, "_chat", chat)
+    return calls
+
+
+def test_first_answer_ok_means_zero_retries(monkeypatch):
+    fake_model(monkeypatch, ["```yaml\n" + GOOD + "```"])
+    text, retries = generate(SAMPLES[0])
+    assert retries == 0 and text == GOOD
+
+
+def test_retry_sends_errors_back(monkeypatch):
+    bad = GOOD.replace("      - run: pytest\n", "")
+    calls = fake_model(monkeypatch, [bad, GOOD])
+    text, retries = generate(SAMPLES[0])
+    assert retries == 1 and text == GOOD
+    assert "run: pytest" in calls[1][-1]["content"]  # feedback mentions the problem
+
+
+def test_never_raises_on_bad_output(monkeypatch):
+    fake_model(monkeypatch, ["sorry, I cannot help"])
+    r = generate_detailed(SAMPLES[0], max_retries=2)
+    assert r["retries"] == 2 and not r["ok"] and r["errors"]
+
+
+def test_returns_best_attempt(monkeypatch):
+    very_bad = "on: [push]\njobs: {}\n"
+    one_error = GOOD.replace("      - run: pytest\n", "")
+    fake_model(monkeypatch, [one_error, very_bad, very_bad])
+    r = generate_detailed(SAMPLES[0], max_retries=2)
+    assert r["text"] == one_error
+
+
+def test_infra_error_raises(monkeypatch):
+    monkeypatch.setattr(gen_mod, "OLLAMA_URL", "http://127.0.0.1:9")  # nothing listens here
+    with pytest.raises(GeneratorInfraError):
+        generate(SAMPLES[0])
