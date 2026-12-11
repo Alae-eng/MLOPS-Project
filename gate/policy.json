@@ -1,0 +1,4 @@
+{
+  "split": "dev",
+  "min_lint_pass_rate": 0.5
+}
