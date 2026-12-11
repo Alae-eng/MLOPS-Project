@@ -1,0 +1,21 @@
+{
+  "split": "final",
+  "repos": 28,
+  "checked": 28,
+  "errors": {},
+  "runner": {
+    "ok": 27,
+    "judged": 28,
+    "percent": 96.4
+  },
+  "install": {
+    "ok": 24,
+    "judged": 28,
+    "percent": 85.7
+  },
+  "version": {
+    "ok": 9,
+    "judged": 24,
+    "percent": 37.5
+  }
+}

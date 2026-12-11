@@ -1,7 +1,8 @@
 """Build dataset/repos.json: public repos whose original CI is a trustworthy answer key.
 
 Run from the project root:
-    python dataset/build_dataset.py --target 60
+    python dataset/build_dataset.py --target 60        # search GitHub for new repos
+    python dataset/build_dataset.py --from-existing    # re-check the repos already in repos.json
 
 For each candidate repo the script keeps it only if it has a GitHub Actions workflow that
   - triggers on push / pull_request and actually runs tests,
@@ -9,6 +10,8 @@ For each candidate repo the script keeps it only if it has a GitHub Actions work
   - had a successful run on the default branch recently, and
   - still looked the same (and passed the same checks) at the commit that run tested.
 The commit of that successful run is pinned, so the benchmark never changes silently.
+When several workflows qualify, the one that runs the most test steps is the answer key
+(see "choosing the answer key" below).
 """
 import argparse
 import hashlib
@@ -32,8 +35,9 @@ MAX_PAGES_PER_QUERY = 3          # 100 results per page; search is capped at 100
 PUSHED_WITHIN_DAYS = 180
 MAX_RUN_AGE_DAYS = 180
 MAX_REPO_SIZE_KB = 100_000       # skip huge repos (slow to clone)
-MAX_WORKFLOW_FILES = 6           # look at the first N workflow files of a repo
-DEV_PERCENT = 33                 # ~1/3 of repos go to the development split
+MAX_WORKFLOW_FILES = 100         # safety cap; 10 was too low (pythainlp's unittest.yml is its 14th file)
+EXCLUDED_FILE = Path(__file__).parent / "excluded.json"   # manual review: {"owner/repo": "reason"}
+DEV_PERCENT = 40                 # ~40% of repos go to the development split (prompt tuning)
 
 TEST_PATTERNS = {
     "python": r"\b(pytest|py\.test|unittest|tox|nox)\b",
@@ -148,23 +152,78 @@ def parse_time(value):
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
+# ---- choosing the answer key ---------------------------------------------------
+# A repo often splits its CI into several files (tests, release, docs, bots).
+# Our generator is asked for one thing: a workflow that runs the test suite on
+# push / pull_request. So:
+#   1. a "test workflow" is any file that triggers on push/PR and runs the tests;
+#      all of them are stored in test_workflows (the answer-key set);
+#   2. the other files (release, docs, bots...) go to other_workflows, for information;
+#   3. the MAIN test workflow is the one that does the most testing (see rank_key);
+#   4. the repo is kept only if that main workflow passes every filter and has a
+#      recent green run. If the main CI needs Windows or secrets, the repo is out
+#      of scope: a side workflow (docs check, changelog check) is not a fair answer key.
+NOT_A_TEST_WORKFLOW = {"workflow_unreadable", "no_trigger", "no_test_command"}
+
+
+def matrix_size(job):
+    """How many copies of a job its strategy.matrix runs (1 when there is no matrix)."""
+    strategy = job.get("strategy")
+    matrix = strategy.get("matrix") if isinstance(strategy, dict) else None
+    if not isinstance(matrix, dict):
+        return 1
+    size = 1
+    for key, values in matrix.items():
+        if key not in ("include", "exclude") and isinstance(values, list):
+            size *= max(len(values), 1)
+    size += len(matrix.get("include") or []) if isinstance(matrix.get("include"), list) else 0
+    size -= len(matrix.get("exclude") or []) if isinstance(matrix.get("exclude"), list) else 0
+    return max(size, 1)
+
+
+def count_test_steps(wf, language):
+    """Amount of testing: run: steps that call the test runner, times the job's matrix size.
+
+    A single pytest step run on 3 OSes x 4 Python versions tests more than 3 steps run once.
+    """
+    pattern = TEST_PATTERNS.get(language, r"\btest\b")
+    return sum(matrix_size(job) for job in wf["jobs"].values() if isinstance(job, dict)
+               for cmd in run_commands(job) if re.search(pattern, cmd))
+
+
+def rank_key(info):
+    """Higher is better: 1) runs the most test steps, 2) triggers on both push and PR,
+    3) passes our filters (only decides between two equally "main" workflows).
+
+    Remaining ties keep the alphabetically first file name (files are visited in
+    name order and max() keeps the first best), so the choice never changes.
+    """
+    return (info["test_steps"], info["push_and_pr"], info["reason"] is None)
+
+
 # ---- per-repo evaluation -----------------------------------------------------
-def evaluate_workflow(client, item, wf_file, language, opts):
-    """Return (reject_reason, None) or (None, record_fields)."""
-    full_name, branch = item["full_name"], item["default_branch"]
-    contents_path = f"/repos/{full_name}/contents/{wf_file['path']}"
-
-    # cheap check first: workflow text on the default branch
-    status, text = client.get_text(contents_path, {"ref": branch})
+def inspect_workflow(client, item, wf_file, language, opts):
+    """Read one workflow file and describe it. Cheap: one API call, usually cached."""
+    info = {"path": wf_file["path"], "name": wf_file["name"],
+            "reason": None, "test_steps": 0, "push_and_pr": False}
+    status, text = client.get_text(
+        f"/repos/{item['full_name']}/contents/{wf_file['path']}", {"ref": item["default_branch"]})
     if status != 200 or not text:
-        return "workflow_unreadable", None
-    reason = check_workflow_text(text, language, **opts)
-    if reason:
-        return reason, None
+        info["reason"] = "workflow_unreadable"
+        return info
+    wf = load_workflow(text)
+    if wf:
+        info["test_steps"] = count_test_steps(wf, language)
+        info["push_and_pr"] = {"push", "pull_request"} <= triggers(wf)
+    info["reason"] = check_workflow_text(text, language, **opts)
+    return info
 
-    # was there a recent successful run of this workflow on the default branch?
+
+def pin_green_run(client, item, info, language, opts):
+    """Return (reject_reason, None) or (None, commit of a recent green run of this workflow)."""
+    full_name, branch = item["full_name"], item["default_branch"]
     status, data = client.get_json(
-        f"/repos/{full_name}/actions/workflows/{wf_file['name']}/runs",
+        f"/repos/{full_name}/actions/workflows/{info['name']}/runs",
         {"branch": branch, "status": "success", "per_page": 1},
     )
     runs = (data or {}).get("workflow_runs", []) if status == 200 else []
@@ -177,11 +236,11 @@ def evaluate_workflow(client, item, wf_file, language, opts):
 
     # the file at the tested commit must pass the same checks as today's file
     sha = run["head_sha"]
-    status, text_at_sha = client.get_text(contents_path, {"ref": sha})
+    status, text_at_sha = client.get_text(
+        f"/repos/{full_name}/contents/{info['path']}", {"ref": sha})
     if status != 200 or not text_at_sha or check_workflow_text(text_at_sha, language, **opts):
         return "changed_since_run", None
-
-    return None, {"commit": sha, "original_workflow": wf_file["path"]}
+    return None, sha
 
 
 def evaluate_repo(client, item, language, opts):
@@ -198,23 +257,31 @@ def evaluate_repo(client, item, language, opts):
     if not files:
         return None, "no_workflows"
 
-    reasons = []
-    for wf_file in files:
-        reason, fields = evaluate_workflow(client, item, wf_file, language, opts)
-        if fields:
-            record = {
-                "url": item["html_url"],
-                "commit": fields["commit"],
-                "language": language,
-                "split": split_for(item["html_url"]),
-                "original_workflow": fields["original_workflow"],
-                "full_name": full_name,
-                "default_branch": branch,
-                "stars": item["stargazers_count"],
-            }
-            return record, None
-        reasons.append(reason)
-    return None, max(reasons, key=STAGE_RANK.get)
+    infos = [inspect_workflow(client, item, f, language, opts) for f in files]
+    tests = [i for i in infos if i["reason"] not in NOT_A_TEST_WORKFLOW]
+    if not tests:
+        return None, max((i["reason"] for i in infos), key=STAGE_RANK.get)
+
+    main = max(tests, key=rank_key)
+    if main["reason"]:
+        return None, main["reason"]          # the main test CI is out of scope
+    reason, commit = pin_green_run(client, item, main, language, opts)
+    if reason:
+        return None, reason
+
+    record = {
+        "url": item["html_url"],
+        "commit": commit,
+        "language": language,
+        "split": split_for(item["html_url"]),
+        "original_workflow": main["path"],
+        "test_workflows": [i["path"] for i in tests],
+        "other_workflows": [i["path"] for i in infos if i not in tests],
+        "full_name": full_name,
+        "default_branch": branch,
+        "stars": item["stargazers_count"],
+    }
+    return record, None
 
 
 # ---- candidate search ----------------------------------------------------------
@@ -243,7 +310,21 @@ def parse_args():
     p.add_argument("--allow-secrets", action="store_true", help="do not reject workflows using secrets")
     p.add_argument("--allow-services", action="store_true", help="do not reject workflows using services:")
     p.add_argument("--allow-non-ubuntu", action="store_true", help="do not reject Windows/macOS/self-hosted")
+    p.add_argument("--from-existing", action="store_true",
+                   help="re-check the repos already in --out instead of searching GitHub again "
+                        "(search results change every day, this keeps the same repo list)")
     return p.parse_args()
+
+
+def existing_items(path):
+    """Turn the records of an existing repos.json back into search-like items."""
+    for r in json.loads(path.read_text(encoding="utf-8")):
+        yield r["language"], {
+            "full_name": r["full_name"],
+            "default_branch": r["default_branch"],
+            "html_url": r["url"],
+            "stargazers_count": r.get("stars"),
+        }
 
 
 def main():
@@ -257,25 +338,38 @@ def main():
     pushed_after = (datetime.now(timezone.utc) - timedelta(days=PUSHED_WITHIN_DAYS)).date().isoformat()
 
     records, rejections, seen = [], Counter(), set()
-    for language in args.languages:
-        quota = math.ceil(args.target / len(STAR_RANGES))
-        for stars in STAR_RANGES:
-            kept = 0
-            for item in candidates(client, language, stars, pushed_after):
-                if kept >= quota:
-                    break
-                if item["full_name"] in seen:
-                    continue
-                seen.add(item["full_name"])
-                record, reason = evaluate_repo(client, item, language, opts)
-                if record:
-                    records.append(record)
-                    kept += 1
-                    print(f"  + {item['full_name']}", flush=True)
-                else:
-                    rejections[(language, reason)] += 1
-                    print(f"  - {item['full_name']}: {reason}", flush=True)
-            print(f"[{language}] {stars}: kept {kept}/{quota}", flush=True)
+    excluded = json.loads(EXCLUDED_FILE.read_text(encoding="utf-8")) if EXCLUDED_FILE.exists() else {}
+
+    def consider(item, language):
+        if item["full_name"] in excluded:
+            rejections[(language, "excluded_by_review")] += 1
+            print(f"  - {item['full_name']}: excluded by review ({excluded[item['full_name']]})", flush=True)
+            return False
+        record, reason = evaluate_repo(client, item, language, opts)
+        if record:
+            records.append(record)
+            print(f"  + {item['full_name']}  ->  {record['original_workflow']}", flush=True)
+        else:
+            rejections[(language, reason)] += 1
+            print(f"  - {item['full_name']}: {reason}", flush=True)
+        return record is not None
+
+    if args.from_existing:
+        for language, item in existing_items(args.out):
+            consider(item, language)
+    else:
+        for language in args.languages:
+            quota = math.ceil(args.target / len(STAR_RANGES))
+            for stars in STAR_RANGES:
+                kept = 0
+                for item in candidates(client, language, stars, pushed_after):
+                    if kept >= quota:
+                        break
+                    if item["full_name"] in seen:
+                        continue
+                    seen.add(item["full_name"])
+                    kept += consider(item, language)
+                print(f"[{language}] {stars}: kept {kept}/{quota}", flush=True)
 
     records.sort(key=lambda r: r["url"])
     args.out.parent.mkdir(parents=True, exist_ok=True)
