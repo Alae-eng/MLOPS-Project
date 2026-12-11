@@ -1,0 +1,64 @@
+"""Check out one repo at its pinned commit (shallow: only that commit is downloaded).
+
+    with checkout(url, commit) as path:
+        ...   # the folder is deleted afterwards
+
+With keep_dir, the folder is kept and reused next time (handy while developing).
+"""
+import os
+import shutil
+import stat
+import subprocess
+import tempfile
+from contextlib import contextmanager
+from pathlib import Path
+
+GIT_TIMEOUT = 600  # seconds per git command
+
+
+def _git(*args, cwd=None):
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}  # never hang on a password prompt
+    subprocess.run(["git", "-c", "core.longpaths=true", "-c", "advice.detachedHead=false", *args],
+                   cwd=cwd, env=env, check=True, capture_output=True, text=True, timeout=GIT_TIMEOUT)
+
+
+def _force_remove(func, path, _exc):
+    # git marks some files read-only, which blocks deletion on Windows
+    os.chmod(path, stat.S_IWRITE)
+    func(path)
+
+
+def remove_tree(path):
+    shutil.rmtree(path, onexc=_force_remove)
+
+
+def _fetch(url, commit, path):
+    path.mkdir(parents=True, exist_ok=True)
+    _git("init", "-q", str(path))
+    _git("remote", "add", "origin", url, cwd=path)
+    _git("fetch", "-q", "--depth", "1", "origin", commit, cwd=path)
+    _git("checkout", "-q", "FETCH_HEAD", cwd=path)
+
+
+@contextmanager
+def checkout(url, commit, keep_dir=None):
+    if keep_dir:
+        name = url.rstrip("/").split("github.com/")[-1].replace("/", "__")
+        path = Path(keep_dir) / f"{name}@{commit[:10]}"
+        if not (path / ".git").is_dir():
+            if path.exists():
+                remove_tree(path)
+            try:
+                _fetch(url, commit, path)
+            except BaseException:
+                remove_tree(path)
+                raise
+        yield path
+        return
+
+    path = Path(tempfile.mkdtemp(prefix="cigen-"))
+    try:
+        _fetch(url, commit, path)
+        yield path
+    finally:
+        remove_tree(path)

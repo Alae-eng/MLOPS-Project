@@ -1,0 +1,23 @@
+{
+  "split": "dev",
+  "repos": 13,
+  "checked": 12,
+  "errors": {
+    "CalledProcessError": 1
+  },
+  "runner": {
+    "ok": 12,
+    "judged": 12,
+    "percent": 100.0
+  },
+  "install": {
+    "ok": 9,
+    "judged": 12,
+    "percent": 75.0
+  },
+  "version": {
+    "ok": 3,
+    "judged": 8,
+    "percent": 37.5
+  }
+}

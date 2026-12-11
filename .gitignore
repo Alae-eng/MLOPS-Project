@@ -4,3 +4,6 @@ dataset/__pycache__/
 dataset/cache/
 docs/**
 test/__pycache__/
+__pycache__/
+evaluation/.clones/
+tools/

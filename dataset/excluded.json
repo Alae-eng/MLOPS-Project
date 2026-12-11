@@ -1,0 +1,4 @@
+{
+  "Chain-Love/chain-love": "Data repo (JSON listings), no Python project. Its only test workflow tests the repo's own CI scripts in .github/tests and also runs Node tests; not a project test suite our tool is asked to produce.",
+  "lightseekorg/tokenspeed": "Monorepo of GPU inference kernels (57 workflows, several sub-projects). Its test workflows target NVIDIA/AMD/Ascend hardware; the one that passes our filters is a side test, not the project's CI."
+}
