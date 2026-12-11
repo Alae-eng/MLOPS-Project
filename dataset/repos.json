@@ -1,0 +1,772 @@
+[
+  {
+    "url": "https://github.com/0xRadikal/Free-Telegram-Proxy",
+    "commit": "c89affc07b64536b86c2d11e970f8ceca2a66aa9",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/ci.yml",
+    "test_workflows": [
+      ".github/workflows/ci.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/publication-health.yml",
+      ".github/workflows/update.yml"
+    ],
+    "full_name": "0xRadikal/Free-Telegram-Proxy",
+    "default_branch": "main",
+    "stars": 290
+  },
+  {
+    "url": "https://github.com/51bodila/quant-trading-math",
+    "commit": "19e52378e8ac499bd833d51c35bb6efbadf4315c",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/tests.yml",
+    "test_workflows": [
+      ".github/workflows/tests.yml"
+    ],
+    "other_workflows": [],
+    "full_name": "51bodila/quant-trading-math",
+    "default_branch": "main",
+    "stars": 2543
+  },
+  {
+    "url": "https://github.com/AaronL725/grok-register",
+    "commit": "229ea20e3a9104f130335d42a2b48a8a27721ec4",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/tests.yml",
+    "test_workflows": [
+      ".github/workflows/adspower-diagnostics.yml",
+      ".github/workflows/tests.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/adspower-invalid-bootstrap-diagnostic.yml",
+      ".github/workflows/adspower-live-acceptance.yml",
+      ".github/workflows/adspower-owned-sandbox-auto.yml",
+      ".github/workflows/release.yml"
+    ],
+    "full_name": "AaronL725/grok-register",
+    "default_branch": "main",
+    "stars": 2477
+  },
+  {
+    "url": "https://github.com/Akkudoktor-EOS/EOS",
+    "commit": "b22e0e0b6e95a1d77d1b01b327baa3391b1bbeff",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/pytest.yml",
+    "test_workflows": [
+      ".github/workflows/pytest.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/ai-self-review.yml",
+      ".github/workflows/bump-version.yml",
+      ".github/workflows/codeql.yml",
+      ".github/workflows/docker-build.yml",
+      ".github/workflows/pre-commit.yml",
+      ".github/workflows/stale.yml"
+    ],
+    "full_name": "Akkudoktor-EOS/EOS",
+    "default_branch": "main",
+    "stars": 1773
+  },
+  {
+    "url": "https://github.com/HA-Pulse/home-assistant-global-health-score",
+    "commit": "2902aa8da6578396d17c71918b4b36b0f64cd5a6",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "test_workflows": [
+      ".github/workflows/ci.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/hacs_validation.yaml",
+      ".github/workflows/hassfest.yaml",
+      ".github/workflows/release-notes.yml",
+      ".github/workflows/release.yaml"
+    ],
+    "full_name": "HA-Pulse/home-assistant-global-health-score",
+    "default_branch": "main",
+    "stars": 550
+  },
+  {
+    "url": "https://github.com/Sagargupta16/awesome-mcp-servers",
+    "commit": "4a5166931d65a7b360daf3502b052a59b573d5af",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/lint.yml",
+    "test_workflows": [
+      ".github/workflows/lint.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/auto-merge.yml",
+      ".github/workflows/format-comment.yml",
+      ".github/workflows/health.yml",
+      ".github/workflows/issue-to-pr.yml",
+      ".github/workflows/pages.yml",
+      ".github/workflows/star-check.yml",
+      ".github/workflows/submission-check.yml",
+      ".github/workflows/thanks.yml",
+      ".github/workflows/tidy.yml"
+    ],
+    "full_name": "Sagargupta16/awesome-mcp-servers",
+    "default_branch": "main",
+    "stars": 428
+  },
+  {
+    "url": "https://github.com/Sarthzk/internship-tracker",
+    "commit": "3c7b33a98cac9ab127c42e8ebca77034a128aef3",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/tests.yml",
+    "test_workflows": [
+      ".github/workflows/tests.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/channel-test.yml",
+      ".github/workflows/cloud-check.yml",
+      ".github/workflows/scrape.yml"
+    ],
+    "full_name": "Sarthzk/internship-tracker",
+    "default_branch": "main",
+    "stars": 200
+  },
+  {
+    "url": "https://github.com/ScrappyCocco/HowLongToBeat-PythonAPI",
+    "commit": "08b6472b23f92045ab295d4e17a0f235ee4582e4",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/python-test-pr.yml",
+    "test_workflows": [
+      ".github/workflows/python-test-dev.yml",
+      ".github/workflows/python-test-pr.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/codeql-analysis.yml",
+      ".github/workflows/dependency-review.yml",
+      ".github/workflows/manual-publish-version.yml",
+      ".github/workflows/python-test-release.yml"
+    ],
+    "full_name": "ScrappyCocco/HowLongToBeat-PythonAPI",
+    "default_branch": "master",
+    "stars": 152
+  },
+  {
+    "url": "https://github.com/SemiAnalysisAI/InferenceX",
+    "commit": "32da29d820e322e142c192a939f5c26b949e2888",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/ci.yml",
+    "test_workflows": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/test-video-harness.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/al-gate-prompts.yml",
+      ".github/workflows/benchmark-multinode-tmpl.yml",
+      ".github/workflows/benchmark-tmpl.yml",
+      ".github/workflows/claude.yml",
+      ".github/workflows/close-inactive.yml",
+      ".github/workflows/codeowner-signoff-verify.yml",
+      ".github/workflows/collect-evals.yml",
+      ".github/workflows/collect-job-events.yml",
+      ".github/workflows/collect-results.yml",
+      ".github/workflows/collectivex-sweep.yml",
+      ".github/workflows/e2e-tests.yml",
+      ".github/workflows/ingest-results-callback.yml",
+      ".github/workflows/klaud-candidate.yml",
+      ".github/workflows/klaud-plan.yml",
+      ".github/workflows/klaud-wake.yml",
+      ".github/workflows/merge-ingest.yml",
+      ".github/workflows/operatorx-sweep.yml",
+      ".github/workflows/pr-infx-diff-comment.yml",
+      ".github/workflows/pr-recipe-reminder.yml",
+      ".github/workflows/profile.yml",
+      ".github/workflows/recover-reused-ingest.yml",
+      ".github/workflows/reuse-sweep-comment.yml",
+      ".github/workflows/run-sweep.yml",
+      ".github/workflows/runner-offline-digest.yml",
+      ".github/workflows/speedbench-al.yml",
+      ".github/workflows/stage-results-callback.yml",
+      ".github/workflows/stage-results.yml",
+      ".github/workflows/trusted-external-sweep.yml",
+      ".github/workflows/video-quality.yml",
+      ".github/workflows/zizmor.yml"
+    ],
+    "full_name": "SemiAnalysisAI/InferenceX",
+    "default_branch": "main",
+    "stars": 2171
+  },
+  {
+    "url": "https://github.com/Senpi-ai/senpi-skills",
+    "commit": "2ebb87538def1c5866086f0ddafab3e2709cbb9e",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/tests.yml",
+    "test_workflows": [
+      ".github/workflows/tests.yml"
+    ],
+    "other_workflows": [],
+    "full_name": "Senpi-ai/senpi-skills",
+    "default_branch": "main",
+    "stars": 150
+  },
+  {
+    "url": "https://github.com/Vinay-Umrethe/heretic",
+    "commit": "0abca192def13803e003a9f40a4349c6796bd16e",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/ci.yml",
+    "test_workflows": [
+      ".github/workflows/ci.yml"
+    ],
+    "other_workflows": [],
+    "full_name": "Vinay-Umrethe/heretic",
+    "default_branch": "master",
+    "stars": 967
+  },
+  {
+    "url": "https://github.com/astral-sh/python-build-standalone",
+    "commit": "5d2891e2794974592251109ae3b3cd5dad819d23",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/check.yml",
+    "test_workflows": [
+      ".github/workflows/check.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/ai-policy.yml",
+      ".github/workflows/linux.yml",
+      ".github/workflows/macos.yml",
+      ".github/workflows/publish-docs.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/stdlib.yml",
+      ".github/workflows/windows.yml",
+      ".github/workflows/zizmor.yml"
+    ],
+    "full_name": "astral-sh/python-build-standalone",
+    "default_branch": "main",
+    "stars": 4603
+  },
+  {
+    "url": "https://github.com/bashu/django-spurl",
+    "commit": "7afb109a9f71f1881108acfca6ebc5288a76a3cb",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/test.yml",
+    "test_workflows": [
+      ".github/workflows/test.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/release.yml"
+    ],
+    "full_name": "bashu/django-spurl",
+    "default_branch": "develop",
+    "stars": 184
+  },
+  {
+    "url": "https://github.com/bghira/SimpleTuner",
+    "commit": "7050898a71f620a8f0c5b7343f62e502eb46be40",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/python-tests.yaml",
+    "test_workflows": [
+      ".github/workflows/python-tests.yaml"
+    ],
+    "other_workflows": [
+      ".github/workflows/docs.yml",
+      ".github/workflows/publish-pypi.yaml",
+      ".github/workflows/push-replicate.yml"
+    ],
+    "full_name": "bghira/SimpleTuner",
+    "default_branch": "main",
+    "stars": 2966
+  },
+  {
+    "url": "https://github.com/chisomobanzi/Serpentine3D",
+    "commit": "21e525565d4b3f3b338f690b285bd2b9e939488c",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/ci.yml",
+    "test_workflows": [
+      ".github/workflows/build-linux-arm64.yml",
+      ".github/workflows/ci.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/build-macos.yml",
+      ".github/workflows/build-windows.yml",
+      ".github/workflows/pages.yml",
+      ".github/workflows/tests-windows.yml"
+    ],
+    "full_name": "chisomobanzi/Serpentine3D",
+    "default_branch": "main",
+    "stars": 187
+  },
+  {
+    "url": "https://github.com/clearcotelabs/clearcote-browser",
+    "commit": "6c0b833b8eb8e00b17f763a5ebb0ac3b0edb6bf6",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/mcp-ci.yml",
+    "test_workflows": [
+      ".github/workflows/mcp-ci.yml",
+      ".github/workflows/sdk-ci.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/docker.yml",
+      ".github/workflows/mcp-registry.yml",
+      ".github/workflows/mcp.yml",
+      ".github/workflows/npm.yml",
+      ".github/workflows/nuget.yml",
+      ".github/workflows/patch-integrity.yml",
+      ".github/workflows/pypi.yml",
+      ".github/workflows/stealth-coherence.yml"
+    ],
+    "full_name": "clearcotelabs/clearcote-browser",
+    "default_branch": "main",
+    "stars": 305
+  },
+  {
+    "url": "https://github.com/cuihuan/awesome-ai-gateway",
+    "commit": "0d58b9ecdcc7a222cbae4ed1819f6dc4e16fd6d6",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "test_workflows": [
+      ".github/workflows/ci.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/daily-update.yml",
+      ".github/workflows/link-check.yml",
+      ".github/workflows/stale-check.yml"
+    ],
+    "full_name": "cuihuan/awesome-ai-gateway",
+    "default_branch": "main",
+    "stars": 168
+  },
+  {
+    "url": "https://github.com/daymade/claude-code-skills",
+    "commit": "ed2b2e5c538f1f21563053c4f10ceb4366ef13c8",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "test_workflows": [
+      ".github/workflows/ci.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/benchmark.yml"
+    ],
+    "full_name": "daymade/claude-code-skills",
+    "default_branch": "main",
+    "stars": 1568
+  },
+  {
+    "url": "https://github.com/debops/debops",
+    "commit": "b9f883598b1f01becce9b74ee2924023ba68e89a",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/continuous-integration.yml",
+    "test_workflows": [
+      ".github/workflows/continuous-integration.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/ansible-lint.yml",
+      ".github/workflows/debops-ci-pipeline.yml",
+      ".github/workflows/docs.yml",
+      ".github/workflows/pre-commit.yml",
+      ".github/workflows/pypi-publish.yml",
+      ".github/workflows/super-linter.yml"
+    ],
+    "full_name": "debops/debops",
+    "default_branch": "master",
+    "stars": 1430
+  },
+  {
+    "url": "https://github.com/deepgram/deepgram-python-sdk",
+    "commit": "8ea628bd4360ec691ed2f5c696216ef34ef1a08e",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "test_workflows": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/release-please.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/context7.yml",
+      ".github/workflows/pr-title-check.yml",
+      ".github/workflows/tests-daily.yml"
+    ],
+    "full_name": "deepgram/deepgram-python-sdk",
+    "default_branch": "main",
+    "stars": 492
+  },
+  {
+    "url": "https://github.com/diefenbach/django-lfs",
+    "commit": "ece52c0552af5d6ba8302fb64827640aaa2997d8",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "test_workflows": [
+      ".github/workflows/ci.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/codeql.yml"
+    ],
+    "full_name": "diefenbach/django-lfs",
+    "default_branch": "main",
+    "stars": 640
+  },
+  {
+    "url": "https://github.com/elastic/elasticsearch-py",
+    "commit": "77cf979058864adf442cdce430f8f43b97c685dd",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/ci.yml",
+    "test_workflows": [
+      ".github/workflows/ci.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/ai-issue-spam-triage.yml",
+      ".github/workflows/ai-pr-review-external.yml",
+      ".github/workflows/ai-pr-review.yml",
+      ".github/workflows/backport.yml",
+      ".github/workflows/close-stale.yml",
+      ".github/workflows/close-unsigned-cla.yml",
+      ".github/workflows/docs-build.yml",
+      ".github/workflows/docs-deploy.yml",
+      ".github/workflows/docs-preview-cleanup.yml",
+      ".github/workflows/pypi-publish.yml"
+    ],
+    "full_name": "elastic/elasticsearch-py",
+    "default_branch": "main",
+    "stars": 4392
+  },
+  {
+    "url": "https://github.com/facebookresearch/audioseal",
+    "commit": "6e3302335731932182e0d8ae2b3731097990b1ae",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/lint_and_test.yaml",
+    "test_workflows": [
+      ".github/workflows/lint_and_test.yaml"
+    ],
+    "other_workflows": [],
+    "full_name": "facebookresearch/audioseal",
+    "default_branch": "main",
+    "stars": 814
+  },
+  {
+    "url": "https://github.com/google-deepmind/mujoco_warp",
+    "commit": "1105bb643558dbec069656f9ca4ca68f7831d69c",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "test_workflows": [
+      ".github/workflows/ci.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/nightly.yml",
+      ".github/workflows/pypi.yml"
+    ],
+    "full_name": "google-deepmind/mujoco_warp",
+    "default_branch": "main",
+    "stars": 1692
+  },
+  {
+    "url": "https://github.com/h5py/h5py",
+    "commit": "2f21f8610bf52f6b3e977f23b147a8d57b1e3de4",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/lowlevel-api-docs.yml",
+    "test_workflows": [
+      ".github/workflows/lowlevel-api-docs.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/build_wheels.yml",
+      ".github/workflows/gha-security-scan.yml"
+    ],
+    "full_name": "h5py/h5py",
+    "default_branch": "master",
+    "stars": 2266
+  },
+  {
+    "url": "https://github.com/hogeheer499-commits/strix-halo-guide",
+    "commit": "dc5eaf409b8e998818048343ddb296e622a1bcde",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/validate.yml",
+    "test_workflows": [
+      ".github/workflows/validate.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/authority-audit.yml"
+    ],
+    "full_name": "hogeheer499-commits/strix-halo-guide",
+    "default_branch": "main",
+    "stars": 378
+  },
+  {
+    "url": "https://github.com/huggingface/legion",
+    "commit": "86ce5d31cf3196a985bb0c930d16da817e755019",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "test_workflows": [
+      ".github/workflows/ci.yml"
+    ],
+    "other_workflows": [],
+    "full_name": "huggingface/legion",
+    "default_branch": "main",
+    "stars": 139
+  },
+  {
+    "url": "https://github.com/jfmlima/shelly-manager",
+    "commit": "2b30b3bdd2cd574525f620c89b11e464746f70d7",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/api-ci.yml",
+    "test_workflows": [
+      ".github/workflows/api-ci.yml",
+      ".github/workflows/cli-ci.yml",
+      ".github/workflows/core-ci.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/release.yml",
+      ".github/workflows/web-ci.yml"
+    ],
+    "full_name": "jfmlima/shelly-manager",
+    "default_branch": "main",
+    "stars": 133
+  },
+  {
+    "url": "https://github.com/kael-odin/awesome-academic-research-skills",
+    "commit": "43dbee88125bbe055826711e3af12a76a73c8b2a",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "test_workflows": [
+      ".github/workflows/ci.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/update-rankings.yml",
+      ".github/workflows/verify-pr.yml"
+    ],
+    "full_name": "kael-odin/awesome-academic-research-skills",
+    "default_branch": "main",
+    "stars": 347
+  },
+  {
+    "url": "https://github.com/lambdasec/frame",
+    "commit": "561026d2c37494a8320d2ef7475fe824d75cffb7",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/tests.yml",
+    "test_workflows": [
+      ".github/workflows/tests.yml"
+    ],
+    "other_workflows": [],
+    "full_name": "lambdasec/frame",
+    "default_branch": "main",
+    "stars": 143
+  },
+  {
+    "url": "https://github.com/mistralai/mistral-common",
+    "commit": "a6fe53786fc53beb1d4eb596acc8ed9151e7829a",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yaml",
+    "test_workflows": [
+      ".github/workflows/ci.yaml"
+    ],
+    "other_workflows": [
+      ".github/workflows/docs.yaml",
+      ".github/workflows/test_compat.yaml"
+    ],
+    "full_name": "mistralai/mistral-common",
+    "default_branch": "main",
+    "stars": 976
+  },
+  {
+    "url": "https://github.com/nicedreamzapp/claude-code-local",
+    "commit": "e5db8b12df11bff381d678a6ded2dc03b44e5d77",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "test_workflows": [
+      ".github/workflows/ci.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/docs.yml",
+      ".github/workflows/scorecard.yml"
+    ],
+    "full_name": "nicedreamzapp/claude-code-local",
+    "default_branch": "main",
+    "stars": 3644
+  },
+  {
+    "url": "https://github.com/nstarman/quax",
+    "commit": "d1a4f3ab15e0442c9c7be98834ad5937e95d2ccb",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "test_workflows": [
+      ".github/workflows/ci.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/build_docs.yml",
+      ".github/workflows/cd.yml",
+      ".github/workflows/codspeed.yml",
+      ".github/workflows/copilot-setup-steps.yml",
+      ".github/workflows/graphify.yml",
+      ".github/workflows/weekly.yml"
+    ],
+    "full_name": "nstarman/quax",
+    "default_branch": "main",
+    "stars": 146
+  },
+  {
+    "url": "https://github.com/patrick-toulme/pyptx",
+    "commit": "22bd9e199bda70ad4e2c1ea86512cf7f45c3b726",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "test_workflows": [
+      ".github/workflows/ci.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/build-wheels.yml",
+      ".github/workflows/deploy-docs.yml",
+      ".github/workflows/generate-docs.yml"
+    ],
+    "full_name": "patrick-toulme/pyptx",
+    "default_branch": "main",
+    "stars": 391
+  },
+  {
+    "url": "https://github.com/rhel-lightspeed/linux-mcp-server",
+    "commit": "51fdaeba356c6160efc93628c06db6e19c459517",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/ci.yml",
+    "test_workflows": [
+      ".github/workflows/ci.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/build-publish.yml",
+      ".github/workflows/canary.yml",
+      ".github/workflows/ci_installation.yaml",
+      ".github/workflows/docs.yml",
+      ".github/workflows/functional-tests.yml",
+      ".github/workflows/security-updates.yml",
+      ".github/workflows/sync-post-release-trigger.yml",
+      ".github/workflows/sync-post-release.yml",
+      ".github/workflows/update-python-requirements.yml"
+    ],
+    "full_name": "rhel-lightspeed/linux-mcp-server",
+    "default_branch": "main",
+    "stars": 333
+  },
+  {
+    "url": "https://github.com/stdlogits/neuron-lens",
+    "commit": "90f823803570f920683d5fd85249a9b38807d2c3",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/tests.yml",
+    "test_workflows": [
+      ".github/workflows/tests.yml"
+    ],
+    "other_workflows": [],
+    "full_name": "stdlogits/neuron-lens",
+    "default_branch": "main",
+    "stars": 125
+  },
+  {
+    "url": "https://github.com/sybil-solutions/local-ai-registry",
+    "commit": "dd7ea0c4b53c5cb772e2991e33d63fbaad76946f",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/ci.yml",
+    "test_workflows": [
+      ".github/workflows/ci.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/digest.yml",
+      ".github/workflows/ops.yml"
+    ],
+    "full_name": "sybil-solutions/local-ai-registry",
+    "default_branch": "main",
+    "stars": 543
+  },
+  {
+    "url": "https://github.com/teorth/erdosproblems",
+    "commit": "7d339eaf336c38d06859b3eb533efacc4b9e7cc3",
+    "language": "python",
+    "split": "dev",
+    "original_workflow": ".github/workflows/tests.yml",
+    "test_workflows": [
+      ".github/workflows/tests.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/deploy-pages.yml",
+      ".github/workflows/maintenance.yml",
+      ".github/workflows/update-formal-conjectures.yml",
+      ".github/workflows/update-forum-status.yml",
+      ".github/workflows/update-readme.yml",
+      ".github/workflows/validate.yml"
+    ],
+    "full_name": "teorth/erdosproblems",
+    "default_branch": "main",
+    "stars": 899
+  },
+  {
+    "url": "https://github.com/tfjgeorge/nngeometry",
+    "commit": "d4293d24117e07cb9a424aa758f51623f20c416b",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/test.yml",
+    "test_workflows": [
+      ".github/workflows/test.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/release.yml",
+      ".github/workflows/snapshot.yml"
+    ],
+    "full_name": "tfjgeorge/nngeometry",
+    "default_branch": "main",
+    "stars": 225
+  },
+  {
+    "url": "https://github.com/thetahealth/mirobody-eval",
+    "commit": "b79632543be875810a413f7fd5ede0571b09481b",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/ci.yml",
+    "test_workflows": [
+      ".github/workflows/ci.yml"
+    ],
+    "other_workflows": [],
+    "full_name": "thetahealth/mirobody-eval",
+    "default_branch": "main",
+    "stars": 486
+  },
+  {
+    "url": "https://github.com/zed-industries/awesome-gpui",
+    "commit": "a48cb44c18779c704408908f25241fce359a2a31",
+    "language": "python",
+    "split": "final",
+    "original_workflow": ".github/workflows/validate.yml",
+    "test_workflows": [
+      ".github/workflows/validate.yml"
+    ],
+    "other_workflows": [
+      ".github/workflows/auto-assign.yml",
+      ".github/workflows/update-readme.yml"
+    ],
+    "full_name": "zed-industries/awesome-gpui",
+    "default_branch": "main",
+    "stars": 2049
+  }
+]

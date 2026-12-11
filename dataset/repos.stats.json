@@ -1,0 +1,13 @@
+{
+  "kept": 41,
+  "by_language_and_split": {
+    "python/dev": 13,
+    "python/final": 28
+  },
+  "rejections": {
+    "python/excluded_by_review": 1,
+    "python/non_ubuntu_runner": 2
+  },
+  "api_calls": 0,
+  "cache_hits": 347
+}
