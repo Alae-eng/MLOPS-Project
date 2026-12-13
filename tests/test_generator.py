@@ -103,7 +103,12 @@ def test_secrets_rejected():
 def test_defaults_when_everything_is_none():
     f = _facts(SAMPLES[6])
     assert f["python_version"] == "3.12"
-    assert f["commands"] == ["pip install -r requirements.txt", "pytest"]
+    assert f["commands"] == ["pytest"]   # no install step is invented when none was detected
+
+
+def test_no_install_detected_means_no_install_step():
+    f = _facts(SAMPLES[5])   # pip, install None, unittest
+    assert f["commands"] == ["python -m unittest discover"]
 
 
 def test_poetry_gets_tool_install_and_docker():

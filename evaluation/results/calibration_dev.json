@@ -1,0 +1,50 @@
+{
+  "split": "dev",
+  "dataset_sha": "d7179f10b34546c4e42cf4ebfdb690a03016bedf",
+  "repos": {
+    "0xRadikal/Free-Telegram-Proxy": {
+      "reference_ok": true,
+      "reason": null,
+      "seconds": 136.4,
+      "notes": [
+        "job 'outputs-guard' not run (only the first test job is executed)",
+        "job 'e2e' not run (only the first test job is executed)"
+      ],
+      "workflow": ".github/workflows/ci.yml"
+    },
+    "Sagargupta16/awesome-mcp-servers": {
+      "reference_ok": true,
+      "reason": null,
+      "seconds": 31.6,
+      "notes": [
+        "job 'validate' not run (only the first test job is executed)",
+        "job 'link-check' not run (only the first test job is executed)",
+        "setup-python without python-version: 3.12 used"
+      ],
+      "workflow": ".github/workflows/lint.yml"
+    },
+    "Sarthzk/internship-tracker": {
+      "reference_ok": true,
+      "reason": null,
+      "seconds": 58.9,
+      "notes": [],
+      "workflow": ".github/workflows/tests.yml"
+    },
+    "SemiAnalysisAI/InferenceX": {
+      "reference_ok": false,
+      "reason": "install_failed: step 'Prepare test environment' exited 1",
+      "seconds": 325.9,
+      "notes": [
+        "matrix: only the first combination is run",
+        "condition of step 'Lint and format' ignored (step run): matrix.check == 'Lint'",
+        "condition of step 'Prepare test environment' ignored (step run): matrix.check == 'Tests'",
+        "condition of step 'Check CollectiveX coverage manifest' ignored (step run): matrix.check == 'Tests'",
+        "condition of step 'Check CollectiveX changelog' ignored (step run): matrix.check == 'Tests'",
+        "expression ${{ github.base_ref }} replaced by ''",
+        "expression ${{ github.event.pull_request.number }} replaced by ''",
+        "condition of step 'Run tests' ignored (step run): matrix.check == 'Tests'"
+      ],
+      "workflow": ".github/workflows/ci.yml"
+    }
+  }
+}

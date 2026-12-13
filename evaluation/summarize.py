@@ -16,10 +16,28 @@ def dataset_sha(path):
     return hashlib.sha1(Path(path).read_bytes()).hexdigest()
 
 
+def calibrated(ran, rows, dataset):
+    """run_pass_rate on the repos whose REAL CI passes in our container (see calibrate.py)."""
+    from evaluation.calibrate import load      # local import: calibrate imports this module
+    splits = {r["split"] for r in rows}
+    calib = load(splits.pop(), dataset) if len(splits) == 1 else {}
+    if not calib or not ran:
+        return {"run_pass_rate_calibrated": None, "n_run_calibrated": 0, "not_judgeable": {}}
+    judged = [r for r in ran if (calib.get(r["repo"]) or {}).get("reference_ok")]
+    return {
+        "n_run_calibrated": len(judged),
+        "run_pass_rate_calibrated": round(sum(r["run_ok"] for r in judged) / len(judged), 3) if judged else None,
+        # repos left out, with the reason the REAL CI failed in our container
+        "not_judgeable": {r["repo"]: (calib.get(r["repo"]) or {}).get("reason", "not calibrated")
+                          for r in ran if r not in judged},
+    }
+
+
 def summarize(results_file, dataset=ROOT / "dataset" / "repos.json"):
     rows = [json.loads(line) for line in Path(results_file).read_text(encoding="utf-8").splitlines() if line]
     scored = [r for r in rows if not r["error"]]
     n = len(scored)
+    ran = [r for r in scored if r.get("run_ok") is not None]   # None = not run / Docker problem
     summary = {
         "prompt_version": rows[0]["prompt_version"] if rows else None,
         "model": rows[0]["model"] if rows else None,
@@ -30,6 +48,12 @@ def summarize(results_file, dataset=ROOT / "dataset" / "repos.json"):
         "lint_pass_rate": round(sum(r["lint_ok"] for r in scored) / n, 3) if n else None,
         "avg_retries": round(sum(r["retries"] for r in scored) / n, 2) if n else None,
         "avg_seconds": round(sum(r["seconds"] for r in scored) / n, 1) if n else None,
+        "n_run": len(ran),
+        "run_pass_rate": round(sum(r["run_ok"] for r in ran) / len(ran), 3) if ran else None,
+        "avg_run_seconds": round(sum(r["run_seconds"] or 0 for r in ran) / len(ran), 1) if ran else None,
+        "run_failures": {r["repo"]: r.get("run_reason") for r in scored
+                         if r.get("run_ok") is False or (r.get("run_reason") or "").startswith("infra")},
+        **calibrated(ran, rows, dataset),
         "dataset_sha": dataset_sha(dataset),
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "failures": {r["repo"]: (r["error"] or r["lint_errors"][:3]) for r in rows

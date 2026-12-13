@@ -1,0 +1,400 @@
+[1m[31mERROR   [0m linux_mcp_server.audit:audit.py:97 Tool completed
+[31m[1m________ TestServices.test_get_service_status_with_nonexistent_service _________[0m
+
+self = <tests.tools.test_services.TestServices object at 0x7c077e4e7170>
+mcp_client = <fastmcp.client.client.Client object at 0x7c077da85880>
+
+    [0m[94masync[39;49;00m [94mdef[39;49;00m[90m [39;49;00m[92mtest_get_service_status_with_nonexistent_service[39;49;00m([96mself[39;49;00m, mcp_client):[90m[39;49;00m
+>       result = [94mawait[39;49;00m mcp_client.call_tool([90m[39;49;00m
+            [33m"[39;49;00m[33mget_service_status[39;49;00m[33m"[39;49;00m, arguments={[33m"[39;49;00m[33mhost[39;49;00m[33m"[39;49;00m: [33m"[39;49;00m[33mlocalhost[39;49;00m[33m"[39;49;00m, [33m"[39;49;00m[33mservice_name[39;49;00m[33m"[39;49;00m: [33m"[39;49;00m[33mnonexistent-service-xyz123[39;49;00m[33m"[39;49;00m}[90m[39;49;00m
+        )[90m[39;49;00m
+
+mcp_client = <fastmcp.client.client.Client object at 0x7c077da85880>
+self       = <tests.tools.test_services.TestServices object at 0x7c077e4e7170>
+
+[1m[31mtests/tools/test_services.py[0m:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+[1m[31m.venv/lib/python3.12/site-packages/fastmcp/client/mixins/tools.py[0m:311: in call_tool
+    [0m[94mreturn[39;49;00m [94mawait[39;49;00m [96mself[39;49;00m._parse_call_tool_result([90m[39;49;00m
+        arguments  = {'host': 'localhost', 'service_name': 'nonexistent-service-xyz123'}
+        meta       = None
+        name       = 'get_service_status'
+        progress_handler = None
+        raise_on_error = True
+        request_meta = {}
+        result     = CallToolResult(meta=None, content=[TextContent(type='text', text="Error calling tool 'get_service_status': Unable to find 'systemctl'", annotations=None, meta=None)], structuredContent=None, isError=True)
+        self       = <fastmcp.client.client.Client object at 0x7c077da85880>
+        task       = False
+        task_id    = None
+        timeout    = None
+        ttl        = 60000
+        version    = None
+[1m[31m.venv/lib/python3.12/site-packages/fastmcp/client/mixins/tools.py[0m:200: in _parse_call_tool_result
+    [0m[94mreturn[39;49;00m [94mawait[39;49;00m _parse_call_tool_result([90m[39;49;00m
+        name       = 'get_service_status'
+        raise_on_error = True
+        result     = CallToolResult(meta=None, content=[TextContent(type='text', text="Error calling tool 'get_service_status': Unable to find 'systemctl'", annotations=None, meta=None)], structuredContent=None, isError=True)
+        self       = <fastmcp.client.client.Client object at 0x7c077da85880>
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'get_service_status'
+result = CallToolResult(meta=None, content=[TextContent(type='text', text="Error calling tool 'get_service_status': Unable to find 'systemctl'", annotations=None, meta=None)], structuredContent=None, isError=True)
+tool_output_schemas = {}
+list_tools_fn = <bound method ClientSession.list_tools of <mcp.client.session.ClientSession object at 0x7c077da989b0>>
+client_name = 'Client-e9c5', raise_on_error = True
+
+    [0m[94masync[39;49;00m [94mdef[39;49;00m[90m [39;49;00m[92m_parse_call_tool_result[39;49;00m([90m[39;49;00m
+        name: [96mstr[39;49;00m,[90m[39;49;00m
+        result: mcp.types.CallToolResult,[90m[39;49;00m
+        tool_output_schemas: [96mdict[39;49;00m[[96mstr[39;49;00m, [96mdict[39;49;00m[[96mstr[39;49;00m, Any] | [94mNone[39;49;00m],[90m[39;49;00m
+        list_tools_fn: Any,  [90m# Callable[[], Awaitable[None]][39;49;00m[90m[39;49;00m
+        client_name: [96mstr[39;49;00m | [94mNone[39;49;00m = [94mNone[39;49;00m,[90m[39;49;00m
+        raise_on_error: [96mbool[39;49;00m = [94mFalse[39;49;00m,[90m[39;49;00m
+    ) -> CallToolResult:[90m[39;49;00m
+    [90m    [39;49;00m[33m"""Parse an mcp.types.CallToolResult into our CallToolResult dataclass.[39;49;00m
+    [33m[39;49;00m
+    [33m    Args:[39;49;00m
+    [33m        name: Tool name (for schema lookup)[39;49;00m
+    [33m        result: Raw MCP protocol result[39;49;00m
+    [33m        tool_output_schemas: Dictionary mapping tool names to their output schemas[39;49;00m
+    [33m        list_tools_fn: Async function to refresh tool schemas if needed[39;49;00m
+    [33m        client_name: Optional client name for logging[39;49;00m
+    [33m        raise_on_error: Whether to raise ToolError on errors[39;49;00m
+    [33m[39;49;00m
+    [33m    Returns:[39;49;00m
+    [33m        CallToolResult: Parsed result with structured data[39;49;00m
+    [33m    """[39;49;00m[90m[39;49;00m
+        [90m# Local import: CallToolResult is under TYPE_CHECKING at module level to[39;49;00m[90m[39;49;00m
+        [90m# avoid a circular import (client.client -> mixins.tools -> client.client),[39;49;00m[90m[39;49;00m
+        [90m# but we need the concrete class here to construct the return value.[39;49;00m[90m[39;49;00m
+        [94mfrom[39;49;00m[90m [39;49;00m[04m[96mfastmcp[39;49;00m[04m[96m.[39;49;00m[04m[96mclient[39;49;00m[04m[96m.[39;49;00m[04m[96mclient[39;49;00m[90m [39;49;00m[94mimport[39;49;00m CallToolResult[90m[39;49;00m
+    [90m[39;49;00m
+        data = [94mNone[39;49;00m[90m[39;49;00m
+        [94mif[39;49;00m result.isError [95mand[39;49;00m raise_on_error:[90m[39;49;00m
+            [94mif[39;49;00m result.content [95mand[39;49;00m [96misinstance[39;49;00m(result.content[[94m0[39;49;00m], mcp.types.TextContent):[90m[39;49;00m
+                msg = result.content[[94m0[39;49;00m].text[90m[39;49;00m
+            [94melse[39;49;00m:[90m[39;49;00m
+                msg = [33mf[39;49;00m[33m"[39;49;00m[33mTool [39;49;00m[33m'[39;49;00m[33m{[39;49;00mname[33m}[39;49;00m[33m'[39;49;00m[33m returned an error[39;49;00m[33m"[39;49;00m[90m[39;49;00m
+>           [94mraise[39;49;00m ToolError(msg)[90m[39;49;00m
+[1m[31mE           fastmcp.exceptions.ToolError: Error calling tool 'get_service_status': Unable to find 'systemctl'[0m
+
+CallToolResult = <class 'fastmcp.client.client.CallToolResult'>
+client_name = 'Client-e9c5'
+data       = None
+list_tools_fn = <bound method ClientSession.list_tools of <mcp.client.session.ClientSession object at 0x7c077da989b0>>
+msg        = "Error calling tool 'get_service_status': Unable to find 'systemctl'"
+name       = 'get_service_status'
+raise_on_error = True
+result     = CallToolResult(meta=None, content=[TextContent(type='text', text="Error calling tool 'get_service_status': Unable to find 'systemctl'", annotations=None, meta=None)], structuredContent=None, isError=True)
+tool_output_schemas = {}
+
+[1m[31m.venv/lib/python3.12/site-packages/fastmcp/client/mixins/tools.py[0m:425: ToolError
+----------------------------- Captured stderr call -----------------------------
+                    Error calling tool 'get_service_status'                     
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /home/runner/work/repo/.venv/lib/python3.12/site-package │
+                    │ s/fastmcp/server/server.py:1390 in call_tool             │
+                    │                                                          │
+                    │ /home/runner/work/repo/.venv/lib/python3.12/site-package │
+                    │ s/fastmcp/tools/base.py:421 in _run                      │
+                    │                                                          │
+                    │                 ... 8 frames hidden ...                  │
+                    │                                                          │
+                    │ /home/runner/work/repo/src/linux_mcp_server/connection/s │
+                    │ sh.py:456 in _execute_local                              │
+                    │                                                          │
+                    │   453 │   with log_command_execution(shlex.join(command) │
+                    │       as execution:                                      │
+                    │   454 │   │   bin = command[0]                           │
+                    │   455 │   │   if not Path(bin).is_absolute():            │
+                    │ ❱ 456 │   │   │   bin = get_bin_path(bin)                │
+                    │   457 │   │                                              │
+                    │   458 │   │   full_command = [bin, *command[1:]]         │
+                    │   459 │   │   timeout = CONFIG.command_timeout           │
+                    │                                                          │
+                    │ /home/runner/work/repo/src/linux_mcp_server/connection/s │
+                    │ sh.py:293 in get_bin_path                                │
+                    │                                                          │
+                    │   290 │   path = os.pathsep.join(path)                   │
+                    │   291 │   bin_path = shutil.which(command, path=path)    │
+                    │   292 │   if bin_path is None:                           │
+                    │ ❱ 293 │   │   raise FileNotFoundError(f"Unable to find ' │
+                    │   294 │                                                  │
+                    │   295 │   return bin_path                                │
+                    │   296                                                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    FileNotFoundError: Unable to find 'systemctl'               
+------------------------------ Captured log call -------------------------------
+[1m[31mERROR   [0m linux_mcp_server.audit:audit.py:97 Command completed
+[1m[31mERROR   [0m fastmcp.server.server:server.py:1421 Error calling tool 'get_service_status'
+Traceback (most recent call last):
+  File "/home/runner/work/repo/.venv/lib/python3.12/site-packages/fastmcp/server/server.py", line 1390, in call_tool
+    return await tool._run(arguments or {}, task_meta=task_meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/.venv/lib/python3.12/site-packages/fastmcp/tools/base.py", line 421, in _run
+    return await self.run(arguments)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/.venv/lib/python3.12/site-packages/fastmcp/tools/function_tool.py", line 418, in run
+    result = await self._execute(type_adapter, exec_is_async, arguments)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/.venv/lib/python3.12/site-packages/fastmcp/tools/function_tool.py", line 465, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "/home/runner/work/repo/.venv/lib/python3.12/site-packages/fastmcp/tools/function_tool.py", line 88, in wrapper
+    return await fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/src/linux_mcp_server/server.py", line 235, in redacting
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/src/linux_mcp_server/tools/services.py", line 75, in get_service_status
+    _, stdout, stderr = await cmd.run(host=host, service_name=service_name)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/src/linux_mcp_server/commands.py", line 48, in run
+    returncode, stdout, stderr = await execute_with_fallback(tuple(args), fallback=self.fallback, host=host)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/src/linux_mcp_server/connection/ssh.py", line 424, in execute_with_fallback
+    returncode, stdout, stderr = await execute_command(args, host=host, encoding=encoding, **kwargs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/src/linux_mcp_server/connection/ssh.py", line 385, in execute_command
+    return await _execute_local(command, encoding=encoding, description=description)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/src/linux_mcp_server/connection/ssh.py", line 456, in _execute_local
+    bin = get_bin_path(bin)
+          ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/src/linux_mcp_server/connection/ssh.py", line 293, in get_bin_path
+    raise FileNotFoundError(f"Unable to find '{command}'")
+FileNotFoundError: Unable to find 'systemctl'
+[1m[31mERROR   [0m linux_mcp_server.audit:audit.py:97 Tool completed
+[31m[1m_______________________ TestServices.test_list_services ________________________[0m
+
+self = <tests.tools.test_services.TestServices object at 0x7c077e4a8a70>
+mcp_client = <fastmcp.client.client.Client object at 0x7c077df64ef0>
+
+    [0m[94masync[39;49;00m [94mdef[39;49;00m[90m [39;49;00m[92mtest_list_services[39;49;00m([96mself[39;49;00m, mcp_client):[90m[39;49;00m
+>       result = [94mawait[39;49;00m mcp_client.call_tool([33m"[39;49;00m[33mlist_services[39;49;00m[33m"[39;49;00m, {[33m"[39;49;00m[33mhost[39;49;00m[33m"[39;49;00m: [33m"[39;49;00m[33mlocalhost[39;49;00m[33m"[39;49;00m})[90m[39;49;00m
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+
+mcp_client = <fastmcp.client.client.Client object at 0x7c077df64ef0>
+self       = <tests.tools.test_services.TestServices object at 0x7c077e4a8a70>
+
+[1m[31mtests/tools/test_services.py[0m:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+[1m[31m.venv/lib/python3.12/site-packages/fastmcp/client/mixins/tools.py[0m:311: in call_tool
+    [0m[94mreturn[39;49;00m [94mawait[39;49;00m [96mself[39;49;00m._parse_call_tool_result([90m[39;49;00m
+        arguments  = {'host': 'localhost'}
+        meta       = None
+        name       = 'list_services'
+        progress_handler = None
+        raise_on_error = True
+        request_meta = {}
+        result     = CallToolResult(meta=None, content=[TextContent(type='text', text="Error calling tool 'list_services': Unable to find 'systemctl'", annotations=None, meta=None)], structuredContent=None, isError=True)
+        self       = <fastmcp.client.client.Client object at 0x7c077df64ef0>
+        task       = False
+        task_id    = None
+        timeout    = None
+        ttl        = 60000
+        version    = None
+[1m[31m.venv/lib/python3.12/site-packages/fastmcp/client/mixins/tools.py[0m:200: in _parse_call_tool_result
+    [0m[94mreturn[39;49;00m [94mawait[39;49;00m _parse_call_tool_result([90m[39;49;00m
+        name       = 'list_services'
+        raise_on_error = True
+        result     = CallToolResult(meta=None, content=[TextContent(type='text', text="Error calling tool 'list_services': Unable to find 'systemctl'", annotations=None, meta=None)], structuredContent=None, isError=True)
+        self       = <fastmcp.client.client.Client object at 0x7c077df64ef0>
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'list_services'
+result = CallToolResult(meta=None, content=[TextContent(type='text', text="Error calling tool 'list_services': Unable to find 'systemctl'", annotations=None, meta=None)], structuredContent=None, isError=True)
+tool_output_schemas = {}
+list_tools_fn = <bound method ClientSession.list_tools of <mcp.client.session.ClientSession object at 0x7c077d81e240>>
+client_name = 'Client-bf3b', raise_on_error = True
+
+    [0m[94masync[39;49;00m [94mdef[39;49;00m[90m [39;49;00m[92m_parse_call_tool_result[39;49;00m([90m[39;49;00m
+        name: [96mstr[39;49;00m,[90m[39;49;00m
+        result: mcp.types.CallToolResult,[90m[39;49;00m
+        tool_output_schemas: [96mdict[39;49;00m[[96mstr[39;49;00m, [96mdict[39;49;00m[[96mstr[39;49;00m, Any] | [94mNone[39;49;00m],[90m[39;49;00m
+        list_tools_fn: Any,  [90m# Callable[[], Awaitable[None]][39;49;00m[90m[39;49;00m
+        client_name: [96mstr[39;49;00m | [94mNone[39;49;00m = [94mNone[39;49;00m,[90m[39;49;00m
+        raise_on_error: [96mbool[39;49;00m = [94mFalse[39;49;00m,[90m[39;49;00m
+    ) -> CallToolResult:[90m[39;49;00m
+    [90m    [39;49;00m[33m"""Parse an mcp.types.CallToolResult into our CallToolResult dataclass.[39;49;00m
+    [33m[39;49;00m
+    [33m    Args:[39;49;00m
+    [33m        name: Tool name (for schema lookup)[39;49;00m
+    [33m        result: Raw MCP protocol result[39;49;00m
+    [33m        tool_output_schemas: Dictionary mapping tool names to their output schemas[39;49;00m
+    [33m        list_tools_fn: Async function to refresh tool schemas if needed[39;49;00m
+    [33m        client_name: Optional client name for logging[39;49;00m
+    [33m        raise_on_error: Whether to raise ToolError on errors[39;49;00m
+    [33m[39;49;00m
+    [33m    Returns:[39;49;00m
+    [33m        CallToolResult: Parsed result with structured data[39;49;00m
+    [33m    """[39;49;00m[90m[39;49;00m
+        [90m# Local import: CallToolResult is under TYPE_CHECKING at module level to[39;49;00m[90m[39;49;00m
+        [90m# avoid a circular import (client.client -> mixins.tools -> client.client),[39;49;00m[90m[39;49;00m
+        [90m# but we need the concrete class here to construct the return value.[39;49;00m[90m[39;49;00m
+        [94mfrom[39;49;00m[90m [39;49;00m[04m[96mfastmcp[39;49;00m[04m[96m.[39;49;00m[04m[96mclient[39;49;00m[04m[96m.[39;49;00m[04m[96mclient[39;49;00m[90m [39;49;00m[94mimport[39;49;00m CallToolResult[90m[39;49;00m
+    [90m[39;49;00m
+        data = [94mNone[39;49;00m[90m[39;49;00m
+        [94mif[39;49;00m result.isError [95mand[39;49;00m raise_on_error:[90m[39;49;00m
+            [94mif[39;49;00m result.content [95mand[39;49;00m [96misinstance[39;49;00m(result.content[[94m0[39;49;00m], mcp.types.TextContent):[90m[39;49;00m
+                msg = result.content[[94m0[39;49;00m].text[90m[39;49;00m
+            [94melse[39;49;00m:[90m[39;49;00m
+                msg = [33mf[39;49;00m[33m"[39;49;00m[33mTool [39;49;00m[33m'[39;49;00m[33m{[39;49;00mname[33m}[39;49;00m[33m'[39;49;00m[33m returned an error[39;49;00m[33m"[39;49;00m[90m[39;49;00m
+>           [94mraise[39;49;00m ToolError(msg)[90m[39;49;00m
+[1m[31mE           fastmcp.exceptions.ToolError: Error calling tool 'list_services': Unable to find 'systemctl'[0m
+
+CallToolResult = <class 'fastmcp.client.client.CallToolResult'>
+client_name = 'Client-bf3b'
+data       = None
+list_tools_fn = <bound method ClientSession.list_tools of <mcp.client.session.ClientSession object at 0x7c077d81e240>>
+msg        = "Error calling tool 'list_services': Unable to find 'systemctl'"
+name       = 'list_services'
+raise_on_error = True
+result     = CallToolResult(meta=None, content=[TextContent(type='text', text="Error calling tool 'list_services': Unable to find 'systemctl'", annotations=None, meta=None)], structuredContent=None, isError=True)
+tool_output_schemas = {}
+
+[1m[31m.venv/lib/python3.12/site-packages/fastmcp/client/mixins/tools.py[0m:425: ToolError
+----------------------------- Captured stderr call -----------------------------
+[12/13/26 18:23:22] Error calling tool 'list_services'                          
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /home/runner/work/repo/.venv/lib/python3.12/site-package │
+                    │ s/fastmcp/server/server.py:1390 in call_tool             │
+                    │                                                          │
+                    │ /home/runner/work/repo/.venv/lib/python3.12/site-package │
+                    │ s/fastmcp/tools/base.py:421 in _run                      │
+                    │                                                          │
+                    │                 ... 8 frames hidden ...                  │
+                    │                                                          │
+                    │ /home/runner/work/repo/src/linux_mcp_server/connection/s │
+                    │ sh.py:456 in _execute_local                              │
+                    │                                                          │
+                    │   453 │   with log_command_execution(shlex.join(command) │
+                    │       as execution:                                      │
+                    │   454 │   │   bin = command[0]                           │
+                    │   455 │   │   if not Path(bin).is_absolute():            │
+                    │ ❱ 456 │   │   │   bin = get_bin_path(bin)                │
+                    │   457 │   │                                              │
+                    │   458 │   │   full_command = [bin, *command[1:]]         │
+                    │   459 │   │   timeout = CONFIG.command_timeout           │
+                    │                                                          │
+                    │ /home/runner/work/repo/src/linux_mcp_server/connection/s │
+                    │ sh.py:293 in get_bin_path                                │
+                    │                                                          │
+                    │   290 │   path = os.pathsep.join(path)                   │
+                    │   291 │   bin_path = shutil.which(command, path=path)    │
+                    │   292 │   if bin_path is None:                           │
+                    │ ❱ 293 │   │   raise FileNotFoundError(f"Unable to find ' │
+                    │   294 │                                                  │
+                    │   295 │   return bin_path                                │
+                    │   296                                                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    FileNotFoundError: Unable to find 'systemctl'               
+------------------------------ Captured log call -------------------------------
+[1m[31mERROR   [0m linux_mcp_server.audit:audit.py:97 Command completed
+[1m[31mERROR   [0m fastmcp.server.server:server.py:1421 Error calling tool 'list_services'
+Traceback (most recent call last):
+  File "/home/runner/work/repo/.venv/lib/python3.12/site-packages/fastmcp/server/server.py", line 1390, in call_tool
+    return await tool._run(arguments or {}, task_meta=task_meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/.venv/lib/python3.12/site-packages/fastmcp/tools/base.py", line 421, in _run
+    return await self.run(arguments)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/.venv/lib/python3.12/site-packages/fastmcp/tools/function_tool.py", line 418, in run
+    result = await self._execute(type_adapter, exec_is_async, arguments)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/.venv/lib/python3.12/site-packages/fastmcp/tools/function_tool.py", line 465, in _execute
+    result = await result
+             ^^^^^^^^^^^^
+  File "/home/runner/work/repo/.venv/lib/python3.12/site-packages/fastmcp/tools/function_tool.py", line 88, in wrapper
+    return await fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/src/linux_mcp_server/server.py", line 235, in redacting
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/src/linux_mcp_server/tools/services.py", line 33, in list_services
+    returncode, stdout, stderr = await cmd.run(host=host)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/src/linux_mcp_server/commands.py", line 48, in run
+    returncode, stdout, stderr = await execute_with_fallback(tuple(args), fallback=self.fallback, host=host)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/src/linux_mcp_server/connection/ssh.py", line 424, in execute_with_fallback
+    returncode, stdout, stderr = await execute_command(args, host=host, encoding=encoding, **kwargs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/src/linux_mcp_server/connection/ssh.py", line 385, in execute_command
+    return await _execute_local(command, encoding=encoding, description=description)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/src/linux_mcp_server/connection/ssh.py", line 456, in _execute_local
+    bin = get_bin_path(bin)
+          ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/src/linux_mcp_server/connection/ssh.py", line 293, in get_bin_path
+    raise FileNotFoundError(f"Unable to find '{command}'")
+FileNotFoundError: Unable to find 'systemctl'
+[1m[31mERROR   [0m linux_mcp_server.audit:audit.py:97 Tool completed
+[33m=============================== warnings summary ===============================[0m
+.venv/lib/python3.12/site-packages/authlib/integrations/httpx_client/assertion_client.py:5
+  /home/runner/work/repo/.venv/lib/python3.12/site-packages/authlib/integrations/httpx_client/assertion_client.py:5: AuthlibDeprecationWarning: The httpx module is deprecated; please use httpx2 instead.
+    from ._compat import httpx2
+
+tests/connection/ssh/test_host_key_verification.py::test_known_hosts_configuration[disabled_logs_warning]
+tests/connection/ssh/test_host_key_verification.py::test_known_hosts_configuration[disabled_overrides_custom]
+tests/connection/ssh/test_host_key_verification.py::test_known_hosts_configuration[enabled_default_path]
+tests/connection/ssh/test_host_key_verification.py::test_known_hosts_configuration[enabled_custom_path]
+  /home/runner/work/repo/src/linux_mcp_server/connection/ssh.py:177: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    log_ssh_connect(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/_vendor/test_vendor.py::test_vendored_warning
+  /home/runner/work/repo/src/linux_mcp_server/_vendor/__init__.py:50: UserWarning: Detected already loaded module(s): pkgutil, sys
+    warnings.warn(f"Detected already loaded module(s): {', '.join(sorted(already_loaded_modules))}")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                       Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------
+src/linux_mcp_server/auth.py                  45      1     24      1    97%   109
+src/linux_mcp_server/auth_policy.py          136     12     58      9    89%   49, 51, 60, 66, 81, 103-104, 128, 173-174, 210-211
+src/linux_mcp_server/commands.py              58      4     16      2    86%   62-64, 443
+src/linux_mcp_server/connection/ssh.py       181      6     44      2    96%   144-145, 271-272, 428-429
+src/linux_mcp_server/formatters.py           124      2     54      3    97%   92, 97, 128->130
+src/linux_mcp_server/logging_config.py        91      2     26      0    98%   36-37
+src/linux_mcp_server/mcp_app.py               30      0     10      1    98%   41->44
+src/linux_mcp_server/parsers.py              326     18    148     17    93%   48, 59, 66, 71, 104, 113, 118, 207->204, 219->204, 244, 250->242, 477-479, 486->485, 497, 522-523, 531-532, 639->624, 676->669, 681-682, 686->669
+src/linux_mcp_server/redaction/engine.py     163      4     68      2    97%   159-160, 204, 361
+src/linux_mcp_server/server.py               235      1     48      1    99%   72
+src/linux_mcp_server/tools/run_script.py     191      5     36      2    96%   410, 562-565, 572->574
+src/linux_mcp_server/tools/services.py        47      8     18      5    74%   36, 43->46, 80-82, 118-120, 123
+src/linux_mcp_server/tools/storage.py         83      1     18      1    98%   229->237, 235
+src/linux_mcp_server/utils/enum.py            10      4      2      1    58%   6-7, 12, 16
+tests/_vendor/test_vendor.py                  41      0      4      1    98%   28->27
+tests/conftest.py                            102      1     14      3    97%   82->87, 83->85, 116
+tests/test_server.py                         496      0     26      1    99%   251->exit
+tests/tools/test_services.py                  53     13      0      0    75%   12-18, 31-33, 39-45, 52-58, 65-72
+--------------------------------------------------------------------------------------
+TOTAL                                       9452     82   1124     52    99%
+
+121 files skipped due to complete coverage.
+Coverage HTML written to dir coverage/htmlcov
+============================= slowest 10 durations =============================
+1.86s call     tests/gatekeeper/test_check_run_script.py::TestCheckRunScript::test_with_stats
+1.80s call     tests/tools/test_pcp.py::TestQueryPcpMetrics::test_end_before_start_is_rejected
+1.30s call     tests/tools/test_run_script.py::TestExecuteScriptMCP::test_execute_exception_sets_failure
+1.27s call     tests/test_server.py::test_execution_errors_become_tool_errors[remote_refused]
+1.25s call     tests/test_server.py::TestToolErrorRedaction::test_a_secret_in_the_cause_is_not_reported
+1.23s call     tests/tools/test_system_info.py::test_system_info_tools_exception[get_cpu_information-model]
+1.18s call     tests/test_server.py::test_execution_errors_become_tool_errors[local_spawn]
+1.15s call     tests/tools/test_system_info.py::TestPcpStatus::test_check_exceptions_are_reported
+1.13s call     tests/tools/test_system_info.py::test_system_info_tools_exception[get_system_information-hostname]
+1.07s call     tests/tools/test_run_script.py::TestRunScriptMCP::test_execute_exception_sets_failure
+[36m[1m=========================== short test summary info ============================[0m
+[33mXFAIL[0m tests/test_server.py::[1mTestToolErrorRedaction::test_a_secret_in_the_cause_is_not_reported[0m - FastMCP logs the chain before the middleware sees it
+[31mFAILED[0m tests/tools/test_services.py::[1mTestServices::test_get_service_logs[0m - fastmcp.exceptions.ToolError: Error calling tool 'get_service_logs': Unable to find 'journalctl'
+[31mFAILED[0m tests/tools/test_services.py::[1mTestServices::test_get_service_status[nonexistent-service-xyz123-expected1][0m - fastmcp.exceptions.ToolError: Error calling tool 'get_service_status': Unable to find 'systemctl'
+[31mFAILED[0m tests/tools/test_services.py::[1mTestServices::test_get_service_status[sshd.service-expected0][0m - fastmcp.exceptions.ToolError: Error calling tool 'get_service_status': Unable to find 'systemctl'
+[31mFAILED[0m tests/tools/test_services.py::[1mTestServices::test_get_service_logs_with_nonexistent_service[0m - fastmcp.exceptions.ToolError: Error calling tool 'get_service_logs': Unable to find 'journalctl'
+[31mFAILED[0m tests/tools/test_services.py::[1mTestServices::test_get_service_status_with_nonexistent_service[0m - fastmcp.exceptions.ToolError: Error calling tool 'get_service_status': Unable to find 'systemctl'
+[31mFAILED[0m tests/tools/test_services.py::[1mTestServices::test_list_services[0m - fastmcp.exceptions.ToolError: Error calling tool 'list_services': Unable to find 'systemctl'
+[31m======= [31m[1m6 failed[0m, [32m1274 passed[0m, [33m1 xfailed[0m, [33m6 warnings[0m[31m in 97.26s (0:01:37)[0m[31m =======[0m
+##runok step 2 exit 1
