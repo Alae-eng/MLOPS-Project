@@ -18,7 +18,7 @@ from pathlib import Path
 
 PROMPTS_DIR = Path(__file__).resolve().parent.parent / "prompts"
 
-_SECTION_RE = re.compile(r"^=== (SYSTEM|USER|FIX) ===[ \t]*$", re.M)
+_SECTION_RE = re.compile(r"^=== ([A-Z]+) ===[ \t]*$", re.M)
 
 
 def current_version() -> str:
@@ -26,14 +26,17 @@ def current_version() -> str:
     return (PROMPTS_DIR / "CURRENT").read_text(encoding="utf-8").strip()
 
 
-def load(version: str) -> dict[str, str]:
-    """Return {"SYSTEM": ..., "USER": ..., "FIX": ...} for a prompt version."""
+def load(version: str, required=("SYSTEM", "USER", "FIX")) -> dict[str, str]:
+    """Return {"SYSTEM": ..., "USER": ..., "FIX": ...} for a prompt version.
+
+    `required` lists the sections the caller needs (the agent's prompt has others).
+    """
     path = PROMPTS_DIR / f"{version}.txt"
     text = path.read_text(encoding="utf-8")
     parts = _SECTION_RE.split(text)
     # parts = [before, name1, body1, name2, body2, ...]
     sections = {name: body.strip() for name, body in zip(parts[1::2], parts[2::2])}
-    missing = {"SYSTEM", "USER", "FIX"} - sections.keys()
+    missing = set(required) - sections.keys()
     if missing:
         raise ValueError(f"{path} is missing sections: {sorted(missing)}")
     return sections

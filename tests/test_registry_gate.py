@@ -175,3 +175,16 @@ def test_ci_check_catches_unscored_prompt_switch(reg):
 
 def test_ci_check_with_nothing_accepted(reg):
     assert check_committed(reg) is None
+
+
+def test_agent_runs_are_separate_experiments(reg):
+    plain = reg.register(results(reg, "r1", passes=3))
+    path = results(reg, "r2", passes=3)
+    path.write_text("".join(
+        json.dumps({**json.loads(l), "agent": "agent-v1/qwen2.5-coder:7b"}) + "\n"
+        for l in path.read_text().splitlines()))
+    with_agent = reg.register(path)
+    assert plain["agent"] is None and with_agent["agent"] == "agent-v1/qwen2.5-coder:7b"
+    assert "agent-agent-v1" in with_agent["experiment_id"]
+    reg.promote(with_agent)
+    assert reg.current()["agent"] == "agent-v1/qwen2.5-coder:7b"

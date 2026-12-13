@@ -39,10 +39,17 @@ def safe(name):
     return re.sub(r"[^A-Za-z0-9._-]+", "-", str(name))
 
 
-def score_repo(repo, generator, keep_dir, out_dir, run=False):
+def agent_name():
+    """Label of Member B's repo agent, recorded in each row when --agent is used."""
+    import agent
+    return f"{agent.AGENT_PROMPT_VERSION}/{agent.AGENT_MODEL}"
+
+
+def score_repo(repo, generator, keep_dir, out_dir, run=False, use_agent=False):
     row = {"repo": repo["full_name"], "split": repo["split"], "lint_ok": None, "retries": None,
            "run_ok": None, "seconds": None, "prompt_version": generator.PROMPT_VERSION,
-           "model": generator.MODEL, "lint_errors": [], "detected": None, "error": None}
+           "model": generator.MODEL, "agent": agent_name() if use_agent else None,
+           "lint_errors": [], "detected": None, "error": None}
     start = time.time()
     try:
         with checkout(repo["url"], repo["commit"], keep_dir=keep_dir) as path:
@@ -50,7 +57,21 @@ def score_repo(repo, generator, keep_dir, out_dir, run=False):
                 # a kept clone is reused, so it is not modified; the detectors never
                 # read .github/ and the generator only sees the detected dict anyway
                 shutil.rmtree(path / ".github" / "workflows", ignore_errors=True)
-            row["detected"] = detect(path)
+            if use_agent:
+                # The agent reads the repo too (it can't see .github/), so it must
+                # run while the checkout exists. Its result replaces detect().
+                from agent import run_agent
+                try:
+                    found = run_agent(path)
+                except Exception as exc:  # infrastructure problem (e.g. LLM server down)
+                    row["error"] = f"agent: {type(exc).__name__}: {str(exc)[:200]}"
+                    return row
+                row["detected"] = found["detected"]
+                row["agent_facts"] = found["facts"]
+                row["agent_rejected"] = len(found["rejected"])
+                row["agent_seconds"] = found["seconds"]
+            else:
+                row["detected"] = detect(path)
     except (subprocess.SubprocessError, OSError) as exc:
         row["error"] = f"checkout: {str(exc)[:200]}"
         return row
@@ -82,6 +103,8 @@ def main():
     p.add_argument("--keep-clones", action="store_true", help=f"reuse checkouts in {CLONES}")
     p.add_argument("--run", action="store_true",
                    help="also execute each workflow in Docker (run_ok); slow, minutes per repo")
+    p.add_argument("--agent", action="store_true",
+                   help="complete the detector dict with Member B's repo agent (agent/); needs Ollama")
     args = p.parse_args()
 
     find_actionlint()  # fail early with a clear message
@@ -91,14 +114,15 @@ def main():
         repos = [r for r in repos if r["split"] == args.split]
     repos = repos[:args.limit] if args.limit else repos
 
-    run_name = f"{safe(generator.PROMPT_VERSION)}__{safe(generator.MODEL)}__{args.split}"
+    agent_part = f"__agent-{safe(agent_name())}" if args.agent else ""
+    run_name = f"{safe(generator.PROMPT_VERSION)}__{safe(generator.MODEL)}{agent_part}__{args.split}"
     out_dir = RESULTS / "workflows" / run_name
     out_dir.mkdir(parents=True, exist_ok=True)
     results_file = RESULTS / f"{run_name}.jsonl"
 
     rows = []
     for i, repo in enumerate(repos, 1):
-        row = score_repo(repo, generator, CLONES if args.keep_clones else None, out_dir, args.run)
+        row = score_repo(repo, generator, CLONES if args.keep_clones else None, out_dir, args.run, args.agent)
         rows.append(row)
         status = "ERROR " + row["error"] if row["error"] else ("lint ok" if row["lint_ok"] else
                                                                f"lint FAILED: {row['lint_errors'][0]}")

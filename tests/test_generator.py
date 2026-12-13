@@ -167,3 +167,47 @@ def test_infra_error_raises(monkeypatch):
     monkeypatch.setattr(gen_mod, "OLLAMA_URL", "http://127.0.0.1:9")  # nothing listens here
     with pytest.raises(GeneratorInfraError):
         generate(SAMPLES[0])
+
+
+# ---- agent facts (system_packages, env_vars, setup_steps) -----------------------
+
+AGENT_DETECTED = {**SAMPLES[0], "system_packages": ["libgeos-dev", "libpq-dev"],
+                  "env_vars": {"APP_ENV": "test"}, "setup_steps": ["git submodule update --init --recursive"]}
+
+
+def test_agent_facts_become_commands_in_order():
+    f = _facts(AGENT_DETECTED)
+    assert f["commands"] == [
+        "git submodule update --init --recursive",
+        "sudo apt-get update",
+        "sudo apt-get install -y libgeos-dev libpq-dev",
+        "pip install -r requirements.txt",
+        "pytest",
+    ]
+    assert f["env_vars"] == {"APP_ENV": "test"}
+
+
+def test_without_agent_fields_commands_are_unchanged():
+    assert _facts(SAMPLES[0])["commands"] == ["pip install -r requirements.txt", "pytest"]
+
+
+def test_env_vars_are_checked():
+    f = _facts(AGENT_DETECTED)
+    f["required_commands"] = ["pip install -r requirements.txt", "pytest"]   # only test env here
+    assert any("APP_ENV" in e for e in checks.validate(GOOD, f))
+    with_env = GOOD.replace("    runs-on: ubuntu-latest\n", "    runs-on: ubuntu-latest\n    env:\n      APP_ENV: test\n")
+    assert checks.validate(with_env, f) == []
+
+
+def test_v1_prompt_does_not_demand_env_vars(monkeypatch):
+    monkeypatch.setattr(gen_mod, "PROMPT_VERSION", "v1")
+    detected = {**SAMPLES[0], "env_vars": {"APP_ENV": "test"}}
+    fake_model(monkeypatch, [GOOD])
+    assert generate_detailed(detected)["ok"]
+
+
+def test_v2_prompt_asks_for_env_vars(monkeypatch):
+    monkeypatch.setattr(gen_mod, "PROMPT_VERSION", "v2")
+    calls = fake_model(monkeypatch, [GOOD])
+    generate_detailed({**SAMPLES[0], "env_vars": {"APP_ENV": "test"}}, max_retries=0)
+    assert 'APP_ENV: "test"' in calls[0][-1]["content"]

@@ -157,6 +157,18 @@ def validate(text: str, facts: dict) -> list[str]:
         if cmd not in all_runs:
             errors.append(f"Missing step: add `run: {cmd}` exactly as written.")
 
+    # Environment variables (from the agent): set at workflow, job or step level, same value.
+    env: dict[str, str] = {}
+    scopes = [doc.get("env")] + [j.get("env") for j in jobs.values() if isinstance(j, dict)] + [
+        s.get("env") for j in jobs.values() if isinstance(j, dict)
+        for s in (j.get("steps") or []) if isinstance(s, dict)]
+    for scope in scopes:
+        if isinstance(scope, dict):
+            env.update({str(k): str(v) for k, v in scope.items()})
+    for name, value in facts.get("env_vars", {}).items():
+        if env.get(name) != value:
+            errors.append(f'The test job needs an env: block with {name}: "{value}" exactly.')
+
     if re.search(r"secrets\.(?!GITHUB_TOKEN\b)", text):
         errors.append("Do not use secrets.")
 

@@ -84,6 +84,13 @@ def _facts(detected: dict) -> dict:
     if tool_install and install and install.startswith(tool_install):
         commands.remove(tool_install)
 
+    # Optional fields filled by scan() / the agent (absent in plain detect() output,
+    # so runs without the agent produce exactly the same commands as before).
+    # Order: fetch code (submodules...), then system libraries, then Python packages.
+    packages = [str(p) for p in detected.get("system_packages") or []]
+    apt = ["sudo apt-get update", "sudo apt-get install -y " + " ".join(packages)] if packages else []
+    commands = [str(s) for s in detected.get("setup_steps") or []] + apt + commands
+
     has_docker = bool(detected.get("has_dockerfile"))
     required = list(commands) + (["docker build"] if has_docker else [])
 
@@ -93,6 +100,7 @@ def _facts(detected: dict) -> dict:
         "has_dockerfile": has_docker,
         "commands": commands,
         "required_commands": required,
+        "env_vars": {str(k): str(v) for k, v in (detected.get("env_vars") or {}).items()},
     }
 
 
@@ -103,7 +111,13 @@ def _messages_for(facts: dict, sections: dict) -> list[dict]:
         "`run: docker build -t app .`."
         if facts["has_dockerfile"] else ""
     )
+    env_rule = (
+        "8. The tests need these environment variables: add them to the test job in an env: block, exactly:\n"
+        + "\n".join(f"   {k}: \"{v}\"" for k, v in facts["env_vars"].items())
+        if facts["env_vars"] else ""
+    )
     user = prompts.render(sections["USER"], {
+        "env_rule": env_rule,
         "python_version": facts["python_version"],
         "package_manager": facts["package_manager"],
         "has_dockerfile": "yes" if facts["has_dockerfile"] else "no",
@@ -146,6 +160,8 @@ def generate_detailed(detected: dict, max_retries: int | None = None) -> dict:
     max_retries = MAX_RETRIES if max_retries is None else max_retries
     facts = _facts(detected)
     sections = prompts.load(PROMPT_VERSION)
+    if "<<env_rule>>" not in sections["USER"]:
+        facts["env_vars"] = {}  # older prompts (v1) can't ask for env vars: don't demand them
     messages = _messages_for(facts, sections)
 
     attempts = []

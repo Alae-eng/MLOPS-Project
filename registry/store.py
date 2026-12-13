@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Keys of current.json agreed in docs/HANDOFF_MEMBER_B.md (3.5), plus a few extras.
 CURRENT_KEYS = [
-    "experiment_id", "prompt_version", "model", "split", "n_repos",
+    "experiment_id", "prompt_version", "model", "agent", "split", "n_repos",
     "lint_pass_rate", "first_try_pass_rate", "avg_retries", "dataset_sha", "prompt_sha",
 ]
 
@@ -96,7 +96,7 @@ class Registry:
         A row with a truthy "error" key is an infrastructure error (Ollama down,
         clone failed...): it is counted in n_errors, not as a model failure.
         """
-        for key in ("prompt_version", "model"):
+        for key in ("prompt_version", "model", "agent"):
             values = {r.get(key) for r in rows}
             if len(values) != 1:
                 raise RegistryError(f"rows mix several {key} values: {sorted(map(str, values))}")
@@ -122,6 +122,7 @@ class Registry:
         return {
             "prompt_version": rows[0]["prompt_version"],
             "model": rows[0]["model"],
+            "agent": rows[0].get("agent"),   # None = detectors only
             "split": split,
             "n_repos": len({r["repo"] for r in rows}),
             "n_expected": expected,
@@ -144,7 +145,8 @@ class Registry:
         created = _now()
         exp_id = "__".join([
             created.replace("-", "").replace(":", "").replace("T", "-").rstrip("Z"),
-            summary["prompt_version"], _safe(summary["model"]), summary["split"],
+            summary["prompt_version"], _safe(summary["model"]),
+            *([_safe("agent-" + summary["agent"])] if summary["agent"] else []), summary["split"],
         ])
         base, n = exp_id, 2
         while (self.experiments_dir / f"{exp_id}.json").exists():  # never overwrite a record
