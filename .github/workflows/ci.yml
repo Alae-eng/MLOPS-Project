@@ -1,0 +1,55 @@
+# CI: runs on every push and pull request (~2 min).
+# Checks that the code works (tests) and that the accepted generator version
+# in registry/current.json is still valid for the current repo (gate --ci).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ACTIONLINT_VERSION: "1.7.12"
+
+# bash -eo pipefail: a failure inside a pipe (e.g. gate | tee) fails the step.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Pinned version: the actionlint tests and the scorer give the same result every run.
+      - name: Install actionlint
+        run: |
+          mkdir -p "$RUNNER_TEMP/actionlint"
+          cd "$RUNNER_TEMP/actionlint"
+          bash <(curl -fsSL "https://raw.githubusercontent.com/rhysd/actionlint/v${ACTIONLINT_VERSION}/scripts/download-actionlint.bash") "$ACTIONLINT_VERSION"
+          echo "ACTIONLINT=$RUNNER_TEMP/actionlint/actionlint" >> "$GITHUB_ENV"
+
+      - name: Lint this repo's own workflows
+        run: '"$ACTIONLINT" -color'
+
+      - name: Run tests
+        run: python -m pytest -q
+
+      - name: Quality gate (accepted version still valid)
+        run: python -m gate --ci

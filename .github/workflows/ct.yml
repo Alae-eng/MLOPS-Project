@@ -1,0 +1,115 @@
+# CT (continuous training/evaluation): re-scores the generator on the dev split
+# when something that shapes its output changes: the prompt (prompts/), the model
+# or generator code (generator/, GENERATOR_MODEL lives in generator/core.py),
+# the agent, the detectors, or the dataset. Can also be started by hand.
+#
+# It runs the real LLM (Ollama, CPU) on GitHub's Linux runner, so the numbers
+# are official (not from a personal machine) and reproducible
+# (temperature 0, fixed seed). Each workflow is also executed in Docker (run_ok).
+# The gate then decides ACCEPT / REJECT. It does not promote: accepting a new
+# version stays a human decision (commit the record + python -m gate <id> --promote).
+name: CT
+
+on:
+  push:
+    paths:
+      - "prompts/**"
+      - "generator/**"
+      - "agent/**"
+      - "detectors/**"
+      - "dataset/repos.json"
+      - "evaluation/**.py"
+      - "gate/policy.json"
+      - ".github/workflows/ct.yml"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Only the first N dev repos (empty = all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+# One evaluation per branch at a time; a newer push replaces an older run.
+concurrency:
+  group: ct-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ACTIONLINT_VERSION: "1.7.12"
+  PYTHONUNBUFFERED: "1"
+
+# bash -eo pipefail: a failure inside a pipe (e.g. gate | tee) fails the step.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install actionlint
+        run: |
+          mkdir -p "$RUNNER_TEMP/actionlint"
+          cd "$RUNNER_TEMP/actionlint"
+          bash <(curl -fsSL "https://raw.githubusercontent.com/rhysd/actionlint/v${ACTIONLINT_VERSION}/scripts/download-actionlint.bash") "$ACTIONLINT_VERSION"
+          echo "ACTIONLINT=$RUNNER_TEMP/actionlint/actionlint" >> "$GITHUB_ENV"
+
+      # The model name comes from the generator itself, so changing
+      # GENERATOR_MODEL in generator/core.py is picked up here automatically.
+      - name: Start Ollama and pull the model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          for _ in $(seq 30); do curl -sf http://localhost:11434/api/version && break; sleep 2; done
+          MODEL=$(python -c "import generator; print(generator.MODEL)")
+          echo "Model: $MODEL"
+          ollama pull "$MODEL"
+
+      - name: Score the dev split (generate + lint + run in Docker)
+        env:
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          python -m evaluation.score --split dev --generator generator --run ${LIMIT:+--limit "$LIMIT"}
+
+      - name: Register the experiment
+        id: register
+        run: |
+          RESULTS=$(ls -t evaluation/results/*__dev.jsonl | head -1)
+          echo "Results file: $RESULTS"
+          python -m registry register "$RESULTS" --note "CT run ${GITHUB_SHA::7} on ${GITHUB_REF_NAME}"
+          EXP=$(ls -t registry/experiments/*.json | head -1)
+          echo "experiment=$EXP" >> "$GITHUB_OUTPUT"
+
+      - name: Quality gate (ACCEPT or REJECT, no promotion)
+        env:
+          EXPERIMENT: ${{ steps.register.outputs.experiment }}
+        run: |
+          python -m gate "$EXPERIMENT" | tee gate.txt
+          {
+            echo "## CT evaluation"
+            echo '```'
+            cat gate.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload results, workflows, logs and the experiment record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ct-results-${{ github.sha }}
+          path: |
+            evaluation/results/
+            registry/experiments/
+          retention-days: 30
