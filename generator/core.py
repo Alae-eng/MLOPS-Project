@@ -36,10 +36,14 @@ REQUEST_TIMEOUT_SECONDS = 300
 OLLAMA_OPTIONS = {"temperature": 0, "seed": 42, "num_ctx": 8192}
 
 # Used when a detector returns None.
+# pip has no default install: install_command None means the detector found no
+# requirements file and no project file, so inventing `pip install -r requirements.txt`
+# made CIs fail on a file that does not exist (run_ok, sybil-solutions/local-ai-registry).
+# The other managers' defaults only use files the detector already saw (lock/pyproject).
 DEFAULT_PYTHON_VERSION = "3.12"
 _PM_DEFAULTS = {
     #           (tool install,          default install,                   default test)
-    "pip":      (None,                  "pip install -r requirements.txt", "pytest"),
+    "pip":      (None,                  None,                              "pytest"),
     "poetry":   ("pip install poetry",  "poetry install",                  "poetry run pytest"),
     "uv":       ("pip install uv",      "uv sync",                         "uv run pytest"),
     "pdm":      ("pip install pdm",     "pdm install",                     "pdm run pytest"),
@@ -77,7 +81,7 @@ def _facts(detected: dict) -> dict:
 
     commands = [c for c in (tool_install, install, test) if c]
     # Don't install the tool twice if the install command already does it.
-    if tool_install and install.startswith(tool_install):
+    if tool_install and install and install.startswith(tool_install):
         commands.remove(tool_install)
 
     has_docker = bool(detected.get("has_dockerfile"))

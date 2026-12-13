@@ -1,0 +1,28 @@
+{
+  "prompt_version": "v1",
+  "model": "qwen2.5-coder:3b",
+  "split": "dev",
+  "n_repos": 13,
+  "n_scored": 12,
+  "n_errors": 1,
+  "lint_pass_rate": 1.0,
+  "avg_retries": 0.25,
+  "avg_seconds": 44.8,
+  "n_run": 12,
+  "run_pass_rate": 0.417,
+  "avg_run_seconds": 396.0,
+  "run_failures": {
+    "SemiAnalysisAI/InferenceX": "test_failed: step 'Run tests' exited 2",
+    "chisomobanzi/Serpentine3D": "test_failed: step 'Run pytest' exited 4",
+    "elastic/elasticsearch-py": "timeout: still running after 600s",
+    "facebookresearch/audioseal": "timeout: still running after 600s",
+    "rhel-lightspeed/linux-mcp-server": "test_failed: step 'Run pytest' exited 1",
+    "stdlogits/neuron-lens": "timeout: still running after 600s",
+    "sybil-solutions/local-ai-registry": "install_failed: step 'Install dependencies' exited 1"
+  },
+  "dataset_sha": "d7179f10b34546c4e42cf4ebfdb690a03016bedf",
+  "created_at": "2026-12-12T23:51:10+00:00",
+  "failures": {
+    "lambdasec/frame": "checkout: Command '['git', '-c', 'core.longpaths=true', '-c', 'advice.detachedHead=false', 'checkout', '-q', 'FETCH_HEAD']' returned non-zero exit status 1."
+  }
+}

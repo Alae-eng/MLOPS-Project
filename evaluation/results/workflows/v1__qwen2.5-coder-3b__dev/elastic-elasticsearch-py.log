@@ -1,0 +1,400 @@
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 94%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]security/40_roles[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 94%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]security/60_api_key_update[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 94%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]security/70_api_key_more[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 94%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]security/80_api_key_cross_cluster[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 94%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]security/90_service_accounts[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 94%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]security/100_tokens[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 94%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]security/110_role_mapping[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 94%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]security/120_get_settings[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 94%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]security/130_user_profile[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 94%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]security/140_user[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 94%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]security/150_stats[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 94%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]security/change_password[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 94%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]simulate/ingest[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 94%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]snapshot/10_basic[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 94%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]sql/10_basic[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 94%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]sql/10_basic[1]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 94%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]ssl[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 94%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]streams/10_basic[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 95%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]synonyms/10_basic[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 95%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]tasks[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 95%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]terms_enum/10_basic[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 95%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]termvectors/10_basic[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 95%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]text_structure/10_basic[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 95%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]transform/10_basic[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 95%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]transform/20_upgrade[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 95%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]transform/30_node_stats[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 95%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]update/10_partial_update[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 95%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]update_by_query/10_basic[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 95%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]validate_query/10_basic[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 95%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]watcher/10_basic[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 95%]
+test_elasticsearch/test_server/test_rest_api_spec.py::test_rest_api_spec[[9.6]xpack_info[0]] SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 95%]
+test_elasticsearch/test_server/test_vectorstore/test_embedding_service.py::test_elasticsearch_embedding_documents SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 95%]
+test_elasticsearch/test_server/test_vectorstore/test_embedding_service.py::test_elasticsearch_embedding_query SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 95%]
+test_elasticsearch/test_server/test_vectorstore/test_embedding_service.py::test_user_agent_default SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 95%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_search_without_metadata SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 95%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_search_without_metadata_async SKIPPED://localhost:9200, https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 95%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_add_vectors SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 96%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_search_with_metadata SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 96%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_search_with_filter SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 96%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_search_script_score SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 96%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_search_script_score_with_filter SKIPPED://localhost:9200, https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 96%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_search_script_score_distance_dot_product SKIPPEDlastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 96%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_search_knn_with_hybrid_search SKIPPED://localhost:9200, https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 96%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_search_knn_with_hybrid_search_rrf SKIPPED://localhost:9200, https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 96%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_search_knn_with_custom_query_fn SKIPPED://localhost:9200, https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 96%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_search_with_knn_infer_instack SKIPPED://localhost:9200, https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 96%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_search_with_sparse_infer_instack SKIPPED://localhost:9200, https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 96%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_deployed_model_check_fails_semantic SKIPPED://localhost:9200, https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 96%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_search_bm25 SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 96%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_search_bm25_with_filter SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 96%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_delete SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 96%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_indexing_exception_error SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 96%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_user_agent_default SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 96%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_user_agent_custom SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 96%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_bulk_args SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 97%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_max_marginal_relevance_search_errors SKIPPED://localhost:9200, https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 97%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_max_marginal_relevance_search SKIPPED://localhost:9200, https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 97%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_metadata_mapping SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 97%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_custom_index_settings SKIPPED://localhost:9200,
+https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 97%]
+test_elasticsearch/test_server/test_vectorstore/test_vectorstore.py::TestVectorStore::test_custom_index_settings_with_collision SKIPPED://localhost:9200, https://elastic:changeme@localhost:9200,
+http://elastic:changeme@localhost:9200): Connection error caused by:
+ConnectionError(Connection error caused by:
+NewConnectionError(HTTPSConnection(host='localhost', port=9200): Failed
+to establish a new connection: [Errno 111] Connection refused)))         [ 97%]
+test_elasticsearch/test_strategies.py::test_sparse_vector_strategy_raises_errors PASSED [ 97%]
+test_elasticsearch/test_strategies.py::test_dense_vector_strategy_raises_error PASSED [ 97%]
+test_elasticsearch/test_strategies.py::test_dense_vector_script_score_strategy_raises_error PASSED [ 97%]
+test_elasticsearch/test_transport.py::TestTransport::test_request_timeout_extracted_from_params_and_passed PASSED [ 97%]
+test_elasticsearch/test_transport.py::TestTransport::test_opaque_id PASSED [ 97%]
+test_elasticsearch/test_transport.py::TestTransport::test_custom_user_agent_on_initialization PASSED [ 97%]
+test_elasticsearch/test_transport.py::TestTransport::test_request_with_custom_user_agent_header PASSED [ 97%]
+test_elasticsearch/test_transport.py::TestTransport::test_request_with_custom_user_agent_header_set_at_client_level PASSED [ 97%]
+test_elasticsearch/test_transport.py::TestTransport::test_client_meta_header PASSED [ 97%]
+test_elasticsearch/test_transport.py::TestTransport::test_client_meta_header_not_sent PASSED [ 97%]
+test_elasticsearch/test_transport.py::TestTransport::test_meta_header_type_error PASSED [ 97%]
+test_elasticsearch/test_transport.py::TestTransport::test_body_surrogates_replaced_encoded_into_bytes PASSED [ 97%]
+test_elasticsearch/test_transport.py::TestTransport::test_kwargs_passed_on_to_node_pool PASSED [ 97%]
+test_elasticsearch/test_transport.py::TestTransport::test_custom_node_class PASSED [ 98%]
+test_elasticsearch/test_transport.py::TestTransport::test_http_compress_level PASSED [ 98%]
+test_elasticsearch/test_transport.py::TestTransport::test_http_compress_level_default PASSED [ 98%]
+test_elasticsearch/test_transport.py::TestTransport::test_request_will_fail_after_x_retries PASSED [ 98%]
+test_elasticsearch/test_transport.py::TestTransport::test_request_with_backoff_retries PASSED [ 98%]
+test_elasticsearch/test_transport.py::TestTransport::test_failed_connection_will_be_marked_as_dead PASSED [ 98%]
+test_elasticsearch/test_transport.py::TestTransport::test_resurrected_connection_will_be_marked_as_live_on_success PASSED [ 98%]
+test_elasticsearch/test_transport.py::TestTransport::test_override_mark_dead_mark_live PASSED [ 98%]
+test_elasticsearch/test_transport.py::TestTransport::test_sniff_will_use_seed_connections[nodes_info_response0-1.1.1.1] PASSED [ 98%]
+test_elasticsearch/test_transport.py::TestTransport::test_sniff_will_use_seed_connections[nodes_info_response1-somehost.tld] PASSED [ 98%]
+test_elasticsearch/test_transport.py::TestTransport::test_sniff_on_start_ignores_sniff_timeout PASSED [ 98%]
+test_elasticsearch/test_transport.py::TestTransport::test_sniff_uses_sniff_timeout PASSED [ 98%]
+test_elasticsearch/test_transport.py::TestTransport::test_sniff_reuses_node_instances PASSED [ 98%]
+test_elasticsearch/test_transport.py::TestTransport::test_sniff_after_n_seconds PASSED [ 98%]
+test_elasticsearch/test_transport.py::TestTransport::test_sniffing_disabled_on_elastic_cloud[kwargs0] PASSED [ 98%]
+test_elasticsearch/test_transport.py::TestTransport::test_sniffing_disabled_on_elastic_cloud[kwargs1] PASSED [ 98%]
+test_elasticsearch/test_transport.py::TestTransport::test_sniffing_disabled_on_elastic_cloud[kwargs2] PASSED [ 98%]
+test_elasticsearch/test_transport.py::TestTransport::test_sniffing_disabled_on_elastic_cloud[kwargs3] PASSED [ 98%]
+test_elasticsearch/test_transport.py::TestTransport::test_sniffing_master_only_filtered_by_default PASSED [ 99%]
+test_elasticsearch/test_transport.py::TestTransport::test_sniff_node_callback PASSED [ 99%]
+test_elasticsearch/test_transport.py::test_unsupported_product_error[headers0] PASSED [ 99%]
+test_elasticsearch/test_transport.py::test_unsupported_product_error[headers1] PASSED [ 99%]
+test_elasticsearch/test_transport.py::test_unsupported_product_error_not_raised_on_non_2xx[401] PASSED [ 99%]
+test_elasticsearch/test_transport.py::test_unsupported_product_error_not_raised_on_non_2xx[403] PASSED [ 99%]
+test_elasticsearch/test_transport.py::test_unsupported_product_error_not_raised_on_non_2xx[413] PASSED [ 99%]
+test_elasticsearch/test_transport.py::test_unsupported_product_error_not_raised_on_non_2xx[500] PASSED [ 99%]
+test_elasticsearch/test_transport.py::test_api_error_raised_before_product_error[404] PASSED [ 99%]
+test_elasticsearch/test_transport.py::test_api_error_raised_before_product_error[500] PASSED [ 99%]
+test_elasticsearch/test_transport.py::test_warning_header[headers0] PASSED [ 99%]
+test_elasticsearch/test_transport.py::test_warning_header[headers1] PASSED [ 99%]
+test_elasticsearch/test_transport.py::TestServerMode::test_default_stack_mode_sends_compat_headers PASSED [ 99%]
+test_elasticsearch/test_transport.py::TestServerMode::test_serverless_mode_sends_api_version_header_on_get PASSED [ 99%]
+test_elasticsearch/test_transport.py::TestServerMode::test_serverless_mode_sends_plain_headers_on_post PASSED [ 99%]
+test_elasticsearch/test_transport.py::TestServerMode::test_invalid_server_mode_raises_error PASSED [ 99%]
+test_elasticsearch/test_transport.py::TestServerMode::test_serverless_mode_with_sniffing_raises_error PASSED [ 99%]
+test_elasticsearch/test_transport.py::TestServerMode::test_serverless_mode_preserved_in_options PASSED [ 99%]
+test_elasticsearch/test_transport.py::TestServerMode::test_serverless_mode_inherited_by_namespaces PASSED [100%]
