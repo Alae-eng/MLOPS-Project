@@ -1,0 +1,400 @@
+elasticsearch/_sync/client/graph.py                                36     36     0%   18-101
+elasticsearch/_sync/client/ilm.py                                 239    239     0%   18-665
+elasticsearch/_sync/client/indices.py                            2018   1947     4%   18-622, 688, 694, 696, 698, 700, 702, 704, 706, 709, 711, 713, 727-910, 969, 974, 976, 980, 982, 984, 986, 988, 990, 1001-1538, 1596, 1598, 1600, 1602, 1604, 1606, 1608, 1610, 1612, 1614, 1625-2207, 2273, 2278, 2280, 2282, 2284, 2286, 2288, 2290, 2292, 2294, 2296, 2298, 2300, 2311-6433
+elasticsearch/_sync/client/inference.py                          1307   1307     0%   18-3716
+elasticsearch/_sync/client/ingest.py                              280    280     0%   18-759
+elasticsearch/_sync/client/license.py                             144    144     0%   18-395
+elasticsearch/_sync/client/logstash.py                             62     62     0%   18-170
+elasticsearch/_sync/client/migration.py                            53     53     0%   18-161
+elasticsearch/_sync/client/ml.py                                 2047   2047     0%   18-5877
+elasticsearch/_sync/client/monitoring.py                           38     38     0%   18-93
+elasticsearch/_sync/client/nodes.py                               203    203     0%   18-692
+elasticsearch/_sync/client/project.py                             123    123     0%   18-306
+elasticsearch/_sync/client/project_routing.py                     101    101     0%   18-257
+elasticsearch/_sync/client/prometheus.py                          264    264     0%   18-726
+elasticsearch/_sync/client/query_rules.py                         177    177     0%   18-477
+elasticsearch/_sync/client/rollup.py                              197    197     0%   18-588
+elasticsearch/_sync/client/search_application.py                  220    220     0%   18-562
+elasticsearch/_sync/client/searchable_snapshots.py                106    106     0%   18-310
+elasticsearch/_sync/client/security.py                           1644   1644     0%   18-5073
+elasticsearch/_sync/client/shutdown.py                             84     84     0%   18-262
+elasticsearch/_sync/client/simulate.py                             42     42     0%   18-145
+elasticsearch/_sync/client/slm.py                                 197    197     0%   18-548
+elasticsearch/_sync/client/snapshot.py                            409    409     0%   18-1412
+elasticsearch/_sync/client/sql.py                                 167    167     0%   18-469
+elasticsearch/_sync/client/ssl.py                                  20     20     0%   18-69
+elasticsearch/_sync/client/streams.py                              67     67     0%   18-188
+elasticsearch/_sync/client/synonyms.py                            158    158     0%   18-436
+elasticsearch/_sync/client/tasks.py                                86     86     0%   18-301
+elasticsearch/_sync/client/text_structure.py                      170    170     0%   18-684
+elasticsearch/_sync/client/transform.py                           356    356     0%   18-1041
+elasticsearch/_sync/client/utils.py                               205     72    65%   18-111, 118-122, 157, 172-175, 182-222, 232, 244, 248, 258, 262, 266, 276, 305, 355-356, 428, 467, 473-478
+elasticsearch/_sync/client/watcher.py                             304    304     0%   18-880
+elasticsearch/_sync/client/xpack.py                                43     43     0%   18-128
+elasticsearch/_utils.py                                            13      3    77%   18-22
+elasticsearch/_version.py                                           3      3     0%   18-20
+elasticsearch/client.py                                            50     50     0%   18-132
+elasticsearch/compat.py                                            49     23    53%   18-31, 33, 37, 43, 46, 76-82, 95-97, 104-107
+elasticsearch/dsl/__init__.py                                      18      0   100%
+elasticsearch/dsl/_async/__init__.py                                0      0   100%
+elasticsearch/dsl/_async/document.py                              218    136    38%   44-45, 87, 98, 117-120, 154-158, 179-180, 209-253, 277-278, 282-284, 338-353, 364-399, 439-440, 444-456, 486-524, 552-606
+elasticsearch/dsl/_async/faceted_search.py                         17      5    71%   25, 32, 48-50
+elasticsearch/dsl/_async/index.py                                 175     90    49%   31-33, 49, 59, 86-97, 100, 103-109, 114-115, 125, 137-139, 159, 164, 191, 216, 230-234, 239-242, 258-310, 322, 335, 348, 361, 372, 385, 398-402, 415, 428, 441, 454, 467, 480, 495, 508, 521, 534, 547, 561, 574, 587, 601, 617, 637, 658
+elasticsearch/dsl/_async/mapping.py                                21     11    48%   32-34, 39-42, 45-49
+elasticsearch/dsl/_async/search.py                                 89     38    57%   68-81, 116-121, 154-163, 174-181, 194, 202-221
+elasticsearch/dsl/_async/update_by_query.py                        13      1    92%   25
+elasticsearch/dsl/_sync/__init__.py                                 0      0   100%
+elasticsearch/dsl/_sync/document.py                               218    136    38%   44-45, 85, 96, 113-116, 150-154, 175-176, 205-249, 273-274, 278-280, 334-349, 360-395, 435-436, 440-452, 482-518, 546-600
+elasticsearch/dsl/_sync/faceted_search.py                          17      5    71%   25, 32, 48-50
+elasticsearch/dsl/_sync/index.py                                  175     90    49%   31-33, 49, 59, 82-93, 96, 99-105, 108-109, 117, 127-129, 149, 154, 181, 204, 218-222, 227-230, 246-298, 310, 321, 332, 343, 354, 365, 376-380, 389, 402, 415, 428, 441, 450, 463, 474, 487, 500, 513, 525, 536, 549, 563, 577, 597, 618
+elasticsearch/dsl/_sync/mapping.py                                 21     11    48%   32-34, 39-42, 45-49
+elasticsearch/dsl/_sync/search.py                                  89     38    57%   67-80, 113-116, 149-156, 167-174, 187, 195-214
+elasticsearch/dsl/_sync/update_by_query.py                         13      1    92%   25
+elasticsearch/dsl/aggs.py                                         464     67    86%   44-48, 58, 197, 290, 304, 365, 445, 485, 573, 605, 647, 679, 703, 820, 836, 869, 900, 934, 1066, 1106, 1143, 1179, 1220, 1264, 1365, 1406, 1456, 1666, 1725, 1741, 1766, 1885, 1986, 2062, 2096, 2121, 2130, 2166, 2212, 2260, 2308, 2356, 2455, 2540, 2603, 2644, 2737, 2778, 2869, 2906, 2927, 2976, 3018, 3062, 3168, 3285, 3363, 3392, 3457, 3591, 3690, 3777, 3823, 3867
+elasticsearch/dsl/analysis.py                                     149     23    85%   36, 137-160, 180-181, 206-207, 282, 312
+elasticsearch/dsl/async_connections.py                             12      0   100%
+elasticsearch/dsl/connections.py                                   59      1    98%   79
+elasticsearch/dsl/document.py                                       3      0   100%
+elasticsearch/dsl/document_base.py                                337     51    85%   50-51, 61-64, 87, 90, 93, 99, 108, 114, 117, 123, 129, 135, 138, 141, 187, 194, 201, 208, 266, 280, 376-378, 545, 576-588, 668, 687, 691, 735-750, 759-761
+elasticsearch/dsl/exceptions.py                                     8      0   100%
+elasticsearch/dsl/faceted_search.py                                 3      0   100%
+elasticsearch/dsl/faceted_search_base.py                          207     66    68%   41-43, 81, 88-94, 100, 106, 112, 118-120, 130-135, 145, 154-160, 167-170, 173-180, 187, 248, 271-273, 278, 281-284, 289-290, 294, 298-305, 358, 381-382, 393, 404, 420-421
+elasticsearch/dsl/field.py                                       1947   1193    39%   48-57, 73, 79-82, 90, 207, 213, 287, 289, 291, 293, 295, 297, 299, 301, 303, 305, 307-310, 312, 314, 316, 318, 320, 322, 324, 405, 407, 409, 411, 413, 415, 417, 419, 421, 423, 425, 427-430, 432, 434, 436, 438, 440, 442, 444, 504, 506-509, 511, 513, 517, 521, 523, 616, 663-683, 719-733, 781, 783-786, 788, 790, 792, 794, 796, 798, 800, 806, 813, 881, 883, 885, 887, 889, 891, 893, 895, 897, 899-902, 904, 906, 908, 910, 912, 914, 916, 998-1037, 1102, 1104, 1106, 1108, 1110, 1112, 1114-1117, 1119, 1121, 1123, 1125, 1127, 1129, 1131, 1169, 1171, 1173, 1175, 1177, 1179, 1181, 1218-1232, 1305, 1307, 1311, 1313, 1315, 1317, 1319, 1321, 1323, 1325, 1327-1330, 1332, 1334, 1336, 1338, 1340, 1342, 1344, 1351, 1376, 1438-1475, 1531, 1533, 1535, 1537, 1539, 1541-1544, 1546, 1548, 1550, 1552, 1554, 1556, 1558, 1629-1654, 1666-1667, 1670-1674, 1679-1683, 1753, 1755, 1757, 1759, 1761, 1763, 1765, 1767, 1769, 1771, 1773-1776, 1778, 1780, 1782, 1784, 1786, 1788, 1790, 1844-1871, 1910-1924, 1985-2019, 2072-2099, 2168-2203, 2264-2297, 2366-2405, 2446-2462, 2547-2600, 2653-2680, 2743, 2745, 2747, 2749, 2751, 2753, 2755, 2757, 2759-2762, 2764, 2766, 2768, 2770, 2772, 2774, 2776, 2785, 2839-2866, 2909, 2911, 2913, 2915, 2917, 2919, 2921, 2997, 2999, 3001, 3003, 3005, 3007, 3011, 3013, 3015, 3017, 3019, 3021, 3023-3026, 3028, 3030, 3032, 3034, 3036, 3038, 3040, 3117, 3119, 3121, 3123, 3125, 3127, 3129, 3131, 3133, 3135, 3137, 3139-3142, 3144, 3146, 3148, 3150, 3152, 3154, 3156, 3211, 3213, 3215, 3217, 3219-3222, 3224, 3226, 3228, 3230, 3232, 3234, 3236, 3274-3283, 3329-3350, 3399, 3401, 3403, 3405-3408, 3410, 3412, 3416, 3420, 3422, 3472-3497, 3533, 3535, 3537, 3539, 3541, 3543, 3547, 3550-3552, 3604-3631, 3667-3681, 3718, 3720, 3722, 3724, 3726, 3728, 3730, 3771-3787, 3859, 3861, 3863, 3865, 3867, 3869, 3871, 3873, 3875, 3877, 3879, 3881-3884, 3886, 3888, 3890, 3892, 3894, 3896, 3898, 3981-4018, 4071-4083, 4140-4169, 4238-4277, 4319-4335, 4430, 4432, 4434, 4436, 4440, 4442, 4444, 4446, 4448, 4452, 4454, 4456, 4458-4461, 4463, 4465, 4467, 4469, 4471, 4475, 4533-4564, 4633-4672, 4718-4739, 4787-4810
+elasticsearch/dsl/function.py                                      86     14    84%   55, 71, 84, 170-180
+elasticsearch/dsl/index.py                                          2      0   100%
+elasticsearch/dsl/index_base.py                                    78     15    81%   26-28, 54-56, 63-65, 68-70, 79, 157, 163
+elasticsearch/dsl/mapping.py                                        2      0   100%
+elasticsearch/dsl/mapping_base.py                                 139     29    79%   50, 53, 56, 83-93, 102, 105-107, 118-119, 129-130, 162-171, 188, 208
+elasticsearch/dsl/pydantic.py                                      59      0   100%
+elasticsearch/dsl/query.py                                        464    104    78%   49-52, 92, 128-130, 185, 243-251, 301, 335-339, 387, 414-416, 508, 565, 661, 689, 778, 828-830, 893-895, 924-926, 961-963, 1005-1007, 1065, 1121, 1157, 1177-1179, 1287, 1382-1384, 1443-1445, 1469-1471, 1560, 1736, 1776, 1827, 1879, 1902, 2019, 2118, 2147-2149, 2182, 2218, 2290, 2322-2324, 2400, 2447, 2476, 2505, 2537, 2572, 2620, 2657, 2677-2679, 2709, 2766, 2867-2869, 2893-2895, 2918-2920, 2940-2942, 2969, 2993
+elasticsearch/dsl/response/__init__.py                            118     10    92%   37-41, 220-224
+elasticsearch/dsl/response/aggs.py                                 46      8    83%   24-26, 69, 73, 86, 97-100
+elasticsearch/dsl/response/hit.py                                  20      1    95%   29
+elasticsearch/dsl/search.py                                         3      0   100%
+elasticsearch/dsl/search_base.py                                  454     58    87%   47, 163-164, 230, 239-261, 270, 278-279, 282, 309-310, 352, 525-527, 529, 631-634, 636, 704, 732, 743, 801, 952-954, 1020-1021, 1024, 1027, 1030-1032, 1042-1044, 1047-1057
+elasticsearch/dsl/serializer.py                                    11      1    91%   30
+elasticsearch/dsl/types.py                                       2717   1026    62%   48-50, 75-77, 109-115, 138-142, 198-210, 244-256, 297-313, 338-346, 368-374, 505-531, 550-552, 581-585, 617-623, 632, 643-645, 658-662, 688-694, 721-727, 752-760, 905, 907, 909, 913, 915, 917, 940-946, 972-978, 1024-1040, 1096-1110, 1142-1152, 1163-1165, 1181-1183, 1200-1202, 1228-1230, 1258-1264, 1282-1284, 1301-1305, 1443-1489, 1625-1671, 1690-1694, 1725-1737, 1760-1764, 1791-1797, 1897-1931, 1965-1973, 1996-2000, 2038-2054, 2111-2129, 2167-2179, 2216-2228, 2254-2260, 2309-2329, 2363-2375, 2400-2406, 2432-2438, 2460-2466, 2485-2489, 2530-2546, 2572-2580, 2647-2669, 2713-2727, 2767-2779, 2857, 2859, 2863, 2865, 2867, 2869, 2871, 2873, 2875, 2877, 2879, 2881, 2883, 2885, 2914, 2916, 2940-2944, 2969-2977, 2993-2995, 3016-3020, 3043-3047, 3083-3093, 3118-3124, 3141-3143, 3155-3157, 3177-3181, 3224-3238, 3259-3265, 3279-3281, 3297-3299, 3332-3342, 3361-3365, 3395-3405, 3421-3423, 3446-3450, 3478-3484, 3519, 3521, 3523, 3525, 3567-3573, 3604-3612, 3641-3649, 3679-3687, 3714-3720, 3755-3765, 3808-3822, 3850-3856, 3924-3944, 3970-3976, 4007-4015, 4043-4047, 4072-4080, 4108-4112, 4147, 4149, 4151, 4177-4185, 4204-4208, 4253-4265, 4288-4294, 4315-4319, 4353-4363, 4382-4386, 4414-4420, 4467-4471, 4495, 4543-4547, 4569-4575, 4608-4616, 4656-4668, 4679-4681, 4695, 4865, 5156, 5194, 5224, 5349, 5592, 5616, 5672, 5686, 5710, 5760, 5818, 5972, 6002, 6164, 6197, 6315, 6532, 6809, 6843, 7002, 7058, 7167, 7246, 7277, 7298, 7328
+elasticsearch/dsl/update_by_query.py                                2      0   100%
+elasticsearch/dsl/update_by_query_base.py                          55      3    95%   93-95
+elasticsearch/dsl/utils.py                                        404     49    88%   45-52, 93-100, 109, 123, 132, 193, 218-219, 230, 306-307, 391-393, 454, 485, 545-552, 561-564, 592, 644-651, 661, 692, 715
+elasticsearch/dsl/wrappers.py                                      60     11    82%   35, 89, 93, 97, 138-144
+elasticsearch/esql/__init__.py                                      2      0   100%
+elasticsearch/esql/esql.py                                        471     25    95%   121, 134, 151-152, 164, 166, 363, 1083-1085, 1109, 1129, 1159-1160, 1232, 1249, 1270, 1432, 1539, 1576, 1606, 1610, 1678, 1750, 1770
+elasticsearch/esql/functions.py                                   522    276    47%   38, 47, 58-63, 71, 80, 89, 98, 107, 115, 124, 136, 146, 165-170, 178, 199, 209, 235-240, 249, 257, 263-274, 288-293, 302, 315, 327, 337, 347, 371, 387, 395, 403, 427, 444, 457-462, 503, 524, 543-548, 561, 569, 587-592, 603, 612, 617, 626, 636, 644, 659, 671-676, 684, 692, 702, 712, 722, 734, 743, 757, 771, 788, 806, 823-826, 840, 852-857, 866, 876, 886, 894, 908, 923, 933, 941, 954-959, 974-979, 1000-1005, 1013, 1022, 1036, 1055-1060, 1068, 1082-1087, 1098, 1107, 1130, 1141, 1149, 1164, 1176, 1190, 1205, 1217, 1226, 1235, 1246, 1255, 1268, 1284, 1305-1310, 1321, 1330, 1343, 1356-1359, 1376, 1383, 1396, 1409, 1416, 1427, 1436, 1447-1452, 1465-1468, 1483-1486, 1496, 1509, 1519, 1529, 1555, 1563, 1572, 1585, 1594, 1602, 1610, 1619, 1627, 1635, 1643, 1664, 1675, 1685, 1702, 1714, 1733, 1746, 1767, 1786, 1796, 1805, 1825-1830, 1842, 1852, 1872-1877, 1889, 1899, 1911, 1931-1936, 1948, 1958, 1980, 1993, 2003, 2020, 2040, 2058, 2068, 2080, 2092, 2102, 2114, 2126, 2136, 2144, 2156, 2172-2177, 2185, 2196-2201, 2209, 2217, 2222, 2246, 2258, 2286, 2294, 2307, 2317, 2327, 2336, 2344, 2364, 2372, 2384, 2392, 2403, 2414, 2424, 2434, 2445, 2462-2465, 2477-2480, 2496-2499, 2509, 2518, 2527, 2535, 2543, 2555, 2565, 2574, 2593-2598, 2618, 2635, 2645, 2654, 2663, 2672, 2681, 2692, 2701, 2710, 2719, 2727, 2737, 2745, 2756, 2769
+elasticsearch/exceptions.py                                        45     32    29%   18-44, 48-49, 53-58, 79-80, 85-90, 94-129
+elasticsearch/helpers/__init__.py                                   9      0   100%
+elasticsearch/helpers/actions.py                                  302    168    44%   50, 191, 211, 287-289, 314-335, 351-374, 396-418, 482-565, 604-622, 722-729, 783-879, 927-964
+elasticsearch/helpers/errors.py                                    14      0   100%
+elasticsearch/helpers/vectorstore/__init__.py                       8      0   100%
+elasticsearch/helpers/vectorstore/_async/__init__.py                0      0   100%
+elasticsearch/helpers/vectorstore/_async/_utils.py                 13     10    23%   26-31, 35-39
+elasticsearch/helpers/vectorstore/_async/embedding_service.py      23      9    61%   72-76, 79, 82-83, 86-89
+elasticsearch/helpers/vectorstore/_async/strategies.py            121     88    27%   84, 95, 102-104, 117-125, 149-158, 163-167, 198-207, 220-242, 251-273, 278-279, 288-332, 335, 342, 355-384, 403-413, 416, 425-426, 439, 463-487
+elasticsearch/helpers/vectorstore/_async/vectorstore.py           138    121    12%   84-99, 102, 133-178, 196-230, 258-293, 296-340, 380-424
+elasticsearch/helpers/vectorstore/_sync/__init__.py                 0      0   100%
+elasticsearch/helpers/vectorstore/_sync/_utils.py                  13     10    23%   26-31, 35-39
+elasticsearch/helpers/vectorstore/_sync/embedding_service.py       23      9    61%   72-76, 79, 82-83, 86-89
+elasticsearch/helpers/vectorstore/_sync/strategies.py             121     61    50%   84, 95, 125, 149-158, 163-167, 220-242, 252, 254, 256, 258, 262-273, 278-279, 288-332, 335, 359, 363, 365, 370, 380-384, 403-413, 416, 425-426, 439, 463-487
+elasticsearch/helpers/vectorstore/_sync/vectorstore.py            138    121    12%   84-99, 102, 133-178, 196-230, 258-293, 296-340, 380-424
+elasticsearch/helpers/vectorstore/_utils.py                        61     49    20%   22-23, 47-78, 84-106, 110-112
+elasticsearch/serializer.py                                       113     68    40%   18-63, 80, 91-94, 98-132, 136-163, 184, 221-223, 228, 236, 240-242, 247-250
+---------------------------------------------------------------------------------------------
+TOTAL                                                           46693  38647    17%
+=============== 1080 passed, 761 skipped, 26 warnings in 13.14s ================
+nox > Session test-3.13 was successful in 58 seconds.
+nox > Running session test-3.14
+nox > Nox was installed without the `[pbs]` extra, can't download Python
+nox > Session test-3.14 failed: Python interpreter 3.14 not found.
+nox > Running session test_otel-3.10
+nox > Nox was installed without the `[pbs]` extra, can't download Python
+nox > Session test_otel-3.10 failed: Python interpreter 3.10 not found.
+nox > Running session test_otel-3.14
+nox > Nox was installed without the `[pbs]` extra, can't download Python
+nox > Session test_otel-3.14 failed: Python interpreter 3.14 not found.
+nox > Running session format
+nox > Creating virtual environment (virtualenv) using python3.12 in .nox/format
+nox > python -m pip install . 'black~=25.0' 'isort~=6.0' flynt 'unasync>=0.6.0' jinja2
+nox > python utils/run-unasync.py
+nox > python utils/run-unasync-dsl.py
+reformatted /home/runner/work/repo/elasticsearch/dsl/_sync/update_by_query.py
+reformatted /home/runner/work/repo/elasticsearch/dsl/_sync/search.py
+reformatted /home/runner/work/repo/test_elasticsearch/test_dsl/test_integration/_sync/test_index.py
+reformatted /home/runner/work/repo/examples/dsl/composite_agg.py
+reformatted /home/runner/work/repo/examples/dsl/data_stream.py
+reformatted /home/runner/work/repo/test_elasticsearch/test_dsl/test_integration/_sync/test_mapping.py
+reformatted /home/runner/work/repo/test_elasticsearch/test_dsl/test_integration/test_examples/_sync/test_parent_child.py
+reformatted /home/runner/work/repo/elasticsearch/dsl/_sync/index.py
+reformatted /home/runner/work/repo/elasticsearch/dsl/_sync/document.py
+reformatted /home/runner/work/repo/test_elasticsearch/test_dsl/test_integration/_sync/test_search.py
+reformatted /home/runner/work/repo/test_elasticsearch/test_dsl/_sync/test_search.py
+reformatted /home/runner/work/repo/test_elasticsearch/test_dsl/test_integration/_sync/test_document.py
+
+All done! ✨ 🍰 ✨
+12 files reformatted, 41 files left unchanged.
+Fixing /home/runner/work/repo/elasticsearch/dsl/_sync/document.py
+Fixing /home/runner/work/repo/elasticsearch/dsl/_sync/search.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/_sync/test_faceted_search.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/_sync/test_update_by_query.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/_sync/test_document_annotations.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/_sync/test_index.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/_sync/test_mapping.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/_sync/test_search.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/test_integration/_sync/test_faceted_search.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/test_integration/_sync/test_index.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/test_integration/_sync/test_search.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/test_integration/_sync/test_document.py
+Fixing /home/runner/work/repo/examples/dsl/vectors.py
+Fixing /home/runner/work/repo/examples/dsl/percolate.py
+Fixing /home/runner/work/repo/examples/dsl/composite_agg.py
+Fixing /home/runner/work/repo/examples/dsl/sparse_vectors.py
+Fixing /home/runner/work/repo/examples/dsl/data_stream.py
+Fixing /home/runner/work/repo/examples/dsl/completion.py
+Fixing /home/runner/work/repo/examples/dsl/parent_child.py
+nox > python utils/dsl-generator.py
+Initializing code generation with 'main' specification.
+Generated elasticsearch/dsl/field.py.
+Generated elasticsearch/dsl/query.py.
+Generated elasticsearch/dsl/aggs.py.
+Generated elasticsearch/dsl/response/__init__.py.
+Generated elasticsearch/dsl/types.py.
+nox > isort --profile=black docs/sphinx/conf.py noxfile.py elasticsearch/ test_elasticsearch/ utils/
+Fixing /home/runner/work/repo/elasticsearch/dsl/query.py
+Fixing /home/runner/work/repo/elasticsearch/dsl/aggs.py
+Fixing /home/runner/work/repo/elasticsearch/dsl/field.py
+Fixing /home/runner/work/repo/elasticsearch/dsl/response/__init__.py
+Fixing /home/runner/work/repo/elasticsearch/_sync/client/_base.py
+Fixing /home/runner/work/repo/elasticsearch/_sync/client/__init__.py
+Fixing /home/runner/work/repo/elasticsearch/helpers/vectorstore/_sync/_utils.py
+nox > flynt docs/sphinx/conf.py noxfile.py elasticsearch/ test_elasticsearch/ utils/
+Running flynt v.1.0.6
+Using config file at /home/runner/work/repo/pyproject.toml
+No changes made to 291 files in 3.07s
+nox > python utils/license-headers.py fix docs/sphinx/conf.py noxfile.py elasticsearch/ test_elasticsearch/ utils/
+nox > black docs/sphinx/conf.py noxfile.py elasticsearch/ test_elasticsearch/ utils/
+reformatted /home/runner/work/repo/elasticsearch/dsl/response/__init__.py
+reformatted /home/runner/work/repo/elasticsearch/dsl/aggs.py
+reformatted /home/runner/work/repo/elasticsearch/dsl/query.py
+reformatted /home/runner/work/repo/elasticsearch/dsl/field.py
+reformatted /home/runner/work/repo/elasticsearch/dsl/types.py
+
+All done! ✨ 🍰 ✨
+5 files reformatted, 319 files left unchanged.
+nox > Session format was successful in a minute.
+nox > Running session lint
+nox > Creating virtual environment (virtualenv) using python3.12 in .nox/lint
+nox > python -m pip install .
+nox > python -c 'from elasticsearch import Elasticsearch'
+nox > python -c 'from elasticsearch._otel import OpenTelemetry'
+nox > python -m pip install flake8 'black~=25.0' mypy pydantic 'isort~=6.0' types-requests types-python-dateutil 'unasync>=0.6.0'
+nox > isort --check --profile=black docs/sphinx/conf.py noxfile.py elasticsearch/ test_elasticsearch/ utils/
+nox > black --check docs/sphinx/conf.py noxfile.py elasticsearch/ test_elasticsearch/ utils/
+All done! ✨ 🍰 ✨
+324 files would be left unchanged.
+nox > python utils/run-unasync.py --check
+All done! ✨ 🍰 ✨
+46 files left unchanged.
+Fixing /home/runner/work/repo/elasticsearch/_sync/client/_sync_check/_base.py
+Fixing /home/runner/work/repo/elasticsearch/_sync/client/_sync_check/__init__.py
+All done! ✨ 🍰 ✨
+5 files left unchanged.
+Fixing /home/runner/work/repo/elasticsearch/helpers/vectorstore/_sync/_sync_check/_utils.py
+nox > python utils/run-unasync-dsl.py --check
+reformatted /home/runner/work/repo/elasticsearch/dsl/_async/_sync_check/update_by_query.py
+reformatted /home/runner/work/repo/examples/dsl/async/_sync_check/data_stream.py
+reformatted /home/runner/work/repo/examples/dsl/async/_sync_check/composite_agg.py
+reformatted /home/runner/work/repo/elasticsearch/dsl/_async/_sync_check/search.py
+reformatted /home/runner/work/repo/test_elasticsearch/test_dsl/test_integration/test_examples/_async/_sync_check/test_parent_child.py
+reformatted /home/runner/work/repo/test_elasticsearch/test_dsl/test_integration/_async/_sync_check/test_index.py
+reformatted /home/runner/work/repo/test_elasticsearch/test_dsl/test_integration/_async/_sync_check/test_mapping.py
+reformatted /home/runner/work/repo/test_elasticsearch/test_dsl/test_integration/_async/_sync_check/test_search.py
+reformatted /home/runner/work/repo/elasticsearch/dsl/_async/_sync_check/index.py
+reformatted /home/runner/work/repo/elasticsearch/dsl/_async/_sync_check/document.py
+reformatted /home/runner/work/repo/test_elasticsearch/test_dsl/test_integration/_async/_sync_check/test_document.py
+reformatted /home/runner/work/repo/test_elasticsearch/test_dsl/_async/_sync_check/test_search.py
+
+All done! ✨ 🍰 ✨
+12 files reformatted, 30 files left unchanged.
+Fixing /home/runner/work/repo/elasticsearch/dsl/_async/_sync_check/document.py
+Fixing /home/runner/work/repo/elasticsearch/dsl/_async/_sync_check/search.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/_async/_sync_check/test_faceted_search.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/_async/_sync_check/test_update_by_query.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/_async/_sync_check/test_document_annotations.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/_async/_sync_check/test_index.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/_async/_sync_check/test_mapping.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/_async/_sync_check/test_search.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/test_integration/_async/_sync_check/test_faceted_search.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/test_integration/_async/_sync_check/test_index.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/test_integration/_async/_sync_check/test_search.py
+Fixing /home/runner/work/repo/test_elasticsearch/test_dsl/test_integration/_async/_sync_check/test_document.py
+Fixing /home/runner/work/repo/examples/dsl/async/_sync_check/vectors.py
+Fixing /home/runner/work/repo/examples/dsl/async/_sync_check/percolate.py
+Fixing /home/runner/work/repo/examples/dsl/async/_sync_check/composite_agg.py
+Fixing /home/runner/work/repo/examples/dsl/async/_sync_check/sparse_vectors.py
+Fixing /home/runner/work/repo/examples/dsl/async/_sync_check/data_stream.py
+Fixing /home/runner/work/repo/examples/dsl/async/_sync_check/completion.py
+Fixing /home/runner/work/repo/examples/dsl/async/_sync_check/parent_child.py
+nox > flake8 docs/sphinx/conf.py noxfile.py elasticsearch/ test_elasticsearch/ utils/
+nox > python utils/license-headers.py check docs/sphinx/conf.py noxfile.py elasticsearch/ test_elasticsearch/ utils/
+All files had license header
+nox > python -m pip install '.[async,requests,orjson,pyarrow,vectorstore_mmr]'
+nox > mypy --strict --implicit-reexport --explicit-package-bases --show-error-codes --enable-error-code=ignore-without-code elasticsearch/ test_elasticsearch/test_types/ examples/dsl/
+Success: no issues found in 192 source files
+nox > python -m pip uninstall --yes aiohttp
+Found existing installation: aiohttp 3.14.5
+Uninstalling aiohttp-3.14.5:
+  Successfully uninstalled aiohttp-3.14.5
+nox > mypy --strict --implicit-reexport --explicit-package-bases --show-error-codes elasticsearch/ test_elasticsearch/test_types/sync_types.py
+Success: no issues found in 168 source files
+nox > Session lint was successful in 42 seconds.
+nox > Running session docs
+nox > Creating virtual environment (virtualenv) using python3.12 in .nox/docs
+nox > python -m pip install '.[docs]'
+nox > sphinx-build -W docs/sphinx/ docs/sphinx/_build -b html
+[01mRunning Sphinx v9.1.1[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mmaking output directory... [39;49;00mdone
+Converting `source_suffix = '.rst'` to `source_suffix = {'.rst': 'restructuredtext'}`.
+loading intersphinx inventory 'python' from https://docs.python.org/3/objects.inv ...
+loading intersphinx inventory 'elastic-transport' from https://elastic-transport-python.readthedocs.io/en/latest/objects.inv ...
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [html]: [39;49;00mtargets for 52 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 52 added, 0 changed, 0 removed
+[2K[01mreading sources... [39;49;00m[  2%] [35mapi/async-search[39;49;00m
+[2K[01mreading sources... [39;49;00m[  4%] [35mapi/autoscaling[39;49;00m
+[2K[01mreading sources... [39;49;00m[  6%] [35mapi/cat[39;49;00m
+[2K[01mreading sources... [39;49;00m[  8%] [35mapi/ccr[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 10%] [35mapi/cluster[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 12%] [35mapi/connector[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 13%] [35mapi/dangling-indices[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 15%] [35mapi/elasticsearch[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 17%] [35mapi/enrich-policies[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 19%] [35mapi/eql[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 21%] [35mapi/esql[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 23%] [35mapi/fleet[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 25%] [35mapi/graph-explore[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 27%] [35mapi/index-lifecycle-management[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 29%] [35mapi/indices[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 31%] [35mapi/inference[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 33%] [35mapi/ingest-pipelines[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 35%] [35mapi/license[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 37%] [35mapi/logstash[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 38%] [35mapi/migration[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 40%] [35mapi/ml[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 42%] [35mapi/monitoring[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 44%] [35mapi/nodes[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 46%] [35mapi/project[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 48%] [35mapi/query-rules[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 50%] [35mapi/rollup-indices[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 52%] [35mapi/search-application[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 54%] [35mapi/searchable-snapshots[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 56%] [35mapi/security[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 58%] [35mapi/shutdown[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 60%] [35mapi/simulate[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 62%] [35mapi/snapshot-lifecycle-management[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 63%] [35mapi/snapshots[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 65%] [35mapi/snapshottable-features[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 67%] [35mapi/sql[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 69%] [35mapi/streams[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 71%] [35mapi/synonyms[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 73%] [35mapi/tasks[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 75%] [35mapi/text-structure[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 77%] [35mapi/tls-ssl[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 79%] [35mapi/transforms[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 81%] [35mapi/watcher[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 83%] [35mapi/x-pack[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 85%] [35mapi_helpers[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 87%] [35masync_api_helpers[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 88%] [35masync_dsl[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 90%] [35masync_es_api[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 92%] [35mdsl[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 94%] [35mes_api[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 96%] [35mesql[39;49;00m
+[2K[01mreading sources... [39;49;00m[ 98%] [35mexceptions[39;49;00m
+[2K[01mreading sources... [39;49;00m[100%] [35mindex[39;49;00m
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying static files... [39;49;00m
+Writing evaluated template result to /home/runner/work/repo/docs/sphinx/_build/_static/documentation_options.js
+Writing evaluated template result to /home/runner/work/repo/docs/sphinx/_build/_static/language_data.js
+Writing evaluated template result to /home/runner/work/repo/docs/sphinx/_build/_static/basic.css
+Writing evaluated template result to /home/runner/work/repo/docs/sphinx/_build/_static/js/versions.js
+[01mcopying static files: [39;49;00mdone
+[01mcopying extra files... [39;49;00m
+[01mcopying extra files: [39;49;00mdone
+[01mcopying assets: [39;49;00mdone
+[2K[01mwriting output... [39;49;00m[  2%] [32mapi/async-search[39;49;00m
+[2K[01mwriting output... [39;49;00m[  4%] [32mapi/autoscaling[39;49;00m
+[2K[01mwriting output... [39;49;00m[  6%] [32mapi/cat[39;49;00m
+[2K[01mwriting output... [39;49;00m[  8%] [32mapi/ccr[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 10%] [32mapi/cluster[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 12%] [32mapi/connector[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 13%] [32mapi/dangling-indices[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 15%] [32mapi/elasticsearch[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 17%] [32mapi/enrich-policies[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 19%] [32mapi/eql[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 21%] [32mapi/esql[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 23%] [32mapi/fleet[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 25%] [32mapi/graph-explore[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 27%] [32mapi/index-lifecycle-management[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 29%] [32mapi/indices[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 31%] [32mapi/inference[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 33%] [32mapi/ingest-pipelines[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 35%] [32mapi/license[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 37%] [32mapi/logstash[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 38%] [32mapi/migration[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 40%] [32mapi/ml[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 42%] [32mapi/monitoring[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 44%] [32mapi/nodes[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 46%] [32mapi/project[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 48%] [32mapi/query-rules[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 50%] [32mapi/rollup-indices[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 52%] [32mapi/search-application[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 54%] [32mapi/searchable-snapshots[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 56%] [32mapi/security[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 58%] [32mapi/shutdown[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 60%] [32mapi/simulate[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 62%] [32mapi/snapshot-lifecycle-management[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 63%] [32mapi/snapshots[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 65%] [32mapi/snapshottable-features[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 67%] [32mapi/sql[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 69%] [32mapi/streams[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 71%] [32mapi/synonyms[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 73%] [32mapi/tasks[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 75%] [32mapi/text-structure[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 77%] [32mapi/tls-ssl[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 79%] [32mapi/transforms[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 81%] [32mapi/watcher[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 83%] [32mapi/x-pack[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 85%] [32mapi_helpers[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 87%] [32masync_api_helpers[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 88%] [32masync_dsl[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 90%] [32masync_es_api[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 92%] [32mdsl[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 94%] [32mes_api[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 96%] [32mesql[39;49;00m
+[2K[01mwriting output... [39;49;00m[ 98%] [32mexceptions[39;49;00m
+[2K[01mwriting output... [39;49;00m[100%] [32mindex[39;49;00m
+[01mgenerating indices... [39;49;00mgenindex py-modindex done
+[01mwriting additional pages... [39;49;00msearch done
+[01mdumping search index in English (code: en)... [39;49;00mdone
+[01mdumping object inventory... [39;49;00mdone
+[01mbuild succeeded.[39;49;00m
+
+The HTML pages are in docs/sphinx/_build.
+nox > Session docs was successful in 39 seconds.
+nox > Ran 10 sessions in 5 minutes:
+nox > * test-3.10: failed
+nox > * test-3.11: failed
+nox > * test-3.12: success, took a minute
+nox > * test-3.13: success, took 58 seconds
+nox > * test-3.14: failed
+nox > * test_otel-3.10: failed
+nox > * test_otel-3.14: failed
+nox > * format: success, took a minute
+nox > * lint: success, took 42 seconds
+nox > * docs: success, took 39 seconds
+##runok step 1 exit 1

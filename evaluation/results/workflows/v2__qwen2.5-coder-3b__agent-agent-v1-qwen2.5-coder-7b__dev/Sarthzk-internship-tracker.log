@@ -1,0 +1,102 @@
+##runok clone start
+##runok clone exit 0
+##runok step 0 start
+Collecting uv
+  Downloading uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)
+Downloading uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (18.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.2/18.2 MB 8.3 MB/s  0:00:02
+Installing collected packages: uv
+Successfully installed uv-0.13.15
+##runok step 0 exit 0
+##runok step 1 start
+Using CPython 3.14.11 interpreter at: /usr/local/bin/python3.14
+Creating virtual environment at: .venv
+Resolved 25 packages in 3ms
+   Building tracker @ file:///home/runner/work/repo
+      Built tracker @ file:///home/runner/work/repo
+Downloading pygments (1.2MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading ruff (10.1MiB)
+ Downloaded pygments
+ Downloaded pydantic-core
+ Downloaded ruff
+Prepared 24 packages in 2.25s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 24 packages in 166ms
+ + annotated-types==0.8.0
+ + anyio==4.15.1
+ + certifi==2026.10.19
+ + distro==1.9.0
+ + groq==1.7.0
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.28.1
+ + idna==3.20
+ + iniconfig==2.3.1
+ + packaging==26.3
+ + pluggy==1.7.0
+ + pydantic==2.14.3
+ + pydantic-core==2.50.4
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + pytest-asyncio==1.5.0
+ + pyyaml==6.0.3
+ + respx==0.23.1
+ + ruff==0.17.5
+ + sniffio==1.3.1
+ + tracker==0.1.0 (from file:///home/runner/work/repo)
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.4
+##runok step 1 exit 0
+##runok step 2 start
+/home/runner/work/repo/.venv/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.14.11, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/runner/work/repo
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.15.1, asyncio-1.5.0, respx-0.23.1
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 503 items
+
+tests/test_amd_rippling.py ..............                                [  2%]
+tests/test_apple.py ........                                             [  4%]
+tests/test_barclays.py .......                                           [  5%]
+tests/test_companies_yaml.py ...............                             [  8%]
+tests/test_custom_fetchers.py ......................                     [ 13%]
+tests/test_diff.py ...........                                           [ 15%]
+tests/test_eightfold.py ............                                     [ 17%]
+tests/test_enrich.py ............                                        [ 20%]
+tests/test_enrich_pipeline.py ........                                   [ 21%]
+tests/test_fetchers.py ...........                                       [ 23%]
+tests/test_filters.py .................................................. [ 33%]
+..................                                                       [ 37%]
+tests/test_google.py .........                                           [ 39%]
+tests/test_guards.py .....                                               [ 40%]
+tests/test_hardening.py ................                                 [ 43%]
+tests/test_health.py ..................                                  [ 46%]
+tests/test_http.py ..................                                    [ 50%]
+tests/test_juspay.py ........                                            [ 52%]
+tests/test_main.py .......................                               [ 56%]
+tests/test_models.py .................................................   [ 66%]
+tests/test_notify.py ...........................                         [ 71%]
+tests/test_oracle_hcm.py ..............                                  [ 74%]
+tests/test_phenom.py ..........                                          [ 76%]
+tests/test_quadeye.py ........                                           [ 78%]
+tests/test_readme.py .........................                           [ 83%]
+tests/test_schedule.py ............                                      [ 85%]
+tests/test_security.py ............................                      [ 91%]
+tests/test_smartrecruiters.py ..........                                 [ 93%]
+tests/test_storage.py ....                                               [ 93%]
+tests/test_validate.py ........                                          [ 95%]
+tests/test_watchdog.py .....                                             [ 96%]
+tests/test_workday.py ..................                                 [100%]
+
+============================= 503 passed in 17.11s =============================
+##runok step 2 exit 0
+##runok done

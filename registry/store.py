@@ -22,7 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 # Keys of current.json agreed in docs/HANDOFF_MEMBER_B.md (3.5), plus a few extras.
 CURRENT_KEYS = [
     "experiment_id", "prompt_version", "model", "agent", "split", "n_repos",
-    "lint_pass_rate", "first_try_pass_rate", "avg_retries", "dataset_sha", "prompt_sha",
+    "run_pass_rate", "lint_pass_rate", "first_try_pass_rate", "avg_retries", "avg_seconds",
+    "dataset_sha", "prompt_sha",
 ]
 
 
@@ -128,6 +129,7 @@ class Registry:
             "n_expected": expected,
             "complete": len({r["repo"] for r in rows}) == expected,
             "n_errors": len(errors),
+            "error_repos": sorted(r["repo"] for r in errors),   # comparable runs must skip the same ones
             "lint_pass_rate": rate(sum(bool(r["lint_ok"]) for r in scored), n),
             # The CV metric: valid on the very first answer, no retry needed.
             "first_try_pass_rate": rate(sum(bool(r["lint_ok"]) and r["retries"] == 0 for r in scored), n),

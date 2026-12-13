@@ -1,0 +1,1 @@
+{"at": "2026-12-13T22:19:55Z", "action": "promote", "experiment_id": "20261213-221955__v2__qwen2.5-coder-3b__dev", "prompt_version": "v2", "model": "qwen2.5-coder:3b", "lint_pass_rate": 1.0, "reason": "passed gate"}

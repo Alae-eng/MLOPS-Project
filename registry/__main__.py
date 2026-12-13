@@ -53,20 +53,24 @@ def main() -> int:
         if args.cmd == "register":
             rows = reg.read_rows(args.results)
             settings = _generator_settings(rows[0].get("prompt_version"), rows[0].get("model"))
+            if settings is not None and rows[0].get("agent"):
+                import agent
+                if rows[0]["agent"] == f"{agent.AGENT_PROMPT_VERSION}/{agent.AGENT_MODEL}":
+                    settings["agent"] = agent.settings()
             rec = reg.register(args.results, settings=settings, note=args.note)
             print(f"registered {rec['experiment_id']}")
-            print(f"  lint pass {_fmt(rec['lint_pass_rate'])}, first try {_fmt(rec['first_try_pass_rate'])}, "
+            print(f"  run pass {_fmt(rec['run_pass_rate'])}, lint pass {_fmt(rec['lint_pass_rate'])}, first try {_fmt(rec['first_try_pass_rate'])}, "
                   f"avg retries {rec['avg_retries']}, {rec['n_repos']}/{rec['n_expected']} repos, "
                   f"{rec['n_errors']} errors")
             print(f"next: python -m gate {rec['experiment_id']}")
 
         elif args.cmd == "list":
             current_id = (reg.current() or {}).get("experiment_id")
-            print(f"{'':2}{'experiment':<55} {'lint':>5} {'1st':>5} {'retry':>5}  note")
+            print(f"{'':2}{'experiment':<72} {'run':>5} {'lint':>5} {'sec':>6}  note")
             for e in reg.experiments():
                 mark = "* " if e["experiment_id"] == current_id else "  "
-                print(f"{mark}{e['experiment_id']:<55} {_fmt(e['lint_pass_rate']):>5} "
-                      f"{_fmt(e['first_try_pass_rate']):>5} {e['avg_retries']:>5}  {e['note']}")
+                print(f"{mark}{e['experiment_id']:<72} {_fmt(e.get('run_pass_rate')):>5} "
+                      f"{_fmt(e['lint_pass_rate']):>5} {e['avg_seconds']:>6}  {e['note']}")
 
         elif args.cmd == "current":
             cur = reg.current()

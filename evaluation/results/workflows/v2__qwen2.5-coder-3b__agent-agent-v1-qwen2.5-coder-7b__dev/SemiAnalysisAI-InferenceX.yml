@@ -1,0 +1,20 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Update submodules
+        run: git submodule update --init --recursive
+      - name: Update apt packages
+        run: sudo apt-get update
+      - name: Install Python dependencies
+        run: |
+          sudo apt-get install -y python3 python3-pip python3-dev
+          pip install pytest
+      - name: Run tests
+        run: python -m pytest

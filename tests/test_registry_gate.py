@@ -15,7 +15,8 @@ from registry import Registry, RegistryError  # noqa: E402
 
 DEV = ["a/one", "a/two", "a/three", "a/four"]
 FINAL = ["b/five", "b/six"]
-POLICY = {"split": "dev", "min_lint_pass_rate": 0.5}
+POLICY = {"split": "dev", "metric": "run_pass_rate", "min_run_pass_rate": 0.5, "min_lint_pass_rate": 0.5,
+          "max_error_rate": 0.1, "max_slowdown_on_tie": 1.2}
 
 
 @pytest.fixture
@@ -32,13 +33,14 @@ def reg(tmp_path):
     return Registry(tmp_path)
 
 
-def results(reg, name, passes, prompt="v1", model="qwen2.5-coder:3b", repos=DEV, retries=0, error_on=()):
-    """Write a fake scorer file: the first `passes` repos lint OK."""
+def results(reg, name, passes, prompt="v1", model="qwen2.5-coder:3b", repos=DEV, retries=0, error_on=(),
+            seconds=10.0, run=True):
+    """Write a fake scorer file: the first `passes` repos lint OK and run OK."""
     path = reg.root / f"{name}.jsonl"
     rows = []
     for i, repo in enumerate(repos):
-        row = {"repo": repo, "lint_ok": i < passes, "retries": retries, "run_ok": None,
-               "seconds": 10.0, "prompt_version": prompt, "model": model}
+        row = {"repo": repo, "lint_ok": i < passes, "retries": retries, "run_ok": (i < passes) if run else None,
+               "seconds": seconds, "prompt_version": prompt, "model": model}
         if repo in error_on:
             row["error"] = "Ollama not reachable"
         rows.append(json.dumps(row))
@@ -104,6 +106,26 @@ def test_worse_than_current_rejected(reg):
     reg.promote(reg.register(results(reg, "r1", passes=4)))
     worse = reg.register(results(reg, "r2", passes=3, prompt="v2"))
     assert any("worse than the accepted" in r for r in check(worse, reg))
+
+
+def test_tie_but_much_slower_rejected(reg):
+    reg.promote(reg.register(results(reg, "r1", passes=3)))
+    slow = reg.register(results(reg, "r2", passes=3, prompt="v2", seconds=30.0))
+    assert any("slower" in r for r in check(slow, reg))
+
+
+def test_no_run_results_rejected(reg):
+    rec = reg.register(results(reg, "r", passes=4, run=False))
+    assert any("no run results" in r for r in check(rec, reg))
+
+
+def test_few_errors_tolerated_if_same_repos(reg, monkeypatch):
+    policy = {**POLICY, "max_error_rate": 0.3}
+    reg.promote(reg.register(results(reg, "r1", passes=3, error_on={"a/four"})))
+    same = reg.register(results(reg, "r2", passes=3, prompt="v2", error_on={"a/four"}))
+    other = reg.register(results(reg, "r3", passes=3, prompt="v3", error_on={"a/one"}))
+    assert check(same, reg, policy) == []
+    assert any("different" in r for r in check(other, reg, policy))
 
 
 def test_equal_or_better_accepted(reg):
