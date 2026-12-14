@@ -210,3 +210,18 @@ def test_agent_runs_are_separate_experiments(reg):
     assert "agent-agent-v1" in with_agent["experiment_id"]
     reg.promote(with_agent)
     assert reg.current()["agent"] == "agent-v1/qwen2.5-coder:7b"
+
+
+def test_rescoring_the_accepted_version_is_not_compared(reg, monkeypatch):
+    # accepted v1 was scored on a PC where a/four could not be cloned;
+    # CT scores the same v1 again on another machine, where every repo works
+    policy = {**POLICY, "max_error_rate": 0.3}
+    reg.promote(reg.register(results(reg, "pc", passes=3, error_on={"a/four"})))
+    again = reg.register(results(reg, "ci", passes=3))
+    assert check(again, reg, policy) == []
+    # a different prompt on that other set of repos is still not comparable
+    other = reg.register(results(reg, "ci2", passes=3, prompt="v2"))
+    assert any("different" in r for r in check(other, reg, policy))
+    # and a re-score must still reach the minimums
+    low = reg.register(results(reg, "ci3", passes=1))
+    assert any("below the minimum" in r for r in check(low, reg, policy))

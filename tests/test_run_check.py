@@ -1,5 +1,5 @@
 """run_check: the parts that need no Docker (workflow -> plan, script, markers)."""
-from evaluation.run_check import build_script, image_for, plan, read_markers
+from evaluation.run_check import build_script, image_for, limits_for, plan, read_markers
 
 UV = """
 name: CI
@@ -150,3 +150,11 @@ jobs:
     assert [s["script"] for s in p["steps"]] == ['echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"', "pytest"]
     script = build_script("u", "c", p["steps"])
     assert "GITHUB_PATH=/tmp/gh/path" in script and "( load_gh;" in script
+
+
+def test_docker_limits_follow_the_machine():
+    gib = 1024 ** 3
+    # PC with 16 CPUs / 8 GB: the targets (4 CPUs, 6 GiB) fit
+    assert limits_for(16, 8 * gib) == ["--cpus", "4", "--memory", "6144m"]
+    # a smaller machine (2 CPUs, ~7 GB): capped, 25% memory left to the host
+    assert limits_for(2, 7 * gib) == ["--cpus", "2", "--memory", f"{int(7 * gib * 0.75) // 1024 ** 2}m"]

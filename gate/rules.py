@@ -14,6 +14,8 @@ A candidate is an experiment record from registry/. It is accepted only if:
        - its run pass rate is not lower, and
        - on a tie, it is not much slower (max_slowdown_on_tie): an equal
          score is no reason to switch to something slower.
+     Rule 6 is skipped when the candidate is the accepted version itself scored
+     again (same prompt, prompt text, model and agent: see same_version()).
 
 check() and check_committed() return a list of reasons to reject:
 an empty list means accept.
@@ -58,6 +60,19 @@ def _common(record: dict, reg: Registry, policy: dict) -> list[str]:
     return reasons
 
 
+VERSION_FIELDS = ("prompt_version", "prompt_sha", "model", "agent")
+
+
+def same_version(a: dict, b: dict) -> bool:
+    """Same prompt (and same prompt text), same model, same agent: the same generator.
+
+    A candidate like that is the accepted version measured again (for example by CT
+    on GitHub's runner instead of a PC), not a challenger: rule 6 is skipped, and
+    promoting it makes this new measurement the baseline later candidates are compared with.
+    """
+    return all(a.get(k) == b.get(k) for k in VERSION_FIELDS)
+
+
 def check(candidate: dict, reg: Registry, policy: dict | None = None) -> list[str]:
     """Run before promoting a candidate."""
     policy = policy or load_policy(reg)
@@ -73,8 +88,9 @@ def check(candidate: dict, reg: Registry, policy: dict | None = None) -> list[st
     reasons += _common(candidate, reg, policy)
 
     current = reg.current()
-    if current and current["experiment_id"] != candidate["experiment_id"]:
-        current_rec = reg.load(current["experiment_id"])
+    current_rec = reg.load(current["experiment_id"]) if current else None
+    if current_rec and current["experiment_id"] != candidate["experiment_id"] \
+            and not same_version(candidate, current_rec):
         same_data = (current_rec["dataset_sha"] == candidate["dataset_sha"]
                      and current_rec["split"] == candidate["split"]
                      and current_rec.get("error_repos", []) == candidate.get("error_repos", []))

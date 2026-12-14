@@ -57,8 +57,13 @@ REPO_DIR = "/home/runner/work/repo"
 TIMEOUT_SECONDS = 1200
 DEFAULT_PYTHON = "3.12"        # actions/setup-python without a version uses the runner's python
 LOG_TAIL_LINES = 60
-# GitHub-hosted runners have 4 CPUs; the memory cap protects the PC (Docker has ~8 GB here)
-DOCKER_LIMITS = ["--cpus", "4", "--memory", "6g"]
+# Target: GitHub's standard runner for public repos (4 CPUs, 16 GB), which CT
+# uses; there the limits are exactly 4 CPUs / 6 GiB. On a smaller machine they are
+# capped by what the Docker daemon has (Docker refuses --cpus above its CPU count),
+# and memory keeps 25% free for the host (Ollama, the scorer). See docker_limits().
+TARGET_CPUS = 4
+TARGET_MEMORY_BYTES = 6 * 1024 ** 3
+HOST_MEMORY_SHARE = 0.75
 DOWNLOAD_CACHE = ["-v", "runok-cache:/cache"]   # shared pip/uv download cache (speed only)
 ENV = {"CI": "true", "GITHUB_ACTIONS": "true", "PIP_DISABLE_PIP_VERSION_CHECK": "1",
        "DEBIAN_FRONTEND": "noninteractive", "PIP_CACHE_DIR": "/cache/pip", "UV_CACHE_DIR": "/cache/uv"}
@@ -347,6 +352,29 @@ def _docker(args, timeout=None):
         raise RunInfraError("docker is not installed or not on PATH") from exc
 
 
+_limits = None
+
+
+def docker_limits() -> list[str]:
+    """--cpus/--memory for each run: the targets, capped by the Docker daemon's resources."""
+    global _limits
+    if _limits is None:
+        try:
+            out = subprocess.run(["docker", "info", "--format", "{{.NCPU}} {{.MemTotal}}"],
+                                 capture_output=True, text=True, timeout=60, check=True).stdout.split()
+            ncpu, mem = int(out[0]), int(out[1])
+        except (OSError, subprocess.SubprocessError, ValueError, IndexError) as e:
+            raise RunInfraError(f"docker info failed: {e}") from e
+        _limits = limits_for(ncpu, mem)
+    return _limits
+
+
+def limits_for(ncpu: int, mem_bytes: int) -> list[str]:
+    cpus = min(TARGET_CPUS, ncpu)
+    memory = min(TARGET_MEMORY_BYTES, int(mem_bytes * HOST_MEMORY_SHARE))
+    return ["--cpus", str(cpus), "--memory", f"{memory // 1024 ** 2}m"]
+
+
 def runner_image(base):
     """Build (once) our runner image on top of python:<version>; returns its tag.
 
@@ -383,7 +411,7 @@ def run_workflow(text, url, commit, log_file=None, use_cache=True):
         return out
 
     script = build_script(url, commit, p["steps"])
-    key = hashlib.sha1(json.dumps([url, commit, p["image"], script, TIMEOUT_SECONDS, DOCKER_LIMITS,
+    key = hashlib.sha1(json.dumps([url, commit, p["image"], script, TIMEOUT_SECONDS, docker_limits(),
                                    ENV, DOCKERFILE.read_text(encoding="utf-8")]).encode()).hexdigest()
     cache_file = CACHE / f"{key}.json"
     if use_cache and cache_file.exists():
@@ -401,7 +429,7 @@ def run_workflow(text, url, commit, log_file=None, use_cache=True):
     name = f"runok-{uuid.uuid4().hex[:12]}"
     env_args = [a for k, v in ENV.items() for a in ("-e", f"{k}={v}")]
     encoded = base64.b64encode(script.encode()).decode()
-    cmd = ["run", "--rm", "--name", name, *DOCKER_LIMITS, *DOWNLOAD_CACHE, *env_args,
+    cmd = ["run", "--rm", "--name", name, *docker_limits(), *DOWNLOAD_CACHE, *env_args,
            "-e", f"RUNOK_SCRIPT={encoded}",
            image, "bash", "-c", 'echo "$RUNOK_SCRIPT" | base64 -d > /tmp/runok.sh && bash /tmp/runok.sh']
     start = time.time()
