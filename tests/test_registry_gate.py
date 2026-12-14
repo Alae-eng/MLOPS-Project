@@ -15,8 +15,9 @@ from registry import Registry, RegistryError  # noqa: E402
 
 DEV = ["a/one", "a/two", "a/three", "a/four"]
 FINAL = ["b/five", "b/six"]
-POLICY = {"split": "dev", "metric": "run_pass_rate", "min_run_pass_rate": 0.5, "min_lint_pass_rate": 0.5,
-          "max_error_rate": 0.1, "max_slowdown_on_tie": 1.2}
+POLICY = {"split": "dev", "min_lint_pass_rate": 0.5, "max_error_rate": 0.1, "max_slowdown_on_tie": 1.2,
+          "tracks": {"api": {"metric": "run_pass_rate", "min": 0.5, "time": "avg_seconds"},
+                     "repair": {"metric": "repaired_pass_rate", "min": 0.5, "time": "avg_repair_seconds"}}}
 
 
 @pytest.fixture
@@ -116,7 +117,7 @@ def test_tie_but_much_slower_rejected(reg):
 
 def test_no_run_results_rejected(reg):
     rec = reg.register(results(reg, "r", passes=4, run=False))
-    assert any("no run results" in r for r in check(rec, reg))
+    assert any("no run_pass_rate" in r for r in check(rec, reg))
 
 
 def test_few_errors_tolerated_if_same_repos(reg, monkeypatch):
@@ -210,3 +211,62 @@ def test_agent_runs_are_separate_experiments(reg):
     assert "agent-agent-v1" in with_agent["experiment_id"]
     reg.promote(with_agent)
     assert reg.current()["agent"] == "agent-v1/qwen2.5-coder:7b"
+
+
+def test_repair_runs_record_both_scores(reg):
+    path = results(reg, "r", passes=2)          # first run: 2 of 4 pass
+    rows = [json.loads(l) for l in path.read_text().splitlines()]
+    for i, r in enumerate(rows):
+        r.update(repair="repair-v1/max2", repaired_ok=i < 3, repairs=1 if i == 2 else 0)
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    rec = reg.register(path)
+    assert rec["run_pass_rate"] == 0.5 and rec["repaired_pass_rate"] == 0.75
+    assert rec["avg_repairs"] == 0.25 and "repair-v1-max2" in rec["experiment_id"]
+
+
+
+def repair_results(reg, name, first, fixed, prompt="v3", repair_seconds=100.0):
+    """Fake --repair run: `first` repos pass the first run, `fixed` pass after repairs."""
+    path = results(reg, name, passes=first, prompt=prompt)
+    rows = [json.loads(l) for l in path.read_text().splitlines()]
+    for i, r in enumerate(rows):
+        r.update(repair="repair-v1/max3", repaired_ok=i < fixed, repairs=0 if i < first else 1,
+                 repair_seconds=repair_seconds)
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    return path
+
+
+def test_repair_run_is_judged_on_its_own_track(reg):
+    reg.promote(reg.register(results(reg, "api", passes=3)))              # api track: 75%
+    rep = reg.register(repair_results(reg, "rep", first=2, fixed=4))     # first run 50%, after repair 100%
+    assert reg.track_of(rep) == "repair"
+    assert check(rep, reg) == []           # not compared with the api version's first-run score
+    reg.promote(rep)
+    assert reg.current("repair")["experiment_id"] == rep["experiment_id"]
+    assert reg.current("api")["prompt_version"] == "v1"                  # api track untouched
+    assert reg.current_prompt_version() == "v1"                          # prompts/CURRENT untouched
+
+
+def test_repair_track_compares_after_repair_scores(reg):
+    reg.promote(reg.register(repair_results(reg, "a", first=2, fixed=4)))
+    worse = reg.register(repair_results(reg, "b", first=3, fixed=3, prompt="v2"))
+    assert any("repaired_pass_rate" in r and "worse" in r for r in check(worse, reg))
+
+
+def test_repair_track_rollback_is_separate(reg):
+    a = reg.register(repair_results(reg, "a", first=2, fixed=3))
+    b = reg.register(repair_results(reg, "b", first=2, fixed=4, prompt="v2"))
+    reg.promote(reg.register(results(reg, "api", passes=3)))
+    reg.promote(a)
+    reg.promote(b)
+    assert reg.rollback(track="repair")["experiment_id"] == a["experiment_id"]
+    with pytest.raises(RegistryError):
+        reg.rollback(track="api")          # only one api version was accepted
+
+
+def test_ci_check_covers_both_tracks(reg):
+    reg.promote(reg.register(results(reg, "api", passes=3)))
+    reg.promote(reg.register(repair_results(reg, "rep", first=2, fixed=4)))
+    assert check_committed(reg) == []
+    (reg.prompts_dir / "v3.txt").write_text("edited after scoring")
+    assert any(r.startswith("repair track:") for r in check_committed(reg))

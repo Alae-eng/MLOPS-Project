@@ -1,0 +1,43 @@
+{
+  "experiment_id": "20261214-002745__v3__qwen2.5-coder-3b__repair-v2-max3__dev",
+  "created_at": "2026-12-14T00:27:45Z",
+  "prompt_version": "v3",
+  "model": "qwen2.5-coder:3b",
+  "agent": null,
+  "repair": "repair-v2/max3",
+  "split": "dev",
+  "n_repos": 13,
+  "n_expected": 13,
+  "complete": true,
+  "n_errors": 1,
+  "error_repos": [
+    "lambdasec/frame"
+  ],
+  "lint_pass_rate": 1.0,
+  "first_try_pass_rate": 0.8333,
+  "run_pass_rate": 0.4167,
+  "repaired_pass_rate": 0.75,
+  "avg_repairs": 0.92,
+  "avg_retries": 0.5,
+  "avg_seconds": 6.18,
+  "avg_repair_seconds": 45.9,
+  "dataset_sha": "7d8b575021a9ce1a34835adca809e8c85b685b29",
+  "prompt_sha": "654b34964de13a20c457152355d726b74418c6ea",
+  "settings": {
+    "prompt_version": "v3",
+    "model": "qwen2.5-coder:3b",
+    "max_retries": 3,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192
+    },
+    "allowed_actions": {
+      "actions/checkout": "v7",
+      "actions/setup-python": "v7"
+    }
+  },
+  "results_file": "evaluation\\results\\v3__qwen2.5-coder-3b__repair-v2-max3__dev.jsonl",
+  "results_sha": "27b2d8f56b38cdb56295ffb834d3847abe201bda",
+  "note": "generator v3 + repair-v2 (ffmpeg rule, package self-correction, LLM package check)"
+}

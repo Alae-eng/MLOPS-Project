@@ -45,11 +45,57 @@ def agent_name():
     return f"{agent.AGENT_PROMPT_VERSION}/{agent.AGENT_MODEL}"
 
 
-def score_repo(repo, generator, keep_dir, out_dir, run=False, use_agent=False):
+def score_repo_with_repair(repo, generator, keep_dir, out_dir, use_agent, row):
+    """--repair: Member B's LangGraph loop generates, runs in Docker, and repairs.
+
+    run_ok keeps its meaning (the FIRST run, before any repair), so first-run scores
+    stay comparable with every other run; repaired_ok is the result after repairs.
+    """
+    from agent.repair import repair
+    start = time.time()
+    try:
+        with checkout(repo["url"], repo["commit"], keep_dir=keep_dir) as path:
+            if not keep_dir:
+                shutil.rmtree(path / ".github" / "workflows", ignore_errors=True)
+            if use_agent:
+                from agent import run_agent
+                row["detected"] = run_agent(path)["detected"]
+            else:
+                row["detected"] = detect(path)
+            prepared = time.time() - start          # clone + detect (+ agent)
+            result = repair(repo, path, row["detected"])
+    except (subprocess.SubprocessError, OSError) as exc:
+        row["error"] = f"checkout: {str(exc)[:200]}"
+        return row
+    except Exception as exc:              # Docker / Ollama problem
+        row["error"] = f"repair: {type(exc).__name__}: {str(exc)[:200]}"
+        return row
+
+    wf_file = out_dir / f"{safe(repo['full_name'])}.yml"
+    wf_file.write_text(result["first_workflow"] or "", encoding="utf-8")
+    (out_dir / f"{safe(repo['full_name'])}.repaired.yml").write_text(result["workflow"] or "", encoding="utf-8")
+    row["lint_errors"] = lint(wf_file)
+    row["lint_ok"] = not row["lint_errors"]
+    row["retries"] = (result["first_gen"] or {}).get("retries")
+    row["run_ok"], row["run_reason"] = result["first_run_ok"], result["first_run_reason"]
+    row.update(repaired_ok=result["run_ok"], repaired_reason=result["run_reason"], repairs=result["repairs"],
+               repair_fixes=result["fixes"], repair_rejected=result["rejected"], repair_trace=result["trace"])
+    # Same meaning as without --repair: preparing the repo + generating the first file.
+    # The Docker runs and repairs are counted separately in repair_seconds.
+    row["seconds"] = round(prepared + ((result["first_gen"] or {}).get("seconds") or 0), 1)
+    row["repair_seconds"] = round(time.time() - start, 1)
+    return row
+
+
+def score_repo(repo, generator, keep_dir, out_dir, run=False, use_agent=False, use_repair=False):
     row = {"repo": repo["full_name"], "split": repo["split"], "lint_ok": None, "retries": None,
            "run_ok": None, "seconds": None, "prompt_version": generator.PROMPT_VERSION,
            "model": generator.MODEL, "agent": agent_name() if use_agent else None,
            "lint_errors": [], "detected": None, "error": None}
+    if use_repair:
+        from agent.repair import MAX_REPAIRS, REPAIR_VERSION
+        row["repair"] = f"{REPAIR_VERSION}/max{MAX_REPAIRS}"
+        return score_repo_with_repair(repo, generator, keep_dir, out_dir, use_agent, row)
     start = time.time()
     try:
         with checkout(repo["url"], repo["commit"], keep_dir=keep_dir) as path:
@@ -105,7 +151,12 @@ def main():
                    help="also execute each workflow in Docker (run_ok); slow, minutes per repo")
     p.add_argument("--agent", action="store_true",
                    help="complete the detector dict with Member B's repo agent (agent/); needs Ollama")
+    p.add_argument("--repair", action="store_true",
+                   help="run each workflow and let Member B's repair agent fix failures (implies --run; "
+                        "needs Docker, Ollama and requirements-agent.txt). run_ok stays the first run.")
     args = p.parse_args()
+    if args.repair and args.generator != "generator":
+        p.error("--repair works with Member B's generator: add --generator generator")
 
     find_actionlint()  # fail early with a clear message
     generator = importlib.import_module(args.generator)
@@ -115,6 +166,9 @@ def main():
     repos = repos[:args.limit] if args.limit else repos
 
     agent_part = f"__agent-{safe(agent_name())}" if args.agent else ""
+    if args.repair:
+        from agent.repair import MAX_REPAIRS, REPAIR_VERSION
+        agent_part += f"__{safe(REPAIR_VERSION)}-max{MAX_REPAIRS}"
     run_name = f"{safe(generator.PROMPT_VERSION)}__{safe(generator.MODEL)}{agent_part}__{args.split}"
     out_dir = RESULTS / "workflows" / run_name
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -122,11 +176,15 @@ def main():
 
     rows = []
     for i, repo in enumerate(repos, 1):
-        row = score_repo(repo, generator, CLONES if args.keep_clones else None, out_dir, args.run, args.agent)
+        row = score_repo(repo, generator, CLONES if args.keep_clones else None, out_dir, args.run, args.agent,
+                         args.repair)
         rows.append(row)
         status = "ERROR " + row["error"] if row["error"] else ("lint ok" if row["lint_ok"] else
                                                                f"lint FAILED: {row['lint_errors'][0]}")
-        if args.run and not row["error"]:
+        if args.repair and not row["error"]:
+            status += (f" | first run_ok={row['run_ok']} -> after {row['repairs']} repairs: {row['repaired_ok']} "
+                       f"{row['repaired_reason'] or ''}")
+        elif args.run and not row["error"]:
             status += f" | run_ok={row['run_ok']} {row['run_reason'] or ''} ({row['run_seconds']}s)"
         print(f"[{i}/{len(repos)}] {repo['full_name']}: {status}", flush=True)
         # write after every repo, so a crash keeps the rows done so far

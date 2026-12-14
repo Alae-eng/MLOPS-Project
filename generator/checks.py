@@ -23,6 +23,10 @@ ALLOWED_ACTIONS = {
 
 _FENCE_LINE_RE = re.compile(r"^\s*```")
 _TOP_KEY_RE = re.compile(r"""^(["']?[\w-]+["']?)\s*:""")
+_INSTALL_RE = re.compile(
+    r"\b(pip3? install|python3? -m pip install|poetry install|uv sync|uv pip install|pdm install|"
+    r"pipenv install|conda install|apt(-get)? install)\b")
+_PIP_UPGRADE_RE = re.compile(r"pip install (--upgrade|-U) pip\s*$")  # harmless, models love it
 _USES_RE = re.compile(r"""(uses:\s*)(["']?)([^\s"'@#]+)(?:@([^\s"'#]+))?\2""")
 
 
@@ -156,6 +160,20 @@ def validate(text: str, facts: dict) -> list[str]:
     for cmd in facts["required_commands"]:
         if cmd not in all_runs:
             errors.append(f"Missing step: add `run: {cmd}` exactly as written.")
+
+    # v3+: an install command nobody asked for (e.g. `pip install -r requirements.txt` in a
+    # repo without that file) makes the CI fail before the tests even start.
+    if facts.get("strict_installs"):
+        # Each command alone on its line: `uv sync && uv run pytest` hides the test step
+        # from tools that read the workflow (and the prompt asks for one step each).
+        lines = {l.strip() for t in run_texts for l in t.splitlines()}
+        for cmd in facts["required_commands"]:
+            if cmd != "docker build" and cmd in all_runs and cmd not in lines:
+                errors.append(f"Put `{cmd}` alone in its own run: step, not joined with other commands.")
+        for line in (l.strip() for t in run_texts for l in t.splitlines()):
+            if (_INSTALL_RE.search(line) and not _PIP_UPGRADE_RE.search(line)
+                    and not any(line in c or c in line for c in facts["required_commands"])):
+                errors.append(f"Remove the step `{line}`: only run the install commands from the list.")
 
     # Environment variables (from the agent): set at workflow, job or step level, same value.
     env: dict[str, str] = {}
