@@ -270,3 +270,14 @@ def test_ci_check_covers_both_tracks(reg):
     assert check_committed(reg) == []
     (reg.prompts_dir / "v3.txt").write_text("edited after scoring")
     assert any(r.startswith("repair track:") for r in check_committed(reg))
+
+
+def test_code_version_is_recorded_and_dirty_runs_rejected(reg):
+    path = results(reg, "r", passes=3)
+    rows = [json.loads(l) for l in path.read_text().splitlines()]
+    path.write_text("".join(json.dumps({**r, "code_sha": "abc123", "code_dirty": False}) + "\n" for r in rows))
+    clean = reg.register(path)
+    assert clean["code_sha"] == "abc123" and check(clean, reg) == []
+    path.write_text("".join(json.dumps({**r, "code_sha": "abc123", "code_dirty": True}) + "\n" for r in rows))
+    dirty = reg.register(path)
+    assert any("uncommitted code" in r for r in check(dirty, reg))

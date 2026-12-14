@@ -6,7 +6,9 @@ A candidate is an experiment record from registry/. It is accepted only if:
      infrastructure errors (e.g. a repo that can't be cloned on this machine),
   2. it ran on the split named in gate/policy.json,
   3. it ran on today's dataset (same dataset_sha as dataset/repos.json),
-  4. its prompt file was not edited after it was scored (same prompt_sha),
+  4. its prompt file was not edited after it was scored (same prompt_sha), and
+     it was produced by committed code (code_sha, not code_dirty), so it can
+     be re-run exactly,
   5. its scores reach the minimums: its track's metric (below) and the lint
      pass rate (the file is valid),
   6. compared with the accepted version OF THE SAME TRACK, scored on the same
@@ -59,6 +61,9 @@ def _common(record: dict, reg: Registry, policy: dict) -> list[str]:
     elif prompt_sha_now != record["prompt_sha"]:
         reasons.append(f"prompts/{record['prompt_version']}.txt was edited after it was scored: "
                        "copy it to a new version instead")
+    if record.get("code_dirty"):
+        reasons.append("scored with uncommitted code changes: nobody could re-run it exactly. "
+                       "Commit, then score again")
 
     value = record.get(rules["metric"])
     if value is None:

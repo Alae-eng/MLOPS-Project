@@ -109,12 +109,50 @@ def test_llm_fix_without_log_evidence_is_rejected(tmp_path):
 
 def test_stops_after_max_repairs(tmp_path, monkeypatch):
     monkeypatch.setattr(rep, "MAX_REPAIRS", 2)
-    log = ("E ModuleNotFoundError: No module named 'aaa'\nE ModuleNotFoundError: No module named 'bbb'\n"
-           "E ModuleNotFoundError: No module named 'ccc'")
+    log = "RuntimeError: tests need A=1, B=2 and C=3 set"
+    answers = iter(["A=1", "B=2", "C=3"])
+    chat = lambda m, t: propose(type="add_env_var", value=next(answers), evidence="tests need A=1, B=2 and C=3 set")
     run = fake_run(lambda f: False, log)
-    r = rep.repair(REPO, tmp_path, DETECTED, run=run, chat=no_llm)
+    r = rep.repair(REPO, tmp_path, DETECTED, run=run, chat=chat)
     assert r["repairs"] == 2 and len(run.calls) == 3          # first run + 2 repaired runs
-    assert [f["value"] for f in r["fixes"]] == ["pip install aaa", "pip install bbb"]   # never the same twice
+    assert [f["value"] for f in r["fixes"]] == ["A=1", "B=2"]
+
+
+def test_all_missing_modules_installed_in_one_repair(tmp_path):
+    (tmp_path / "sub" / "infx").mkdir(parents=True)
+    (tmp_path / "sub" / "infx" / "__init__.py").write_text("")
+    (tmp_path / "sub" / "pyproject.toml").write_text("[project]\nname='infx'\n")
+    log = ("E   ModuleNotFoundError: No module named 'yaml'\n"
+           "E   ModuleNotFoundError: No module named 'infx'\n"
+           "E   ModuleNotFoundError: No module named 'numpy'\n"
+           "E   ModuleNotFoundError: No module named 'yaml'\n"          # listed twice: installed once
+           "E   ModuleNotFoundError: No module named 'matplotlib.pyplot'")
+    run = fake_run(lambda f: bool(f.get("extra_installs")), log)
+    r = rep.repair(REPO, tmp_path, DETECTED, run=run, chat=no_llm)
+    assert r["run_ok"] and r["repairs"] == 1
+    assert r["fixes"][0]["value"] == "pip install -e sub pyyaml numpy matplotlib"
+
+
+def test_already_installed_modules_are_not_added_again(tmp_path):
+    state = {"detected": {**DETECTED, "extra_installs": ["pip install pyyaml numpy"]}, "repo_path": str(tmp_path)}
+    log = "No module named 'yaml'\nNo module named 'numpy'\nNo module named 'scipy'"
+    assert rep.missing_modules_fix(log, state)["value"] == "pip install scipy"
+    assert rep.missing_modules_fix("No module named 'yaml'", state) is None
+
+
+def test_unknown_pip_package_is_removed_again(tmp_path):
+    detected = {**DETECTED, "extra_installs": ["pip install pyyaml srtctl numpy"]}
+    log = "ERROR: Could not find a version that satisfies the requirement srtctl (from versions: none)\n" \
+          "ERROR: No matching distribution found for srtctl"
+    run = fake_run(lambda f: f.get("extra_installs") == ["pip install pyyaml numpy"], log)
+    r = rep.repair(REPO, tmp_path, detected, run=run, chat=no_llm)
+    assert r["run_ok"] and r["fixes"][0]["type"] == "remove_install_package"
+
+
+def test_removing_the_last_package_drops_the_command():
+    d = rep.apply_fix({"extra_installs": ["pip install -e sub", "pip install x"]},
+                      {"type": "remove_install_package", "value": "sub"})
+    assert d["extra_installs"] == ["pip install x"]
 
 
 def test_check_fix_rejects_dangerous_commands():

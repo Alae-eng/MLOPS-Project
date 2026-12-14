@@ -24,7 +24,7 @@ CURRENT_KEYS = [
     "experiment_id", "prompt_version", "model", "agent", "split", "n_repos",
     "repair", "run_pass_rate", "repaired_pass_rate", "lint_pass_rate", "first_try_pass_rate", "avg_retries",
     "avg_seconds", "avg_repairs", "avg_repair_seconds",
-    "dataset_sha", "prompt_sha",
+    "dataset_sha", "prompt_sha", "code_sha",
 ]
 
 
@@ -126,6 +126,9 @@ class Registry:
             "model": rows[0]["model"],
             "agent": rows[0].get("agent"),   # None = detectors only
             "repair": rows[0].get("repair"),  # None = no repair loop
+            # Code version: check out code_sha to re-run this exact experiment.
+            "code_sha": rows[0].get("code_sha"),
+            "code_dirty": any(bool(r.get("code_dirty")) for r in rows),
             "split": split,
             "n_repos": len({r["repo"] for r in rows}),
             "n_expected": expected,

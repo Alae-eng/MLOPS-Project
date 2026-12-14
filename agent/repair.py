@@ -29,6 +29,7 @@ import json
 import os
 import re
 import tempfile
+import time
 from pathlib import Path
 from typing import TypedDict
 
@@ -37,17 +38,20 @@ from langgraph.graph import END, START, StateGraph
 from generator import generate_detailed
 from evaluation import run_check
 
+from . import declared
 from .loop import AGENT_MODEL, ollama_chat, tool_calls
 from .tools import SCHEMAS as READ_TOOLS, RepoTools
 
-REPAIR_VERSION = os.environ.get("REPAIR_VERSION", "repair-v2")  # v2: ffmpeg rule, package self-correction, LLM package check
-MAX_REPAIRS = int(os.environ.get("MAX_REPAIRS", "3"))
+REPAIR_VERSION = os.environ.get("REPAIR_VERSION", "repair-v4")  # v4: declared deps first, pipreqs names, 4 rounds
+MAX_REPAIRS = int(os.environ.get("MAX_REPAIRS", "4"))
+# No new repair round starts after this many seconds on one repo (some test suites are slow).
+REPAIR_TIME_BUDGET = int(os.environ.get("REPAIR_TIME_BUDGET", "2400"))
 LLM_STEPS = 6
 
 FIX_TYPES = ("add_system_package", "add_install", "set_test_command", "set_install_command",
-             "add_env_var", "add_setup_step", "remove_system_package")
+             "add_env_var", "add_setup_step", "remove_system_package", "remove_install_package")
 # Fix types the LLM may propose (removing a package is left to the rules).
-LLM_FIX_TYPES = FIX_TYPES[:-1]
+LLM_FIX_TYPES = FIX_TYPES[:6]
 
 
 class State(TypedDict, total=False):
@@ -69,6 +73,7 @@ class State(TypedDict, total=False):
     rejected: list         # proposed fixes that failed verify
     tried: list            # keys of fixes already tried (never twice)
     trace: list            # one line per step, for the report
+    started: float         # time.time() at the start (for the time budget)
 
 
 # ---------------------------------------------------------------- rules: known error -> fix
@@ -77,6 +82,22 @@ class State(TypedDict, total=False):
 PIP_NAMES = {"yaml": "pyyaml", "cv2": "opencv-python-headless", "PIL": "pillow", "sklearn": "scikit-learn",
              "bs4": "beautifulsoup4", "dateutil": "python-dateutil", "dotenv": "python-dotenv",
              "jwt": "pyjwt", "magic": "python-magic", "attr": "attrs", "google.protobuf": "protobuf"}
+
+
+def _load_pip_names() -> dict[str, str]:
+    """pipreqs' import -> PyPI table (agent/data/pip_names.txt), then our overrides on top."""
+    table = {}
+    path = Path(__file__).resolve().parent / "data" / "pip_names.txt"
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line and not line.startswith("#") and ":" in line:
+            module, package = line.split(":", 1)
+            table[module.strip()] = package.strip()
+    return table | PIP_NAMES   # ours win: e.g. cv2 -> the headless build, no libGL needed
+
+
+ALL_PIP_NAMES = _load_pip_names()
+# Packages that must compile against system libraries; their ready-built wheels install anywhere.
+PREFER_BINARY = {"psycopg2": "psycopg2-binary", "psycopg": "psycopg[binary]"}
 # Shared library -> Ubuntu package.
 APT_FOR_LIB = {"libGL.so.1": "libgl1", "libglib-2.0.so.0": "libglib2.0-0", "libgomp.so.1": "libgomp1",
                "libsndfile.so.1": "libsndfile1", "libEGL.so.1": "libegl1", "libX11.so.6": "libx11-6",
@@ -91,6 +112,9 @@ _NO_LIB = re.compile(r"(lib[\w.+-]+\.so(?:\.\d+)*): cannot open shared object fi
 _NO_CMD = re.compile(r"(?:^|\s)([\w.+-]+): (?:command )?not found|FileNotFoundError: .*'([\w.+-]+)'")
 _NOX_NO_PY = re.compile(r"Python interpreter (3\.\d+) not found")
 _ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+_NO_PIP_PACKAGE = re.compile(
+    r"(?:No matching distribution found for|Could not find a version that satisfies the requirement)\s+"
+    r"([A-Za-z0-9][A-Za-z0-9_.\-]*)")
 _NO_APT_PACKAGE = re.compile(r"E: (?:Unable to locate package\s+|Package '?)([a-z0-9][a-z0-9+.\-]*)'?")
 FFMPEG_LIBS = {"libavutil", "libavcodec", "libavformat", "libavdevice", "libavfilter", "libswscale",
                "libswresample", "libpostproc"}
@@ -137,6 +161,62 @@ def apt_package_for(soname: str) -> str:
     return f"{base}-{version}" if version and base[-1].isdigit() else f"{base}{version}"
 
 
+_TEST_PATH = re.compile(r"(?:^|[\s'\"(])(?:/home/runner/work/repo/)?([A-Za-z0-9_.-]+)/[\w./-]*\.py\b", re.M)
+
+
+def failing_test_dirs(log: str, root: Path) -> set[str]:
+    """Top-level folders of the repo that the log's file paths point into."""
+    return {m.group(1) for m in _TEST_PATH.finditer(log)
+            if m.group(1) not in {"usr", "home", "tmp", ".venv", "site-packages"} and (root / m.group(1)).is_dir()}
+
+
+def missing_modules_fix(log: str, state: State) -> dict | None:
+    """ONE fix installing EVERY missing module the log names.
+
+    A test run lists all its missing modules at once; installing them one per
+    repair round wastes the rounds. For each module, in this order:
+      1. the repo's own package           -> pip install -e <its folder>
+      2. a dependency the repo DECLARES   -> its extra / group / requirements file
+         (agent/declared.py): usually the real cause, test deps not installed
+      3. otherwise its PyPI name          -> pipreqs' table, ready-built wheels preferred
+    Anything an earlier fix already installed is skipped.
+    """
+    done = " ".join(state["detected"].get("extra_installs") or [])
+    modules, first = [], None
+    projects, names = [], []
+    for m in _NO_MODULE.finditer(log):
+        module = m.group(1)
+        if module in modules:
+            continue
+        project = _project_dir_for(module, state["repo_path"])
+        if project == ".":
+            continue                      # the repo itself: its install command handles it
+        if project:
+            if f"-e {project}" not in done and project not in projects:
+                projects.append(project)
+                first = first or m.group(0)
+            continue
+        modules.append(module)
+        first = first or m.group(0)
+
+    root = Path(state["repo_path"])
+    covered, picked = declared.choose(root, modules, ALL_PIP_NAMES, focus=failing_test_dirs(log, root))
+    for module in modules:
+        if module in covered:
+            continue
+        top = module.split(".")[0]
+        name = ALL_PIP_NAMES.get(module, ALL_PIP_NAMES.get(top, top))
+        name = PREFER_BINARY.get(name, name)
+        if name not in names:
+            names.append(name)
+
+    parts = declared.install_parts(picked, also_dirs=projects) + names
+    parts = [x for x in parts if f" {x}" not in f" {done}"]   # already installed by an earlier fix
+    if not parts:
+        return None
+    return {"type": "add_install", "value": "pip install " + " ".join(parts), "evidence": first}
+
+
 def rule_fixes(log: str, state: State) -> list[dict]:
     """All fixes the rules can derive from a log, most specific first."""
     detected, fixes = state["detected"], []
@@ -152,14 +232,14 @@ def rule_fixes(log: str, state: State) -> list[dict]:
             # A Qt app misses its runtime libraries one by one: install the known set at once.
             fixes.append({"type": "add_system_package", "value": " ".join(QT_RUNTIME), "evidence": m.group(0)})
         fixes.append({"type": "add_system_package", "value": apt_package_for(m.group(1)), "evidence": m.group(0)})
-    for m in _NO_MODULE.finditer(log):
-        module = m.group(1)
-        project = _project_dir_for(module, state["repo_path"])
-        if project and project != ".":
-            fixes.append({"type": "add_install", "value": f"pip install -e {project}", "evidence": m.group(0)})
-        elif not project:
-            name = PIP_NAMES.get(module, PIP_NAMES.get(module.split(".")[0], module.split(".")[0]))
-            fixes.append({"type": "add_install", "value": f"pip install {name}", "evidence": m.group(0)})
+    # A pip package from an earlier fix doesn't exist: take it out again (self-correction).
+    for m in _NO_PIP_PACKAGE.finditer(log):
+        name = m.group(1)
+        if any(name in c.split() for c in detected.get("extra_installs") or []):
+            fixes.append({"type": "remove_install_package", "value": name, "evidence": m.group(0)})
+    missing = missing_modules_fix(log, state)
+    if missing:
+        fixes.append(missing)
     for m in _NO_CMD.finditer(log):
         cmd = m.group(1) or m.group(2)
         if cmd in APT_FOR_COMMAND:
@@ -203,6 +283,9 @@ def check_fix(fix: dict, state: State) -> str | None:
         return f"{value!r} is not named in the error log or in an apt install line of the repo"
     if t == "remove_system_package" and value not in (state["detected"].get("system_packages") or []):
         return f"{value!r} is not in the packages to install"
+    if t == "remove_install_package" and not any(
+            value in c.split() for c in state["detected"].get("extra_installs") or []):
+        return f"{value!r} is not in the extra installs"
     if t == "add_env_var" and (not _ENV.match(value) or re.search(r"KEY|TOKEN|SECRET|PASSWORD", value.split("=")[0], re.I)):
         return "env var must be NAME=value and not a secret"
     if t in ("add_install", "set_install_command") and not re.match(
@@ -254,6 +337,15 @@ def apply_fix(detected: dict, fix: dict) -> dict:
         d["setup_steps"] = [*(d.get("setup_steps") or []), v]
     elif t == "remove_system_package":
         d["system_packages"] = [p for p in d.get("system_packages") or [] if p != v]
+    elif t == "remove_install_package":
+        kept = []
+        for cmd in d.get("extra_installs") or []:
+            words = cmd.split()
+            words = [w for i, w in enumerate(words) if w != v and not (w == "-e" and i + 1 < len(words)
+                                                                        and words[i + 1] == v)]
+            if len(words) > 2:            # something left besides "pip install"
+                kept.append(" ".join(words))
+        d["extra_installs"] = kept
     return d
 
 
@@ -399,7 +491,12 @@ def build_graph(*, run=None, chat=None, log=None):
     def after_run(state: State) -> str:
         if state["run_ok"] is None:          # Docker problem: not the CI's fault, stop
             return "end"
-        return "end" if state["run_ok"] or state.get("repairs", 0) >= MAX_REPAIRS else "rules"
+        if state["run_ok"] or state.get("repairs", 0) >= MAX_REPAIRS:
+            return "end"
+        if time.time() - state.get("started", time.time()) > REPAIR_TIME_BUDGET:
+            log(f"  time budget of {REPAIR_TIME_BUDGET}s used up: no more repairs")
+            return "end"
+        return "rules"
 
     g = StateGraph(State)
     for name, fn in [("generate", generate_node), ("run", run_node), ("rules", rules_node),
@@ -421,7 +518,7 @@ def repair(repo: dict, repo_path, detected: dict, *, run=None, chat=None, log=No
     """Generate, run, and repair one repo. Returns first and final results."""
     graph = build_graph(run=run, chat=chat, log=log)
     initial = {"repo": repo, "repo_path": str(repo_path), "detected": copy.deepcopy(detected),
-               "repairs": 0, "fixes": [], "rejected": [], "tried": [], "trace": []}
+               "repairs": 0, "fixes": [], "rejected": [], "tried": [], "trace": [], "started": time.time()}
     s = graph.invoke(initial, config={"recursion_limit": 40})
     return {
         "first_run_ok": s.get("first_run_ok"), "first_run_reason": s.get("first_run_reason"),

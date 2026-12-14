@@ -39,6 +39,24 @@ def safe(name):
     return re.sub(r"[^A-Za-z0-9._-]+", "-", str(name))
 
 
+def code_version():
+    """The git commit the code was at, and whether files differed from it.
+
+    Recorded in every row so an accepted version can be checked out and re-run
+    exactly (registry/ and gate/ use it). Results/registry folders are ignored:
+    the scorer itself writes there.
+    """
+    try:
+        sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True,
+                             check=True).stdout.strip()
+        status = subprocess.run(["git", "status", "--porcelain", "--", ".", ":!evaluation/results",
+                                 ":!registry", ":!prompts/CURRENT"], cwd=ROOT, capture_output=True,
+                                text=True, check=True).stdout
+    except (subprocess.SubprocessError, OSError):
+        return {"code_sha": None, "code_dirty": None}
+    return {"code_sha": sha, "code_dirty": bool(status.strip())}
+
+
 def agent_name():
     """Label of Member B's repo agent, recorded in each row when --agent is used."""
     import agent
@@ -174,10 +192,15 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     results_file = RESULTS / f"{run_name}.jsonl"
 
+    code = code_version()
+    if code["code_dirty"]:
+        print("warning: uncommitted code changes: the gate will not accept these results "
+              "(commit first, then score)", flush=True)
     rows = []
     for i, repo in enumerate(repos, 1):
         row = score_repo(repo, generator, CLONES if args.keep_clones else None, out_dir, args.run, args.agent,
                          args.repair)
+        row.update(code)
         rows.append(row)
         status = "ERROR " + row["error"] if row["error"] else ("lint ok" if row["lint_ok"] else
                                                                f"lint FAILED: {row['lint_errors'][0]}")
