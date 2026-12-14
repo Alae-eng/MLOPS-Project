@@ -22,8 +22,9 @@ ROOT = Path(__file__).resolve().parent.parent
 # Keys of current.json agreed in docs/HANDOFF_MEMBER_B.md (3.5), plus a few extras.
 CURRENT_KEYS = [
     "experiment_id", "prompt_version", "model", "agent", "split", "n_repos",
-    "run_pass_rate", "lint_pass_rate", "first_try_pass_rate", "avg_retries", "avg_seconds",
-    "dataset_sha", "prompt_sha",
+    "repair", "run_pass_rate", "repaired_pass_rate", "lint_pass_rate", "first_try_pass_rate", "avg_retries",
+    "avg_seconds", "avg_repairs", "avg_repair_seconds",
+    "dataset_sha", "prompt_sha", "code_sha",
 ]
 
 
@@ -97,7 +98,7 @@ class Registry:
         A row with a truthy "error" key is an infrastructure error (Ollama down,
         clone failed...): it is counted in n_errors, not as a model failure.
         """
-        for key in ("prompt_version", "model", "agent"):
+        for key in ("prompt_version", "model", "agent", "repair"):
             values = {r.get(key) for r in rows}
             if len(values) != 1:
                 raise RegistryError(f"rows mix several {key} values: {sorted(map(str, values))}")
@@ -124,6 +125,10 @@ class Registry:
             "prompt_version": rows[0]["prompt_version"],
             "model": rows[0]["model"],
             "agent": rows[0].get("agent"),   # None = detectors only
+            "repair": rows[0].get("repair"),  # None = no repair loop
+            # Code version: check out code_sha to re-run this exact experiment.
+            "code_sha": rows[0].get("code_sha"),
+            "code_dirty": any(bool(r.get("code_dirty")) for r in rows),
             "split": split,
             "n_repos": len({r["repo"] for r in rows}),
             "n_expected": expected,
@@ -134,8 +139,16 @@ class Registry:
             # The CV metric: valid on the very first answer, no retry needed.
             "first_try_pass_rate": rate(sum(bool(r["lint_ok"]) and r["retries"] == 0 for r in scored), n),
             "run_pass_rate": rate(sum(map(bool, runs)), len(runs)),
+            # With the repair loop: result after repairs (run_pass_rate stays the FIRST run).
+            "repaired_pass_rate": rate(sum(bool(r.get("repaired_ok")) for r in scored if "repaired_ok" in r),
+                                       sum(1 for r in scored if r.get("repaired_ok") is not None)),
+            "avg_repairs": round(sum(r.get("repairs", 0) for r in scored) / n, 2)
+            if n and any("repairs" in r for r in scored) else None,
             "avg_retries": round(sum(r["retries"] for r in scored) / n, 3) if n else None,
             "avg_seconds": round(sum(r.get("seconds", 0) for r in scored) / n, 2) if n else None,
+            # Docker runs + repairs, per repo (repair runs only; older rows don't have it).
+            "avg_repair_seconds": round(sum(r["repair_seconds"] for r in scored) / n, 1)
+            if n and all("repair_seconds" in r for r in scored) else None,
         }
 
     # ---- experiments ----------------------------------------------------
@@ -148,7 +161,8 @@ class Registry:
         exp_id = "__".join([
             created.replace("-", "").replace(":", "").replace("T", "-").rstrip("Z"),
             summary["prompt_version"], _safe(summary["model"]),
-            *([_safe("agent-" + summary["agent"])] if summary["agent"] else []), summary["split"],
+            *([_safe("agent-" + summary["agent"])] if summary["agent"] else []),
+            *([_safe(summary["repair"])] if summary["repair"] else []), summary["split"],
         ])
         base, n = exp_id, 2
         while (self.experiments_dir / f"{exp_id}.json").exists():  # never overwrite a record
@@ -188,20 +202,35 @@ class Registry:
 
     # ---- accepted version: promote / rollback ---------------------------
 
-    def current(self) -> dict | None:
-        if not self.current_json.exists():
+    # Two tracks, each with its own accepted version and history:
+    #   "api"    what the API serves: generator only, judged on the FIRST run.
+    #            registry/current.json + prompts/CURRENT (read by A's GitHub Action).
+    #   "repair" the offline repair loop, judged on the result AFTER repairs.
+    #            registry/current-repair.json
+    @staticmethod
+    def track_of(record: dict) -> str:
+        return "repair" if record.get("repair") else "api"
+
+    def current_file(self, track: str = "api") -> Path:
+        return self.current_json if track == "api" else self.dir / f"current-{track}.json"
+
+    def current(self, track: str = "api") -> dict | None:
+        path = self.current_file(track)
+        if not path.exists():
             return None
-        return json.loads(self.current_json.read_text(encoding="utf-8"))
+        return json.loads(path.read_text(encoding="utf-8"))
 
     def history(self) -> list[dict]:
         if not self.history_jsonl.exists():
             return []
         return [json.loads(l) for l in self.history_jsonl.read_text(encoding="utf-8").splitlines() if l.strip()]
 
-    def _accepted_stack(self) -> list[str]:
-        """Replay history: promote pushes an experiment id, rollback pops one."""
+    def _accepted_stack(self, track: str = "api") -> list[str]:
+        """Replay one track's history: promote pushes an experiment id, rollback pops one."""
         stack: list[str] = []
         for h in self.history():
+            if h.get("track", "api") != track:
+                continue
             if h["action"] == "promote":
                 stack.append(h["experiment_id"])
             elif h["action"] == "rollback" and stack:
@@ -209,12 +238,15 @@ class Registry:
         return stack
 
     def _make_current(self, record: dict, action: str, reason: str, extra: dict | None = None) -> None:
+        track = self.track_of(record)
         current = {k: record.get(k) for k in CURRENT_KEYS}
-        self.current_json.parent.mkdir(parents=True, exist_ok=True)
-        self.current_json.write_text(json.dumps(current, indent=2) + "\n", encoding="utf-8")
-        (self.prompts_dir / "CURRENT").write_text(record["prompt_version"] + "\n", encoding="utf-8")
+        path = self.current_file(track)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(current, indent=2) + "\n", encoding="utf-8")
+        if track == "api":  # prompts/CURRENT is what the API's generator uses
+            (self.prompts_dir / "CURRENT").write_text(record["prompt_version"] + "\n", encoding="utf-8")
         entry = {
-            "at": _now(), "action": action, "experiment_id": record["experiment_id"],
+            "at": _now(), "action": action, "track": track, "experiment_id": record["experiment_id"],
             "prompt_version": record["prompt_version"], "model": record["model"],
             "lint_pass_rate": record["lint_pass_rate"], "reason": reason, **(extra or {}),
         }
@@ -223,13 +255,13 @@ class Registry:
 
     def promote(self, record: dict, reason: str = "passed gate") -> None:
         """Make an experiment the accepted version. Call through gate/, not directly."""
-        if (self.current() or {}).get("experiment_id") == record["experiment_id"]:
+        if (self.current(self.track_of(record)) or {}).get("experiment_id") == record["experiment_id"]:
             return  # already accepted; a second history entry would break rollback
         self._make_current(record, "promote", reason)
 
-    def rollback(self, reason: str = "manual rollback") -> dict:
-        """Go back to the previously accepted version. Returns its record."""
-        stack = self._accepted_stack()
+    def rollback(self, reason: str = "manual rollback", track: str = "api") -> dict:
+        """Go back to the previously accepted version of a track. Returns its record."""
+        stack = self._accepted_stack(track)
         if len(stack) < 2:
             raise RegistryError("nothing to roll back to: fewer than two versions were ever accepted")
         dropped = stack.pop()

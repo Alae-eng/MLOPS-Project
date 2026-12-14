@@ -34,8 +34,10 @@ jobs:
           python-version: "3.12"
           cache: pip
 
+      # requirements-agent.txt (LangGraph) is kept out of requirements.txt so the
+      # API image stays small, but CI must still test the repair agent's code.
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt -r requirements-agent.txt
 
       # Pinned version: the actionlint tests and the scorer give the same result every run.
       - name: Install actionlint

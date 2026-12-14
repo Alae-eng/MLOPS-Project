@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -211,3 +212,90 @@ def test_v2_prompt_asks_for_env_vars(monkeypatch):
     calls = fake_model(monkeypatch, [GOOD])
     generate_detailed({**SAMPLES[0], "env_vars": {"APP_ENV": "test"}}, max_retries=0)
     assert 'APP_ENV: "test"' in calls[0][-1]["content"]
+
+
+# ---- v3: no install steps beyond the list ------------------------------------------
+
+UNITTEST_311 = {**SAMPLES[5], "version": "3.11"}   # pip, no install command, unittest
+
+def test_extra_install_step_rejected_when_strict():
+    f = _facts(UNITTEST_311)                       # pip, no install command, unittest
+    f["strict_installs"] = True
+    text = GOOD.replace("      - run: pip install -r requirements.txt\n      - run: pytest\n",
+                        "      - run: pip install -r requirements.txt\n      - run: python -m unittest discover\n")
+    assert any("Remove the step `pip install -r requirements.txt`" in e for e in checks.validate(text, f))
+
+
+def test_listed_installs_and_pip_upgrade_allowed_when_strict():
+    f = _facts(SAMPLES[0])
+    f["strict_installs"] = True
+    text = GOOD.replace("      - run: pip install -r requirements.txt\n",
+                        "      - run: python -m pip install --upgrade pip\n      - run: pip install -r requirements.txt\n")
+    assert checks.validate(text, f) == []
+
+
+def test_extra_install_tolerated_before_v3():
+    f = _facts(UNITTEST_311)                       # strict_installs not set: v1/v2 behaviour
+    text = GOOD.replace("      - run: pytest\n", "      - run: python -m unittest discover\n")
+    assert checks.validate(text, f) == []
+
+
+def test_v3_turns_strict_mode_on(monkeypatch):
+    monkeypatch.setattr(gen_mod, "PROMPT_VERSION", "v3")
+    bad = GOOD.replace("      - run: pytest\n", "      - run: python -m unittest discover\n")
+    good = bad.replace("      - run: pip install -r requirements.txt\n", "")
+    calls = fake_model(monkeypatch, [bad, good])
+    r = generate_detailed(UNITTEST_311, max_retries=1)
+    assert r["ok"] and r["retries"] == 1
+    assert "Do not add any other install step" in calls[0][-1]["content"]
+
+
+def test_v3_fallback_writes_the_commands_itself(monkeypatch):
+    monkeypatch.setattr(gen_mod, "PROMPT_VERSION", "v3")
+    split = GOOD.replace("      - run: pip install -r requirements.txt\n",
+                         "      - run: pip install -r requirements.txt\n      - run: pip install -r extra.txt\n")
+    fake_model(monkeypatch, [split])                     # never right, whatever the feedback
+    detected = {**SAMPLES[0], "install_command": "pip install -r requirements.txt -r extra.txt",
+                "env_vars": {"APP_ENV": "test"}}
+    r = generate_detailed(detected, max_retries=2)
+    assert r["ok"] and r["template_fallback"] and r["retries"] == 2
+    doc = yaml.safe_load(r["text"])
+    steps = doc["jobs"]["test"]["steps"]
+    assert [s.get("run") for s in steps if "run" in s] == ["pip install -r requirements.txt -r extra.txt", "pytest"]
+    assert steps[0]["uses"] == "actions/checkout@v7"     # the model's own uses: steps are kept
+    assert doc["jobs"]["test"]["env"] == {"APP_ENV": "test"}
+    assert "on" in doc or True in doc
+
+
+def test_no_fallback_before_v3(monkeypatch):
+    monkeypatch.setattr(gen_mod, "PROMPT_VERSION", "v2")
+    fake_model(monkeypatch, [GOOD.replace("      - run: pytest\n", "")])
+    r = generate_detailed(SAMPLES[0], max_retries=1)
+    assert not r["ok"] and not r["template_fallback"]
+
+
+def test_no_fallback_for_other_problems(monkeypatch):
+    monkeypatch.setattr(gen_mod, "PROMPT_VERSION", "v3")
+    fake_model(monkeypatch, [GOOD.replace("ubuntu-latest", "windows-latest").replace("      - run: pytest\n", "")])
+    r = generate_detailed(SAMPLES[0], max_retries=1)
+    assert not r["ok"] and not r["template_fallback"]
+
+
+def test_joined_commands_rejected_when_strict():
+    f = _facts(SAMPLES[0])
+    f["strict_installs"] = True
+    joined = GOOD.replace("      - run: pip install -r requirements.txt\n      - run: pytest\n",
+                          "      - run: pip install -r requirements.txt && pytest\n")
+    errors = checks.validate(joined, f)
+    assert any("Put `pytest` alone" in e for e in errors)
+
+
+def test_joined_commands_are_split_by_the_fallback(monkeypatch):
+    monkeypatch.setattr(gen_mod, "PROMPT_VERSION", "v3")
+    joined = GOOD.replace("      - run: pip install -r requirements.txt\n      - run: pytest\n",
+                          "      - run: pip install -r requirements.txt && pytest\n")
+    fake_model(monkeypatch, [joined])
+    r = generate_detailed(SAMPLES[0], max_retries=1)
+    assert r["ok"] and r["template_fallback"]
+    assert [s.get("run") for s in yaml.safe_load(r["text"])["jobs"]["test"]["steps"] if "run" in s] == \
+        ["pip install -r requirements.txt", "pytest"]

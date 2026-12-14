@@ -50,7 +50,12 @@ def main() -> int:
     print(f"gate: ACCEPT {label}")
     if args.promote:
         reg.promote(candidate)
-        print(f"promoted: registry/current.json and prompts/CURRENT now point to {candidate['prompt_version']}")
+        if reg.track_of(candidate) == "api":
+            print(f"promoted (api track): registry/current.json and prompts/CURRENT now point to "
+                  f"{candidate['prompt_version']}")
+        else:
+            print(f"promoted (repair track): {reg.current_file('repair').relative_to(reg.root).as_posix()} "
+                  f"now points to {candidate['experiment_id']}; the API version is unchanged")
     return 0
 
 

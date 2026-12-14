@@ -43,9 +43,11 @@ def main() -> int:
     r.add_argument("results")
     r.add_argument("--note", default="")
     sub.add_parser("list", help="list all experiments")
-    sub.add_parser("current", help="show the accepted version")
+    cur = sub.add_parser("current", help="show the accepted version")
+    cur.add_argument("--track", choices=["api", "repair"], default="api")
     rb = sub.add_parser("rollback", help="go back to the previously accepted version")
     rb.add_argument("--reason", default="manual rollback")
+    rb.add_argument("--track", choices=["api", "repair"], default="api")
     args = p.parse_args()
 
     reg = Registry()
@@ -65,19 +67,21 @@ def main() -> int:
             print(f"next: python -m gate {rec['experiment_id']}")
 
         elif args.cmd == "list":
-            current_id = (reg.current() or {}).get("experiment_id")
-            print(f"{'':2}{'experiment':<72} {'run':>5} {'lint':>5} {'sec':>6}  note")
+            accepted = {(reg.current(t) or {}).get("experiment_id") for t in ("api", "repair")}
+            print("  * = accepted (api track: first run; repair track: after repairs)")
+            print(f"{'':2}{'experiment':<64} {'run':>5} {'fixed':>5} {'lint':>5} {'sec':>6}  note")
             for e in reg.experiments():
-                mark = "* " if e["experiment_id"] == current_id else "  "
-                print(f"{mark}{e['experiment_id']:<72} {_fmt(e.get('run_pass_rate')):>5} "
-                      f"{_fmt(e['lint_pass_rate']):>5} {e['avg_seconds']:>6}  {e['note']}")
+                mark = "* " if e["experiment_id"] in accepted else "  "
+                print(f"{mark}{e['experiment_id']:<64} {_fmt(e.get('run_pass_rate')):>5} "
+                      f"{_fmt(e.get('repaired_pass_rate')):>5} {_fmt(e['lint_pass_rate']):>5} "
+                      f"{e['avg_seconds']:>6}  {e['note']}")
 
         elif args.cmd == "current":
-            cur = reg.current()
+            cur = reg.current(args.track)
             print(json.dumps(cur, indent=2) if cur else "no accepted version yet")
 
         elif args.cmd == "rollback":
-            prev = reg.rollback(args.reason)
+            prev = reg.rollback(args.reason, args.track)
             print(f"rolled back to {prev['experiment_id']} (prompts/CURRENT = {prev['prompt_version']})")
             import generator
             if prev["model"] != generator.MODEL:

@@ -1,0 +1,42 @@
+{
+  "experiment_id": "20261214-001319__v3__qwen2.5-coder-3b__repair-v1-max3__dev",
+  "created_at": "2026-12-14T00:13:19Z",
+  "prompt_version": "v3",
+  "model": "qwen2.5-coder:3b",
+  "agent": null,
+  "repair": "repair-v1/max3",
+  "split": "dev",
+  "n_repos": 13,
+  "n_expected": 13,
+  "complete": true,
+  "n_errors": 1,
+  "error_repos": [
+    "lambdasec/frame"
+  ],
+  "lint_pass_rate": 1.0,
+  "first_try_pass_rate": 0.8333,
+  "run_pass_rate": 0.4167,
+  "repaired_pass_rate": 0.6667,
+  "avg_repairs": 0.83,
+  "avg_retries": 0.5,
+  "avg_seconds": 185.77,
+  "dataset_sha": "7d8b575021a9ce1a34835adca809e8c85b685b29",
+  "prompt_sha": "654b34964de13a20c457152355d726b74418c6ea",
+  "settings": {
+    "prompt_version": "v3",
+    "model": "qwen2.5-coder:3b",
+    "max_retries": 3,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192
+    },
+    "allowed_actions": {
+      "actions/checkout": "v7",
+      "actions/setup-python": "v7"
+    }
+  },
+  "results_file": "evaluation\\results\\v3__qwen2.5-coder-3b__repair-v1-max3__dev.jsonl",
+  "results_sha": "f34f447ed7cdc03d059eb45b34ff1014f8fc7177",
+  "note": "generator v3 + LangGraph repair loop (rules + 7B), max 3 repairs"
+}

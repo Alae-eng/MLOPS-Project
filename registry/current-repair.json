@@ -1,0 +1,19 @@
+{
+  "experiment_id": "20261214-002745__v3__qwen2.5-coder-3b__repair-v2-max3__dev",
+  "prompt_version": "v3",
+  "model": "qwen2.5-coder:3b",
+  "agent": null,
+  "split": "dev",
+  "n_repos": 13,
+  "repair": "repair-v2/max3",
+  "run_pass_rate": 0.4167,
+  "repaired_pass_rate": 0.75,
+  "lint_pass_rate": 1.0,
+  "first_try_pass_rate": 0.8333,
+  "avg_retries": 0.5,
+  "avg_seconds": 6.18,
+  "avg_repairs": 0.92,
+  "avg_repair_seconds": 45.9,
+  "dataset_sha": "7d8b575021a9ce1a34835adca809e8c85b685b29",
+  "prompt_sha": "654b34964de13a20c457152355d726b74418c6ea"
+}
