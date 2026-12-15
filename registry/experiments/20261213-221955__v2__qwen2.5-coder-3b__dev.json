@@ -1,0 +1,39 @@
+{
+  "experiment_id": "20261213-221955__v2__qwen2.5-coder-3b__dev",
+  "created_at": "2026-12-13T22:19:55Z",
+  "prompt_version": "v2",
+  "model": "qwen2.5-coder:3b",
+  "agent": null,
+  "split": "dev",
+  "n_repos": 13,
+  "n_expected": 13,
+  "complete": true,
+  "n_errors": 1,
+  "error_repos": [
+    "lambdasec/frame"
+  ],
+  "lint_pass_rate": 1.0,
+  "first_try_pass_rate": 0.75,
+  "run_pass_rate": 0.4167,
+  "avg_retries": 0.75,
+  "avg_seconds": 10.58,
+  "dataset_sha": "7d8b575021a9ce1a34835adca809e8c85b685b29",
+  "prompt_sha": "91b9851caf6048e98fac435c57b3552efdbe1bbb",
+  "settings": {
+    "prompt_version": "v2",
+    "model": "qwen2.5-coder:3b",
+    "max_retries": 3,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192
+    },
+    "allowed_actions": {
+      "actions/checkout": "v7",
+      "actions/setup-python": "v7"
+    }
+  },
+  "results_file": "evaluation\\results\\v2__qwen2.5-coder-3b__dev.jsonl",
+  "results_sha": "6728cdadf2596ed2890f33a72791b355a296e363",
+  "note": "generator v2 (env-var rule), no agent"
+}

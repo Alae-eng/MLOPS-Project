@@ -1,0 +1,400 @@
+__________________________ ERROR at setup of test_jit __________________________
+
+uri = PosixPath('/tmp/pytest-of-runner/pytest-0/test_jit0/test.wav')
+frame_offset = 0, num_frames = -1, normalize = True, channels_first = True
+format = None, buffer_size = 4096, backend = None
+
+    def load_with_torchcodec(
+        uri: Union[BinaryIO, str, os.PathLike],
+        frame_offset: int = 0,
+        num_frames: int = -1,
+        normalize: bool = True,
+        channels_first: bool = True,
+        format: Optional[str] = None,
+        buffer_size: int = 4096,
+        backend: Optional[str] = None,
+    ) -> Tuple[torch.Tensor, int]:
+        """Load audio data from source using TorchCodec's AudioDecoder.
+    
+        .. note::
+    
+            This function supports the same API as :func:`~torchaudio.load`, and
+            relies on TorchCodec's decoding capabilities under the hood. It is
+            provided for convenience, but we do recommend that you port your code to
+            natively use ``torchcodec``'s ``AudioDecoder`` class for better
+            performance:
+            https://docs.pytorch.org/torchcodec/stable/generated/torchcodec.decoders.AudioDecoder.
+            As of TorchAudio 2.9, :func:`~torchaudio.load` relies on
+            :func:`~torchaudio.load_with_torchcodec`. Note that some parameters of
+            :func:`~torchaudio.load`, like ``normalize``, ``buffer_size``, and
+            ``backend``, are ignored by :func:`~torchaudio.load_with_torchcodec`.
+            To install torchcodec, follow the instructions at https://github.com/pytorch/torchcodec#installing-torchcodec.
+    
+    
+        Args:
+            uri (path-like object or file-like object):
+                Source of audio data. The following types are accepted:
+    
+                * ``path-like``: File path or URL.
+                * ``file-like``: Object with ``read(size: int) -> bytes`` method.
+    
+            frame_offset (int, optional):
+                Number of samples to skip before start reading data.
+            num_frames (int, optional):
+                Maximum number of samples to read. ``-1`` reads all the remaining samples,
+                starting from ``frame_offset``.
+            normalize (bool, optional):
+                TorchCodec always returns normalized float32 samples. This parameter
+                is ignored and a warning is issued if set to False.
+                Default: ``True``.
+            channels_first (bool, optional):
+                When True, the returned Tensor has dimension `[channel, time]`.
+                Otherwise, the returned Tensor's dimension is `[time, channel]`.
+            format (str or None, optional):
+                Format hint for the decoder. May not be supported by all TorchCodec
+                decoders. (Default: ``None``)
+            buffer_size (int, optional):
+                Not used by TorchCodec AudioDecoder. Provided for API compatibility.
+            backend (str or None, optional):
+                Not used by TorchCodec AudioDecoder. Provided for API compatibility.
+    
+        Returns:
+            (torch.Tensor, int): Resulting Tensor and sample rate.
+            Always returns float32 tensors. If ``channels_first=True``, shape is
+            `[channel, time]`, otherwise `[time, channel]`.
+    
+        Raises:
+            ImportError: If torchcodec is not available.
+            ValueError: If unsupported parameters are used.
+            RuntimeError: If TorchCodec fails to decode the audio.
+    
+        Note:
+            - TorchCodec always returns normalized float32 samples, so the ``normalize``
+              parameter has no effect.
+            - The ``buffer_size`` and ``backend`` parameters are ignored.
+            - Not all audio formats supported by torchaudio backends may be supported
+              by TorchCodec.
+        """
+        # Import torchcodec here to provide clear error if not available
+        try:
+>           from torchcodec.decoders import AudioDecoder
+E           ModuleNotFoundError: No module named 'torchcodec'
+
+/usr/local/lib/python3.12/site-packages/torchaudio/_torchcodec.py:82: ModuleNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_jit0')
+
+    @pytest.fixture
+    def example_audio(tmp_path):
+        url = "https://keithito.com/LJ-Speech-Dataset/LJ037-0171.wav"
+        with open(tmp_path / "test.wav", "wb") as f:
+            resp = urllib.request.urlopen(url)
+            f.write(resp.read())
+    
+>       wav, sr = torchaudio.load(tmp_path / "test.wav")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_models.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/site-packages/torchaudio/__init__.py:86: in load
+    return load_with_torchcodec(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+uri = PosixPath('/tmp/pytest-of-runner/pytest-0/test_jit0/test.wav')
+frame_offset = 0, num_frames = -1, normalize = True, channels_first = True
+format = None, buffer_size = 4096, backend = None
+
+    def load_with_torchcodec(
+        uri: Union[BinaryIO, str, os.PathLike],
+        frame_offset: int = 0,
+        num_frames: int = -1,
+        normalize: bool = True,
+        channels_first: bool = True,
+        format: Optional[str] = None,
+        buffer_size: int = 4096,
+        backend: Optional[str] = None,
+    ) -> Tuple[torch.Tensor, int]:
+        """Load audio data from source using TorchCodec's AudioDecoder.
+    
+        .. note::
+    
+            This function supports the same API as :func:`~torchaudio.load`, and
+            relies on TorchCodec's decoding capabilities under the hood. It is
+            provided for convenience, but we do recommend that you port your code to
+            natively use ``torchcodec``'s ``AudioDecoder`` class for better
+            performance:
+            https://docs.pytorch.org/torchcodec/stable/generated/torchcodec.decoders.AudioDecoder.
+            As of TorchAudio 2.9, :func:`~torchaudio.load` relies on
+            :func:`~torchaudio.load_with_torchcodec`. Note that some parameters of
+            :func:`~torchaudio.load`, like ``normalize``, ``buffer_size``, and
+            ``backend``, are ignored by :func:`~torchaudio.load_with_torchcodec`.
+            To install torchcodec, follow the instructions at https://github.com/pytorch/torchcodec#installing-torchcodec.
+    
+    
+        Args:
+            uri (path-like object or file-like object):
+                Source of audio data. The following types are accepted:
+    
+                * ``path-like``: File path or URL.
+                * ``file-like``: Object with ``read(size: int) -> bytes`` method.
+    
+            frame_offset (int, optional):
+                Number of samples to skip before start reading data.
+            num_frames (int, optional):
+                Maximum number of samples to read. ``-1`` reads all the remaining samples,
+                starting from ``frame_offset``.
+            normalize (bool, optional):
+                TorchCodec always returns normalized float32 samples. This parameter
+                is ignored and a warning is issued if set to False.
+                Default: ``True``.
+            channels_first (bool, optional):
+                When True, the returned Tensor has dimension `[channel, time]`.
+                Otherwise, the returned Tensor's dimension is `[time, channel]`.
+            format (str or None, optional):
+                Format hint for the decoder. May not be supported by all TorchCodec
+                decoders. (Default: ``None``)
+            buffer_size (int, optional):
+                Not used by TorchCodec AudioDecoder. Provided for API compatibility.
+            backend (str or None, optional):
+                Not used by TorchCodec AudioDecoder. Provided for API compatibility.
+    
+        Returns:
+            (torch.Tensor, int): Resulting Tensor and sample rate.
+            Always returns float32 tensors. If ``channels_first=True``, shape is
+            `[channel, time]`, otherwise `[time, channel]`.
+    
+        Raises:
+            ImportError: If torchcodec is not available.
+            ValueError: If unsupported parameters are used.
+            RuntimeError: If TorchCodec fails to decode the audio.
+    
+        Note:
+            - TorchCodec always returns normalized float32 samples, so the ``normalize``
+              parameter has no effect.
+            - The ``buffer_size`` and ``backend`` parameters are ignored.
+            - Not all audio formats supported by torchaudio backends may be supported
+              by TorchCodec.
+        """
+        # Import torchcodec here to provide clear error if not available
+        try:
+            from torchcodec.decoders import AudioDecoder
+        except ImportError as e:
+>           raise ImportError(
+                "TorchCodec is required for load_with_torchcodec. " "Please install torchcodec to use this function."
+            ) from e
+E           ImportError: TorchCodec is required for load_with_torchcodec. Please install torchcodec to use this function.
+
+/usr/local/lib/python3.12/site-packages/torchaudio/_torchcodec.py:84: ImportError
+_________________ ERROR at setup of test_streaming_pretrained __________________
+
+uri = PosixPath('/tmp/pytest-of-runner/pytest-0/test_streaming_pretrained0/test.wav')
+frame_offset = 0, num_frames = -1, normalize = True, channels_first = True
+format = None, buffer_size = 4096, backend = None
+
+    def load_with_torchcodec(
+        uri: Union[BinaryIO, str, os.PathLike],
+        frame_offset: int = 0,
+        num_frames: int = -1,
+        normalize: bool = True,
+        channels_first: bool = True,
+        format: Optional[str] = None,
+        buffer_size: int = 4096,
+        backend: Optional[str] = None,
+    ) -> Tuple[torch.Tensor, int]:
+        """Load audio data from source using TorchCodec's AudioDecoder.
+    
+        .. note::
+    
+            This function supports the same API as :func:`~torchaudio.load`, and
+            relies on TorchCodec's decoding capabilities under the hood. It is
+            provided for convenience, but we do recommend that you port your code to
+            natively use ``torchcodec``'s ``AudioDecoder`` class for better
+            performance:
+            https://docs.pytorch.org/torchcodec/stable/generated/torchcodec.decoders.AudioDecoder.
+            As of TorchAudio 2.9, :func:`~torchaudio.load` relies on
+            :func:`~torchaudio.load_with_torchcodec`. Note that some parameters of
+            :func:`~torchaudio.load`, like ``normalize``, ``buffer_size``, and
+            ``backend``, are ignored by :func:`~torchaudio.load_with_torchcodec`.
+            To install torchcodec, follow the instructions at https://github.com/pytorch/torchcodec#installing-torchcodec.
+    
+    
+        Args:
+            uri (path-like object or file-like object):
+                Source of audio data. The following types are accepted:
+    
+                * ``path-like``: File path or URL.
+                * ``file-like``: Object with ``read(size: int) -> bytes`` method.
+    
+            frame_offset (int, optional):
+                Number of samples to skip before start reading data.
+            num_frames (int, optional):
+                Maximum number of samples to read. ``-1`` reads all the remaining samples,
+                starting from ``frame_offset``.
+            normalize (bool, optional):
+                TorchCodec always returns normalized float32 samples. This parameter
+                is ignored and a warning is issued if set to False.
+                Default: ``True``.
+            channels_first (bool, optional):
+                When True, the returned Tensor has dimension `[channel, time]`.
+                Otherwise, the returned Tensor's dimension is `[time, channel]`.
+            format (str or None, optional):
+                Format hint for the decoder. May not be supported by all TorchCodec
+                decoders. (Default: ``None``)
+            buffer_size (int, optional):
+                Not used by TorchCodec AudioDecoder. Provided for API compatibility.
+            backend (str or None, optional):
+                Not used by TorchCodec AudioDecoder. Provided for API compatibility.
+    
+        Returns:
+            (torch.Tensor, int): Resulting Tensor and sample rate.
+            Always returns float32 tensors. If ``channels_first=True``, shape is
+            `[channel, time]`, otherwise `[time, channel]`.
+    
+        Raises:
+            ImportError: If torchcodec is not available.
+            ValueError: If unsupported parameters are used.
+            RuntimeError: If TorchCodec fails to decode the audio.
+    
+        Note:
+            - TorchCodec always returns normalized float32 samples, so the ``normalize``
+              parameter has no effect.
+            - The ``buffer_size`` and ``backend`` parameters are ignored.
+            - Not all audio formats supported by torchaudio backends may be supported
+              by TorchCodec.
+        """
+        # Import torchcodec here to provide clear error if not available
+        try:
+>           from torchcodec.decoders import AudioDecoder
+E           ModuleNotFoundError: No module named 'torchcodec'
+
+/usr/local/lib/python3.12/site-packages/torchaudio/_torchcodec.py:82: ModuleNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_streaming_pretrained0')
+
+    @pytest.fixture
+    def example_audio(tmp_path):
+        url = "https://keithito.com/LJ-Speech-Dataset/LJ037-0171.wav"
+        with open(tmp_path / "test.wav", "wb") as f:
+            resp = urllib.request.urlopen(url)
+            f.write(resp.read())
+    
+>       wav, sr = torchaudio.load(tmp_path / "test.wav")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_models.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/site-packages/torchaudio/__init__.py:86: in load
+    return load_with_torchcodec(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+uri = PosixPath('/tmp/pytest-of-runner/pytest-0/test_streaming_pretrained0/test.wav')
+frame_offset = 0, num_frames = -1, normalize = True, channels_first = True
+format = None, buffer_size = 4096, backend = None
+
+    def load_with_torchcodec(
+        uri: Union[BinaryIO, str, os.PathLike],
+        frame_offset: int = 0,
+        num_frames: int = -1,
+        normalize: bool = True,
+        channels_first: bool = True,
+        format: Optional[str] = None,
+        buffer_size: int = 4096,
+        backend: Optional[str] = None,
+    ) -> Tuple[torch.Tensor, int]:
+        """Load audio data from source using TorchCodec's AudioDecoder.
+    
+        .. note::
+    
+            This function supports the same API as :func:`~torchaudio.load`, and
+            relies on TorchCodec's decoding capabilities under the hood. It is
+            provided for convenience, but we do recommend that you port your code to
+            natively use ``torchcodec``'s ``AudioDecoder`` class for better
+            performance:
+            https://docs.pytorch.org/torchcodec/stable/generated/torchcodec.decoders.AudioDecoder.
+            As of TorchAudio 2.9, :func:`~torchaudio.load` relies on
+            :func:`~torchaudio.load_with_torchcodec`. Note that some parameters of
+            :func:`~torchaudio.load`, like ``normalize``, ``buffer_size``, and
+            ``backend``, are ignored by :func:`~torchaudio.load_with_torchcodec`.
+            To install torchcodec, follow the instructions at https://github.com/pytorch/torchcodec#installing-torchcodec.
+    
+    
+        Args:
+            uri (path-like object or file-like object):
+                Source of audio data. The following types are accepted:
+    
+                * ``path-like``: File path or URL.
+                * ``file-like``: Object with ``read(size: int) -> bytes`` method.
+    
+            frame_offset (int, optional):
+                Number of samples to skip before start reading data.
+            num_frames (int, optional):
+                Maximum number of samples to read. ``-1`` reads all the remaining samples,
+                starting from ``frame_offset``.
+            normalize (bool, optional):
+                TorchCodec always returns normalized float32 samples. This parameter
+                is ignored and a warning is issued if set to False.
+                Default: ``True``.
+            channels_first (bool, optional):
+                When True, the returned Tensor has dimension `[channel, time]`.
+                Otherwise, the returned Tensor's dimension is `[time, channel]`.
+            format (str or None, optional):
+                Format hint for the decoder. May not be supported by all TorchCodec
+                decoders. (Default: ``None``)
+            buffer_size (int, optional):
+                Not used by TorchCodec AudioDecoder. Provided for API compatibility.
+            backend (str or None, optional):
+                Not used by TorchCodec AudioDecoder. Provided for API compatibility.
+    
+        Returns:
+            (torch.Tensor, int): Resulting Tensor and sample rate.
+            Always returns float32 tensors. If ``channels_first=True``, shape is
+            `[channel, time]`, otherwise `[time, channel]`.
+    
+        Raises:
+            ImportError: If torchcodec is not available.
+            ValueError: If unsupported parameters are used.
+            RuntimeError: If TorchCodec fails to decode the audio.
+    
+        Note:
+            - TorchCodec always returns normalized float32 samples, so the ``normalize``
+              parameter has no effect.
+            - The ``buffer_size`` and ``backend`` parameters are ignored.
+            - Not all audio formats supported by torchaudio backends may be supported
+              by TorchCodec.
+        """
+        # Import torchcodec here to provide clear error if not available
+        try:
+            from torchcodec.decoders import AudioDecoder
+        except ImportError as e:
+>           raise ImportError(
+                "TorchCodec is required for load_with_torchcodec. " "Please install torchcodec to use this function."
+            ) from e
+E           ImportError: TorchCodec is required for load_with_torchcodec. Please install torchcodec to use this function.
+
+/usr/local/lib/python3.12/site-packages/torchaudio/_torchcodec.py:84: ImportError
+=============================== warnings summary ===============================
+../../../../usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491
+tests/test_models.py::test_non_streaming_custom_modules
+tests/test_models.py::test_streaming_containers_jit
+  /usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/test_models.py::test_loading_from_hf
+  /usr/local/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+    WeightNorm.apply(module, name, dim)
+
+tests/test_models.py::test_streaming_containers_jit
+  /usr/local/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_models.py::test_detector - ImportError: TorchCodec is required for load_with_torchcodec. Please install torchcodec to use this function.
+ERROR tests/test_models.py::test_jit - ImportError: TorchCodec is required for load_with_torchcodec. Please install torchcodec to use this function.
+ERROR tests/test_models.py::test_streaming_pretrained - ImportError: TorchCodec is required for load_with_torchcodec. Please install torchcodec to use this function.
+============= 17 passed, 5 warnings, 3 errors in 62.27s (0:01:02) ==============
+##runok step 3 exit 1

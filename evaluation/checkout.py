@@ -9,6 +9,7 @@ import os
 import shutil
 import stat
 import subprocess
+import sys
 import tempfile
 from contextlib import contextmanager
 from pathlib import Path
@@ -29,7 +30,11 @@ def _force_remove(func, path, _exc):
 
 
 def remove_tree(path):
-    shutil.rmtree(path, onexc=_force_remove)
+    # onexc exists from Python 3.12; onerror (same idea) works on older versions.
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(path, onexc=_force_remove)
+    else:
+        shutil.rmtree(path, onerror=_force_remove)
 
 
 def _fetch(url, commit, path):

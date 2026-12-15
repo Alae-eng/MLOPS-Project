@@ -23,6 +23,7 @@ import subprocess
 import time
 
 import requests
+import yaml
 
 from . import checks, prompts
 
@@ -84,6 +85,18 @@ def _facts(detected: dict) -> dict:
     if tool_install and install and install.startswith(tool_install):
         commands.remove(tool_install)
 
+    # Optional fields filled by scan() / the agent (absent in plain detect() output,
+    # so runs without the agent produce exactly the same commands as before).
+    # Order: fetch code (submodules...), then system libraries, then Python packages.
+    packages = [str(p) for p in detected.get("system_packages") or []]
+    apt = ["sudo apt-get update", "sudo apt-get install -y " + " ".join(packages)] if packages else []
+    commands = [str(s) for s in detected.get("setup_steps") or []] + apt + commands
+    # Extra installs found by the repair agent (e.g. `pip install torchcodec`): after the
+    # project's own install, before the tests.
+    extra = [str(c) for c in detected.get("extra_installs") or []]
+    if extra:
+        commands = commands[:-1] + extra + commands[-1:]
+
     has_docker = bool(detected.get("has_dockerfile"))
     required = list(commands) + (["docker build"] if has_docker else [])
 
@@ -93,6 +106,7 @@ def _facts(detected: dict) -> dict:
         "has_dockerfile": has_docker,
         "commands": commands,
         "required_commands": required,
+        "env_vars": {str(k): str(v) for k, v in (detected.get("env_vars") or {}).items()},
     }
 
 
@@ -103,7 +117,13 @@ def _messages_for(facts: dict, sections: dict) -> list[dict]:
         "`run: docker build -t app .`."
         if facts["has_dockerfile"] else ""
     )
+    env_rule = (
+        "8. The tests need these environment variables: add them to the test job in an env: block, exactly:\n"
+        + "\n".join(f"   {k}: \"{v}\"" for k, v in facts["env_vars"].items())
+        if facts["env_vars"] else ""
+    )
     user = prompts.render(sections["USER"], {
+        "env_rule": env_rule,
         "python_version": facts["python_version"],
         "package_manager": facts["package_manager"],
         "has_dockerfile": "yes" if facts["has_dockerfile"] else "no",
@@ -141,11 +161,48 @@ def _check(text: str, facts: dict) -> list[str]:
     return lint or []
 
 
+_COMMAND_ERRORS = ("Missing step:", "Remove the step", "The test job needs an env:", "Put `")
+
+
+def _rebuild_commands(text: str, facts: dict) -> str | None:
+    """Keep the model's workflow, but write the test job's run steps from the exact list.
+
+    The test job is the one with actions/setup-python. Its `uses:` steps (checkout,
+    setup-python) are kept in order; its `run:` steps are replaced by one step per
+    command in facts["commands"]; facts["env_vars"] go in its env: block.
+    Returns None if the workflow can't be read.
+    """
+    try:
+        doc = yaml.safe_load(text)
+    except yaml.YAMLError:
+        return None
+    jobs = doc.get("jobs") if isinstance(doc, dict) else None
+    if not isinstance(jobs, dict):
+        return None
+    test_job = next((j for j in jobs.values() if isinstance(j, dict) and any(
+        isinstance(s, dict) and str(s.get("uses", "")).startswith("actions/setup-python")
+        for s in j.get("steps") or [])), None)
+    if test_job is None:
+        return None
+    uses_steps = [s for s in test_job["steps"] if isinstance(s, dict) and "uses" in s]
+    test_job["steps"] = uses_steps + [{"run": c} for c in facts["commands"]]
+    if facts["env_vars"]:
+        test_job["env"] = {**(test_job.get("env") or {}), **facts["env_vars"]}
+    if True in doc:                       # PyYAML read the key `on` as the boolean True
+        doc = {("on" if k is True else k): v for k, v in doc.items()}
+    out = yaml.safe_dump(doc, sort_keys=False, width=1000)
+    return out.replace(": null\n", ":\n")
+
+
 def generate_detailed(detected: dict, max_retries: int | None = None) -> dict:
     """Same as generate(), but also returns every attempt (for debugging/registry)."""
     max_retries = MAX_RETRIES if max_retries is None else max_retries
     facts = _facts(detected)
     sections = prompts.load(PROMPT_VERSION)
+    if "<<env_rule>>" not in sections["USER"]:
+        facts["env_vars"] = {}  # older prompts (v1) can't ask for env vars: don't demand them
+    # v3+: the prompt forbids install steps that aren't in the list, so the check enforces it.
+    facts["strict_installs"] = "Do not add any other install step" in sections["USER"]
     messages = _messages_for(facts, sections)
 
     attempts = []
@@ -166,11 +223,22 @@ def generate_detailed(detected: dict, max_retries: int | None = None) -> dict:
     ok = not attempts[-1]["errors"]
     # Fewest problems wins; on a tie, the later attempt.
     best = attempts[-1] if ok else min(reversed(attempts), key=lambda a: len(a["errors"]))
+    text, errors, fallback = best["text"], best["errors"], False
+
+    # v3+: if the model's only remaining problems are the commands themselves, Python
+    # writes them from the exact list (handoff rule 7: the more comes from the template,
+    # the higher the pass rate). Recorded, so reports can count it.
+    if not ok and facts["strict_installs"] and all(e.startswith(_COMMAND_ERRORS) for e in errors):
+        rebuilt = _rebuild_commands(text, facts)
+        if rebuilt is not None and not _check(rebuilt, facts):
+            text, errors, ok, fallback = rebuilt, [], True, True
+
     return {
-        "text": best["text"],
+        "text": text,
         "retries": len(attempts) - 1,
         "ok": ok,
-        "errors": best["errors"],
+        "template_fallback": fallback,
+        "errors": errors,
         "attempts": attempts,
         "seconds": round(time.perf_counter() - start, 2),
         "actionlint_used": checks.find_actionlint() is not None,

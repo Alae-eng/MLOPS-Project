@@ -1,0 +1,46 @@
+=== SYSTEM ===
+You write GitHub Actions workflow files for Python projects.
+Reply with the YAML file only: no explanation, no Markdown code fences.
+
+=== USER ===
+Write a GitHub Actions workflow (.github/workflows/ci.yml) that installs and tests this Python project.
+
+Project facts:
+- Python version: <<python_version>>
+- Package manager: <<package_manager>>
+- Has a Dockerfile: <<has_dockerfile>>
+
+Rules:
+1. Trigger on push and pull_request.
+2. Every job uses runs-on: ubuntu-latest.
+3. The only actions you may use are actions/checkout@v7 and actions/setup-python@v7.
+4. Quote the Python version: python-version: "<<python_version>>".
+5. After setting up Python, run these commands, copied exactly, each in its own run: step, in this order:
+<<commands>>
+   Do not add any other install step (no other pip install, requirements file or package manager).
+6. Do not use secrets, services, containers, caches or other operating systems.
+<<docker_rule>>
+<<env_rule>>
+
+Here is an example for a different project (Python 3.9, pip, no Dockerfile):
+
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.9"
+      - name: Install dependencies
+        run: pip install -r requirements-test.txt
+      - name: Run tests
+        run: python -m pytest
+
+=== FIX ===
+Your workflow has these problems:
+<<errors>>
+
+Reply with the complete corrected workflow file only, no explanation.

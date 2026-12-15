@@ -1,0 +1,400 @@
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+inferencex-e2e/infx/tests/workflows/test_stack_base.py:7: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+__ ERROR collecting inferencex-e2e/infx/tests/workflows/test_stage_results.py __
+ImportError while importing test module '/home/runner/work/repo/inferencex-e2e/infx/tests/workflows/test_stage_results.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+inferencex-e2e/infx/tests/workflows/test_stage_results.py:8: in <module>
+    from infx import github
+E   ModuleNotFoundError: No module named 'infx'
+_ ERROR collecting inferencex-e2e/infx/tests/workflows/test_validate_perf_changelog.py _
+ImportError while importing test module '/home/runner/work/repo/inferencex-e2e/infx/tests/workflows/test_validate_perf_changelog.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+inferencex-e2e/infx/tests/workflows/test_validate_perf_changelog.py:6: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+_ ERROR collecting inferencex-e2e/infx/tests/workflows/test_validate_reusable_sweep_artifacts.py _
+ImportError while importing test module '/home/runner/work/repo/inferencex-e2e/infx/tests/workflows/test_validate_reusable_sweep_artifacts.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+inferencex-e2e/infx/tests/workflows/test_validate_reusable_sweep_artifacts.py:9: in <module>
+    from infx.results.artifacts import (
+E   ModuleNotFoundError: No module named 'infx'
+__ ERROR collecting inferencex-e2e/infx/tests/workflows/test_video_canary.py ___
+ImportError while importing test module '/home/runner/work/repo/inferencex-e2e/infx/tests/workflows/test_video_canary.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+inferencex-e2e/infx/tests/workflows/test_video_canary.py:9: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+_ ERROR collecting inferencex-e2e/infx/tests/workflows/test_workflow_slurm_cleanup.py _
+ImportError while importing test module '/home/runner/work/repo/inferencex-e2e/infx/tests/workflows/test_workflow_slurm_cleanup.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+inferencex-e2e/infx/tests/workflows/test_workflow_slurm_cleanup.py:7: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+______________ ERROR collecting power_model/tests/test_boards.py _______________
+ImportError while importing test module '/home/runner/work/repo/power_model/tests/test_boards.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+power_model/tests/test_boards.py:3: in <module>
+    from power_fixtures import constant_efficiency_psu, controlled_fan_policy
+power_model/tests/power_fixtures.py:4: in <module>
+    from power_model.models.advanced.components import (
+E   ModuleNotFoundError: No module named 'power_model.models'
+________________ ERROR collecting power_model/tests/test_cli.py ________________
+ImportError while importing test module '/home/runner/work/repo/power_model/tests/test_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+power_model/tests/test_cli.py:6: in <module>
+    from power_model import create_power_model
+E   ImportError: cannot import name 'create_power_model' from 'power_model' (unknown location)
+____________ ERROR collecting power_model/tests/test_components.py _____________
+ImportError while importing test module '/home/runner/work/repo/power_model/tests/test_components.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+power_model/tests/test_components.py:3: in <module>
+    from pydantic import ValidationError
+E   ModuleNotFoundError: No module named 'pydantic'
+___________ ERROR collecting power_model/tests/test_hgx_fans_psu.py ____________
+ImportError while importing test module '/home/runner/work/repo/power_model/tests/test_hgx_fans_psu.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+power_model/tests/test_hgx_fans_psu.py:5: in <module>
+    from power_fixtures import controlled_fan_policy
+power_model/tests/power_fixtures.py:4: in <module>
+    from power_model.models.advanced.components import (
+E   ModuleNotFoundError: No module named 'power_model.models'
+___________ ERROR collecting power_model/tests/test_hgx_inventory.py ___________
+ImportError while importing test module '/home/runner/work/repo/power_model/tests/test_hgx_inventory.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+power_model/tests/test_hgx_inventory.py:3: in <module>
+    from power_fixtures import constant_efficiency_psu, controlled_fan_policy
+power_model/tests/power_fixtures.py:4: in <module>
+    from power_model.models.advanced.components import (
+E   ModuleNotFoundError: No module named 'power_model.models'
+______________ ERROR collecting power_model/tests/test_models.py _______________
+ImportError while importing test module '/home/runner/work/repo/power_model/tests/test_models.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+power_model/tests/test_models.py:5: in <module>
+    from power_fixtures import constant_efficiency_psu, controlled_fan_policy
+power_model/tests/power_fixtures.py:4: in <module>
+    from power_model.models.advanced.components import (
+E   ModuleNotFoundError: No module named 'power_model.models'
+____________ ERROR collecting power_model/tests/test_networking.py _____________
+ImportError while importing test module '/home/runner/work/repo/power_model/tests/test_networking.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+power_model/tests/test_networking.py:5: in <module>
+    from pydantic import ValidationError
+E   ModuleNotFoundError: No module named 'pydantic'
+____________ ERROR collecting power_model/tests/test_rack_models.py ____________
+ImportError while importing test module '/home/runner/work/repo/power_model/tests/test_rack_models.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+power_model/tests/test_rack_models.py:8: in <module>
+    from power_model import OperatingState, create_power_model
+E   ImportError: cannot import name 'OperatingState' from 'power_model' (unknown location)
+_____________ ERROR collecting power_model/tests/test_reporting.py _____________
+ImportError while importing test module '/home/runner/work/repo/power_model/tests/test_reporting.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+power_model/tests/test_reporting.py:3: in <module>
+    from power_fixtures import constant_efficiency_psu, controlled_fan_policy
+power_model/tests/power_fixtures.py:4: in <module>
+    from power_model.models.advanced.components import (
+E   ModuleNotFoundError: No module named 'power_model.models'
+_________________ ERROR collecting ubenchX/gemm/test_bench.py __________________
+ImportError while importing test module '/home/runner/work/repo/ubenchX/gemm/test_bench.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ubenchX/gemm/test_bench.py:9: in <module>
+    import torch
+E   ModuleNotFoundError: No module named 'torch'
+______________ ERROR collecting ubenchX/trn3_dma_bw/test_parse.py ______________
+ImportError while importing test module '/home/runner/work/repo/ubenchX/trn3_dma_bw/test_parse.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ubenchX/trn3_dma_bw/test_parse.py:4: in <module>
+    import pandas as pd
+E   ModuleNotFoundError: No module named 'pandas'
+_________ ERROR collecting video-generation/tests/test_attestation.py __________
+ImportError while importing test module '/home/runner/work/repo/video-generation/tests/test_attestation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+video-generation/tests/test_attestation.py:7: in <module>
+    from evaluator.attestation import attest
+E   ModuleNotFoundError: No module named 'evaluator'
+____________ ERROR collecting video-generation/tests/test_media.py _____________
+ImportError while importing test module '/home/runner/work/repo/video-generation/tests/test_media.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+video-generation/tests/test_media.py:8: in <module>
+    import av
+E   ModuleNotFoundError: No module named 'av'
+___________ ERROR collecting video-generation/tests/test_quality.py ____________
+ImportError while importing test module '/home/runner/work/repo/video-generation/tests/test_quality.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+video-generation/tests/test_quality.py:8: in <module>
+    from evaluator import cli
+E   ModuleNotFoundError: No module named 'evaluator'
+__________ ERROR collecting video-generation/tests/test_reference.py ___________
+ImportError while importing test module '/home/runner/work/repo/video-generation/tests/test_reference.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+video-generation/tests/test_reference.py:7: in <module>
+    import av
+E   ModuleNotFoundError: No module named 'av'
+____________ ERROR collecting video-generation/tests/test_runner.py ____________
+ImportError while importing test module '/home/runner/work/repo/video-generation/tests/test_runner.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+video-generation/tests/test_runner.py:25: in <module>
+    from evaluator import runner
+E   ModuleNotFoundError: No module named 'evaluator'
+___________ ERROR collecting video-generation/tests/test_serving.py ____________
+ImportError while importing test module '/home/runner/work/repo/video-generation/tests/test_serving.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+video-generation/tests/test_serving.py:3: in <module>
+    from evaluator.serving import settings, summarize
+E   ModuleNotFoundError: No module named 'evaluator'
+__________ ERROR collecting video-generation/tests/test_srt_native.py __________
+ImportError while importing test module '/home/runner/work/repo/video-generation/tests/test_srt_native.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+video-generation/tests/test_srt_native.py:9: in <module>
+    from evaluator.attestation import SGLANG
+E   ModuleNotFoundError: No module named 'evaluator'
+_________ ERROR collecting video-generation/tests/test_srt_selected.py _________
+ImportError while importing test module '/home/runner/work/repo/video-generation/tests/test_srt_selected.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+video-generation/tests/test_srt_selected.py:8: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+__________ ERROR collecting video-generation/tests/test_video_spec.py __________
+ImportError while importing test module '/home/runner/work/repo/video-generation/tests/test_video_spec.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+video-generation/tests/test_video_spec.py:9: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+=============================== warnings summary ===============================
+collectivex/tests/test_runtime.py:940
+  /home/runner/work/repo/collectivex/tests/test_runtime.py:940: SyntaxWarning: invalid escape sequence '\$'
+    bash -c 'bash -c "echo \$\$ > \"$ROOT/deep.pid\"; exec sleep 300"; true' ;;
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR inferencex-e2e/infx/tests/bench/test_agentic_command.py
+ERROR inferencex-e2e/infx/tests/bench/test_agentic_replay.py
+ERROR inferencex-e2e/infx/tests/bench/test_agentic_runtime.py
+ERROR inferencex-e2e/infx/tests/bench/test_al_gate.py
+ERROR inferencex-e2e/infx/tests/bench/test_eval_command.py
+ERROR inferencex-e2e/infx/tests/bench/test_eval_meta.py
+ERROR inferencex-e2e/infx/tests/bench/test_fixed_seq.py
+ERROR inferencex-e2e/infx/tests/bench/test_proc.py
+ERROR inferencex-e2e/infx/tests/bench/test_server.py
+ERROR inferencex-e2e/infx/tests/bench/test_speedbench.py
+ERROR inferencex-e2e/infx/tests/bench/test_vendor_eval.py
+ERROR inferencex-e2e/infx/tests/bench_serving/test_backend_request_func.py
+ERROR inferencex-e2e/infx/tests/bench_serving/test_benchmark_serving.py
+ERROR inferencex-e2e/infx/tests/clusters/test_cluster_config.py
+ERROR inferencex-e2e/infx/tests/datasets/test_build_weka_hf_dataset.py
+ERROR inferencex-e2e/infx/tests/datasets/test_plot_distributions.py
+ERROR inferencex-e2e/infx/tests/datasets/test_sample_proxy_traces.py
+ERROR inferencex-e2e/infx/tests/evals/test_batched_eval.py
+ERROR inferencex-e2e/infx/tests/evals/test_bfcl_eval.py
+ERROR inferencex-e2e/infx/tests/evals/test_kimi_vendor_eval.py
+ERROR inferencex-e2e/infx/tests/evals/test_kimi_verifier_archive.py
+ERROR inferencex-e2e/infx/tests/evals/test_minimax_m3_full_eval.py
+ERROR inferencex-e2e/infx/tests/evals/test_minimax_provider_eval.py
+ERROR inferencex-e2e/infx/tests/golden_al_distribution/test_golden_al_distribution.py
+ERROR inferencex-e2e/infx/tests/golden_al_distribution/test_spec_identity.py
+ERROR inferencex-e2e/infx/tests/klaud - ModuleNotFoundError: No module named 'infx'
+ERROR inferencex-e2e/infx/tests/launch/test_backend_pluggability.py
+ERROR inferencex-e2e/infx/tests/launch/test_job_event.py
+ERROR inferencex-e2e/infx/tests/launch/test_launch_artifacts.py
+ERROR inferencex-e2e/infx/tests/launch/test_launch_lifecycle.py
+ERROR inferencex-e2e/infx/tests/launch/test_launch_policy.py
+ERROR inferencex-e2e/infx/tests/launch/test_launch_proc.py
+ERROR inferencex-e2e/infx/tests/launch/test_launch_request.py
+ERROR inferencex-e2e/infx/tests/launch/test_script_driver.py
+ERROR inferencex-e2e/infx/tests/launch/test_slurm_cli.py
+ERROR inferencex-e2e/infx/tests/launch/test_squash_images.py
+ERROR inferencex-e2e/infx/tests/launch/test_srt_collect_staging.py
+ERROR inferencex-e2e/infx/tests/launch/test_srt_config.py
+ERROR inferencex-e2e/infx/tests/launch/test_srt_driver.py
+ERROR inferencex-e2e/infx/tests/launch/test_srt_policy.py
+ERROR inferencex-e2e/infx/tests/launch/test_srt_recipe_edits.py
+ERROR inferencex-e2e/infx/tests/launch/test_srt_setup_release.py
+ERROR inferencex-e2e/infx/tests/launch/test_worker_resources.py
+ERROR inferencex-e2e/infx/tests/matrix/test_changed.py
+ERROR inferencex-e2e/infx/tests/matrix/test_eval_paths.py
+ERROR inferencex-e2e/infx/tests/matrix/test_fabric_references.py
+ERROR inferencex-e2e/infx/tests/matrix/test_fingerprint.py
+ERROR inferencex-e2e/infx/tests/matrix/test_generate_sweep_configs.py
+ERROR inferencex-e2e/infx/tests/matrix/test_process_changelog.py
+ERROR inferencex-e2e/infx/tests/matrix/test_revision.py
+ERROR inferencex-e2e/infx/tests/matrix/test_validation.py
+ERROR inferencex-e2e/infx/tests/matrix/test_video_matrix.py
+ERROR inferencex-e2e/infx/tests/results/agentic/test_power_adapter.py
+ERROR inferencex-e2e/infx/tests/results/agentic/test_process_agentic_result.py
+ERROR inferencex-e2e/infx/tests/results/agentic/test_server_log_metrics.py
+ERROR inferencex-e2e/infx/tests/results/agentic/test_spec_decode.py
+ERROR inferencex-e2e/infx/tests/results/agentic/test_validate_agentic_result.py
+ERROR inferencex-e2e/infx/tests/results/power/test_aggregate_power.py
+ERROR inferencex-e2e/infx/tests/results/power/test_aggregate_power_multinode.py
+ERROR inferencex-e2e/infx/tests/results/power/test_process_result.py
+ERROR inferencex-e2e/infx/tests/results/test_agentic_point_files.py
+ERROR inferencex-e2e/infx/tests/results/test_collect_eval_results.py
+ERROR inferencex-e2e/infx/tests/results/test_collect_events.py
+ERROR inferencex-e2e/infx/tests/results/test_compare_results.py
+ERROR inferencex-e2e/infx/tests/results/test_dwdp.py
+ERROR inferencex-e2e/infx/tests/results/test_published_curve.py
+ERROR inferencex-e2e/infx/tests/results/test_published_curve_contract.py
+ERROR inferencex-e2e/infx/tests/results/test_published_metrics.py
+ERROR inferencex-e2e/infx/tests/results/test_redact.py
+ERROR inferencex-e2e/infx/tests/results/test_video_results.py
+ERROR inferencex-e2e/infx/tests/srt_slurm/test_al_gate_plan.py
+ERROR inferencex-e2e/infx/tests/srt_slurm/test_generate.py
+ERROR inferencex-e2e/infx/tests/srt_slurm/test_memory.py
+ERROR inferencex-e2e/infx/tests/srt_slurm/test_setup_scripts.py
+ERROR inferencex-e2e/infx/tests/srt_slurm/test_srt_single_node.py
+ERROR inferencex-e2e/infx/tests/srt_slurm/test_synthetic_acceptance.py
+ERROR inferencex-e2e/infx/tests/srt_slurm/test_variants.py
+ERROR inferencex-e2e/infx/tests/srt_slurm/test_video_selected.py
+ERROR inferencex-e2e/infx/tests/srt_slurm/test_workload.py
+ERROR inferencex-e2e/infx/tests/test_github.py
+ERROR inferencex-e2e/infx/tests/test_yamlio.py
+ERROR inferencex-e2e/infx/tests/workflows/test_acknowledge_sweep_reuse.py
+ERROR inferencex-e2e/infx/tests/workflows/test_benchmark_validation.py
+ERROR inferencex-e2e/infx/tests/workflows/test_calc_success_rate.py
+ERROR inferencex-e2e/infx/tests/workflows/test_e2e_matrix_generation.py
+ERROR inferencex-e2e/infx/tests/workflows/test_find_reusable_sweep_run.py
+ERROR inferencex-e2e/infx/tests/workflows/test_ingest_results_callback.py
+ERROR inferencex-e2e/infx/tests/workflows/test_launch_layout.py
+ERROR inferencex-e2e/infx/tests/workflows/test_merge_with_reuse.py
+ERROR inferencex-e2e/infx/tests/workflows/test_pareto_coverage.py
+ERROR inferencex-e2e/infx/tests/workflows/test_pr_checklist.py
+ERROR inferencex-e2e/infx/tests/workflows/test_prepare_perf_changelog_merge.py
+ERROR inferencex-e2e/infx/tests/workflows/test_recover_failed_ingest.py
+ERROR inferencex-e2e/infx/tests/workflows/test_scheduler_facts.py
+ERROR inferencex-e2e/infx/tests/workflows/test_signoff_facts.py
+ERROR inferencex-e2e/infx/tests/workflows/test_signoff_progress.py
+ERROR inferencex-e2e/infx/tests/workflows/test_signoff_publish.py
+ERROR inferencex-e2e/infx/tests/workflows/test_signoff_resolve.py
+ERROR inferencex-e2e/infx/tests/workflows/test_signoff_scope.py
+ERROR inferencex-e2e/infx/tests/workflows/test_stack_base.py
+ERROR inferencex-e2e/infx/tests/workflows/test_stage_results.py
+ERROR inferencex-e2e/infx/tests/workflows/test_validate_perf_changelog.py
+ERROR inferencex-e2e/infx/tests/workflows/test_validate_reusable_sweep_artifacts.py
+ERROR inferencex-e2e/infx/tests/workflows/test_video_canary.py
+ERROR inferencex-e2e/infx/tests/workflows/test_workflow_slurm_cleanup.py
+ERROR power_model/tests/test_boards.py
+ERROR power_model/tests/test_cli.py
+ERROR power_model/tests/test_components.py
+ERROR power_model/tests/test_hgx_fans_psu.py
+ERROR power_model/tests/test_hgx_inventory.py
+ERROR power_model/tests/test_models.py
+ERROR power_model/tests/test_networking.py
+ERROR power_model/tests/test_rack_models.py
+ERROR power_model/tests/test_reporting.py
+ERROR ubenchX/gemm/test_bench.py
+ERROR ubenchX/trn3_dma_bw/test_parse.py
+ERROR video-generation/tests/test_attestation.py
+ERROR video-generation/tests/test_media.py
+ERROR video-generation/tests/test_quality.py
+ERROR video-generation/tests/test_reference.py
+ERROR video-generation/tests/test_runner.py
+ERROR video-generation/tests/test_serving.py
+ERROR video-generation/tests/test_srt_native.py
+ERROR video-generation/tests/test_srt_selected.py
+ERROR video-generation/tests/test_video_spec.py
+!!!!!!!!!!!!!!!!!! Interrupted: 125 errors during collection !!!!!!!!!!!!!!!!!!!
+======================= 1 warning, 125 errors in 13.14s ========================
+##runok step 1 exit 2

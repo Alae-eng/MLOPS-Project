@@ -1,4 +1,10 @@
 {
   "split": "dev",
-  "min_lint_pass_rate": 0.5
+  "min_lint_pass_rate": 0.9,
+  "max_error_rate": 0.1,
+  "max_slowdown_on_tie": 1.2,
+  "tracks": {
+    "api":    {"metric": "run_pass_rate",      "min": 0.4, "time": "avg_seconds"},
+    "repair": {"metric": "repaired_pass_rate", "min": 0.5, "time": "avg_repair_seconds"}
+  }
 }

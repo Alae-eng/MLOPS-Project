@@ -1,0 +1,43 @@
+{
+  "experiment_id": "20261215-002719__v2__qwen2.5-coder-3b__dev",
+  "created_at": "2026-12-15T00:27:19Z",
+  "prompt_version": "v2",
+  "model": "qwen2.5-coder:3b",
+  "agent": null,
+  "repair": null,
+  "code_sha": "73092feb8475272bad79fb2ff7307e684a3d1248",
+  "code_dirty": false,
+  "split": "dev",
+  "n_repos": 13,
+  "n_expected": 13,
+  "complete": true,
+  "n_errors": 0,
+  "error_repos": [],
+  "lint_pass_rate": 1.0,
+  "first_try_pass_rate": 0.7692,
+  "run_pass_rate": 0.4615,
+  "repaired_pass_rate": null,
+  "avg_repairs": null,
+  "avg_retries": 0.538,
+  "avg_seconds": 21.24,
+  "avg_repair_seconds": null,
+  "dataset_sha": "7d8b575021a9ce1a34835adca809e8c85b685b29",
+  "prompt_sha": "91b9851caf6048e98fac435c57b3552efdbe1bbb",
+  "settings": {
+    "prompt_version": "v2",
+    "model": "qwen2.5-coder:3b",
+    "max_retries": 3,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192
+    },
+    "allowed_actions": {
+      "actions/checkout": "v7",
+      "actions/setup-python": "v7"
+    }
+  },
+  "results_file": "evaluation/results/v2__qwen2.5-coder-3b__dev.jsonl",
+  "results_sha": "46275bdf37ece42c699c850332abded93a39dceb",
+  "note": "CT run 73092fe on feature/repo-agent"
+}

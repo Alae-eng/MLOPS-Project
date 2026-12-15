@@ -43,9 +43,11 @@ def main() -> int:
     r.add_argument("results")
     r.add_argument("--note", default="")
     sub.add_parser("list", help="list all experiments")
-    sub.add_parser("current", help="show the accepted version")
+    cur = sub.add_parser("current", help="show the accepted version")
+    cur.add_argument("--track", choices=["api", "repair"], default="api")
     rb = sub.add_parser("rollback", help="go back to the previously accepted version")
     rb.add_argument("--reason", default="manual rollback")
+    rb.add_argument("--track", choices=["api", "repair"], default="api")
     args = p.parse_args()
 
     reg = Registry()
@@ -53,27 +55,33 @@ def main() -> int:
         if args.cmd == "register":
             rows = reg.read_rows(args.results)
             settings = _generator_settings(rows[0].get("prompt_version"), rows[0].get("model"))
+            if settings is not None and rows[0].get("agent"):
+                import agent
+                if rows[0]["agent"] == f"{agent.AGENT_PROMPT_VERSION}/{agent.AGENT_MODEL}":
+                    settings["agent"] = agent.settings()
             rec = reg.register(args.results, settings=settings, note=args.note)
             print(f"registered {rec['experiment_id']}")
-            print(f"  lint pass {_fmt(rec['lint_pass_rate'])}, first try {_fmt(rec['first_try_pass_rate'])}, "
+            print(f"  run pass {_fmt(rec['run_pass_rate'])}, lint pass {_fmt(rec['lint_pass_rate'])}, first try {_fmt(rec['first_try_pass_rate'])}, "
                   f"avg retries {rec['avg_retries']}, {rec['n_repos']}/{rec['n_expected']} repos, "
                   f"{rec['n_errors']} errors")
             print(f"next: python -m gate {rec['experiment_id']}")
 
         elif args.cmd == "list":
-            current_id = (reg.current() or {}).get("experiment_id")
-            print(f"{'':2}{'experiment':<55} {'lint':>5} {'1st':>5} {'retry':>5}  note")
+            accepted = {(reg.current(t) or {}).get("experiment_id") for t in ("api", "repair")}
+            print("  * = accepted (api track: first run; repair track: after repairs)")
+            print(f"{'':2}{'experiment':<64} {'run':>5} {'fixed':>5} {'lint':>5} {'sec':>6}  note")
             for e in reg.experiments():
-                mark = "* " if e["experiment_id"] == current_id else "  "
-                print(f"{mark}{e['experiment_id']:<55} {_fmt(e['lint_pass_rate']):>5} "
-                      f"{_fmt(e['first_try_pass_rate']):>5} {e['avg_retries']:>5}  {e['note']}")
+                mark = "* " if e["experiment_id"] in accepted else "  "
+                print(f"{mark}{e['experiment_id']:<64} {_fmt(e.get('run_pass_rate')):>5} "
+                      f"{_fmt(e.get('repaired_pass_rate')):>5} {_fmt(e['lint_pass_rate']):>5} "
+                      f"{e['avg_seconds']:>6}  {e['note']}")
 
         elif args.cmd == "current":
-            cur = reg.current()
+            cur = reg.current(args.track)
             print(json.dumps(cur, indent=2) if cur else "no accepted version yet")
 
         elif args.cmd == "rollback":
-            prev = reg.rollback(args.reason)
+            prev = reg.rollback(args.reason, args.track)
             print(f"rolled back to {prev['experiment_id']} (prompts/CURRENT = {prev['prompt_version']})")
             import generator
             if prev["model"] != generator.MODEL:
