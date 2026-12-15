@@ -1,7 +1,7 @@
 # CT (continuous training/evaluation): re-scores the generator on the dev split
 # when something that shapes its output changes: the prompt (prompts/), the model
 # or generator code (generator/, GENERATOR_MODEL lives in generator/core.py),
-# the agent, the detectors, or the dataset. Can also be started by hand.
+# the detectors, or the dataset. Can also be started by hand.
 #
 # It runs the real LLM (Ollama, CPU) on GitHub's Linux runner, so the numbers
 # are official (not from a personal machine) and reproducible
@@ -12,14 +12,18 @@ name: CT
 
 on:
   push:
+    # Only what can change the API generator's score. agent/ is not here:
+    # CT scores the generator alone (the "api" track); Member B's repair loop
+    # is scored offline on B's PC, as B designed it.
     paths:
       - "prompts/**"
+      - "!prompts/agent-*"
       - "generator/**"
-      - "agent/**"
       - "detectors/**"
       - "dataset/repos.json"
       - "evaluation/**.py"
       - "gate/policy.json"
+      - "requirements.txt"
       - ".github/workflows/ct.yml"
   workflow_dispatch:
     inputs:
