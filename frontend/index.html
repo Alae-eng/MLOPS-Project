@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CI workflow generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>CI workflow generator</h1>
+    <p class="lead">Give a public GitHub Python repository. Get a GitHub Actions workflow that installs it and runs its tests.</p>
+  </header>
+
+  <main>
+    <form id="form" autocomplete="off">
+      <label for="repo">Repository URL</label>
+      <div class="row">
+        <input id="repo" name="repo" type="url" required
+               placeholder="https://github.com/owner/repo" spellcheck="false">
+        <button id="submit" type="submit">Generate</button>
+      </div>
+      <p class="hint">Only public GitHub repositories. The first answer for a repository can take a minute; the same repository again is instant.</p>
+    </form>
+
+    <section id="status" class="status" hidden role="status" aria-live="polite"></section>
+
+    <section id="result" hidden>
+      <div class="badges" id="badges"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 id="wf-path">.github/workflows/ci.yml</h2>
+          <div class="actions">
+            <button type="button" id="copy" class="secondary">Copy</button>
+            <button type="button" id="download" class="secondary">Download</button>
+          </div>
+        </div>
+        <pre id="workflow"></pre>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>What was detected</h2>
+          <table id="detected"></table>
+        </div>
+        <div class="card">
+          <h2>Details</h2>
+          <table id="details"></table>
+          <ul id="lint-errors" class="errors" hidden></ul>
+        </div>
+      </div>
+
+      <div class="card feedback">
+        <span>Was this workflow useful?</span>
+        <button type="button" class="secondary" data-rating="up" aria-label="Useful">👍</button>
+        <button type="button" class="secondary" data-rating="down" aria-label="Not useful">👎</button>
+        <span id="feedback-msg" class="muted"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer id="version" class="muted"></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

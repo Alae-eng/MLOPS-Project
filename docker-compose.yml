@@ -1,0 +1,60 @@
+# The whole app: frontend (nginx) -> api (FastAPI) -> Ollama (the LLM).
+#
+# 1) Ollama installed on this PC (fast, uses the GPU):
+#      docker compose up --build                     then open http://localhost:8080
+#
+# 2) Ollama in a container too (portable, CPU only on Docker Desktop):
+#      OLLAMA_URL=http://ollama:11434 docker compose --profile ollama up --build
+#    (PowerShell: $env:OLLAMA_URL="http://ollama:11434"; docker compose --profile ollama up --build)
+#    The first start downloads the model (~2 GB) into the "ollama" volume.
+#
+# Only the frontend's port is opened; the api and Ollama stay on the internal network.
+
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    environment:
+      # Default: Ollama on the host machine (option 1 above).
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"     # makes that name work on Linux too
+    restart: unless-stopped
+    # healthcheck: defined in api/Dockerfile (GET /api/health)
+
+  # ---- option 2 only (docker compose --profile ollama ...) ----
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    volumes:
+      - ollama:/root/.ollama                      # models survive restarts
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  ollama-pull:                                    # one-shot: download the model, then exit
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: ollama:11434
+    entrypoint: ["ollama", "pull", "qwen2.5-coder:3b"]   # must match generator.MODEL
+    restart: "no"
+
+volumes:
+  ollama:

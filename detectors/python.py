@@ -262,7 +262,8 @@ def detect_install(repo, manager, runner):
     parts, why = [], []
     if is_installable(repo):
         extra = test_extra(repo)
-        parts.append(f"-e .[{extra}]" if extra else "-e .")
+        # quoted: unquoted, the shell may read [extra] as a filename pattern (shellcheck SC2102)
+        parts.append(f'-e ".[{extra}]"' if extra else "-e .")
         why.append(f"installable project with extra '{extra}'" if extra else "installable project")
         group = test_group(repo)
         if group:

@@ -1,0 +1,13 @@
+# Never sent to Docker builds: secrets, local environments, big or generated data.
+.env
+.git
+venv/
+tools/
+docs/
+tests/
+**/__pycache__/
+.pytest_cache/
+dataset/cache/
+evaluation/results/
+evaluation/.clones/
+evaluation/.runok_cache/
