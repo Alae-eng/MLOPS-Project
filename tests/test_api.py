@@ -5,13 +5,16 @@ the busy limit, the version check, the log line. The model's QUALITY is measured
 by CT, not here.
 """
 import json
+import tempfile
 from contextlib import contextmanager
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
 import evaluation.stub_generator as stub
 from api.main import create_app
+from api.store import Store
 from api.pipeline import Pipeline, RepoNotFound, parse_repo_url, InvalidRepoUrl
 from evaluation.lint import find_actionlint
 
@@ -63,7 +66,8 @@ def python_repo(tmp_path):
 
 
 def client_for(pipeline, accepted=None):
-    return TestClient(create_app(pipeline, FakeRegistry(accepted), frontend_dir=None))
+    store = Store(Path(tempfile.mkdtemp()) / "api.db")       # outside the fake repo folder
+    return TestClient(create_app(pipeline, FakeRegistry(accepted), frontend_dir=None, store=store))
 
 
 # ---- URL checks ------------------------------------------------------------------
@@ -180,13 +184,43 @@ def test_version_says_if_it_serves_the_accepted_one(python_repo):
 
 def test_feedback(python_repo, capsys):
     client = client_for(FakeGitHub(python_repo))
-    r = client.post("/api/feedback", json={"request_id": "f" * 32, "rating": "down", "comment": "wrong test cmd"})
+    request_id = client.post("/api/generate", json={"repo_url": "https://github.com/o/r"}).json()["request_id"]
+    r = client.post("/api/feedback", json={"request_id": request_id, "rating": "down", "comment": "wrong test cmd"})
     assert r.status_code == 202
     line = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
     assert line["event"] == "feedback" and line["rating"] == "down"
-    assert client.post("/api/feedback", json={"request_id": "f" * 32, "rating": "meh"}).status_code == 422
+    assert client.post("/api/feedback", json={"request_id": "f" * 32, "rating": "up"}).status_code == 404
+    assert client.post("/api/feedback", json={"request_id": request_id, "rating": "meh"}).status_code == 422
     assert client.post("/api/feedback", json={"request_id": "nope", "rating": "up"}).status_code == 422
 
+
+def test_down_rated_generations_are_kept_for_the_dataset(python_repo, tmp_path_factory):
+    store = Store(tmp_path_factory.mktemp("db") / "api.db")
+    client = TestClient(create_app(FakeGitHub(python_repo), FakeRegistry(None), frontend_dir=None, store=store))
+    request_id = client.post("/api/generate", json={"repo_url": "https://github.com/o/r"}).json()["request_id"]
+    client.post("/api/feedback", json={"request_id": request_id, "rating": "down", "comment": "bad"})
+    [row] = store.down_rated()
+    assert row["repo"] == "o/r" and row["comment"] == "bad"
+
+
+def _metric(text, line_start):
+    return [float(l.rsplit(" ", 1)[1]) for l in text.splitlines() if l.startswith(line_start)]
+
+
+def test_metrics(python_repo):
+    accepted = {"prompt_version": "template-v1", "model": "none", "lint_pass_rate": 0.9, "avg_retries": 0.5}
+    client = client_for(FakeGitHub(python_repo), accepted)
+    client.post("/api/generate", json={"repo_url": "https://github.com/o/r"})
+    client.post("/api/generate", json={"repo_url": "https://github.com/o/r"})          # cache hit
+    client.post("/api/generate", json={"repo_url": "https://github.com/o/missing"})    # 404
+    text = client.get("/metrics").text
+    assert _metric(text, 'cigen_requests_total{error="",status="200"}') == [2]
+    assert _metric(text, 'cigen_requests_total{error="repo_not_found",status="404"}') == [1]
+    assert _metric(text, "cigen_cache_hits_total") == [1]
+    assert sum(_metric(text, "cigen_generations_total{")) == 1          # cached answers are not counted twice
+    assert _metric(text, "cigen_generation_seconds_count") == [1]
+    assert _metric(text, 'cigen_baseline{metric="lint_pass_rate"}') == [0.9]
+    assert _metric(text, 'cigen_info{model="none",prompt_version="template-v1"}') == [1]
 
 def test_ready_checks_the_llm_and_its_model(monkeypatch):
     import types

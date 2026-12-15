@@ -11,3 +11,4 @@ dataset/cache/
 evaluation/results/
 evaluation/.clones/
 evaluation/.runok_cache/
+data/

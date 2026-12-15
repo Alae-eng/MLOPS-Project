@@ -34,7 +34,8 @@ COPY prompts/ prompts/
 COPY registry/ registry/
 
 # Not root: the API downloads strangers' repositories.
-RUN useradd --create-home --uid 1001 app
+# data/: the SQLite file of generations + feedback (a volume in docker-compose.yml).
+RUN useradd --create-home --uid 1001 app && mkdir -p /app/data && chown app /app/data
 USER app
 
 ENV PYTHONUNBUFFERED=1 \

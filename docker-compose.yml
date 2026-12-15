@@ -8,11 +8,19 @@
 #    (PowerShell: $env:OLLAMA_URL="http://ollama:11434"; docker compose --profile ollama up --build)
 #    The first start downloads the model (~2 GB) into the "ollama" volume.
 #
-# Only the frontend's port is opened; the api and Ollama stay on the internal network.
+# Monitoring: Grafana http://localhost:3000 (dashboard "CI workflow generator"),
+#             Prometheus http://localhost:9090. Both only reachable from this PC.
+#             Grafana login: admin / $GRAFANA_ADMIN_PASSWORD (set it in .env; default admin).
+#
+# Published images (built by .github/workflows/cd.yml): run without building with
+#   docker compose pull && docker compose up        (IMAGE_TAG=<commit sha> for an exact version)
+#
+# Only the frontend's port is opened to the network; the api and Ollama stay internal.
 
 services:
   frontend:
     build: ./frontend
+    image: ${IMAGE_PREFIX:-ghcr.io/alae-eng/mlops-project}-frontend:${IMAGE_TAG:-latest}
     ports:
       - "8080:80"
     depends_on:
@@ -24,13 +32,44 @@ services:
     build:
       context: .
       dockerfile: api/Dockerfile
+    image: ${IMAGE_PREFIX:-ghcr.io/alae-eng/mlops-project}-api:${IMAGE_TAG:-latest}
     environment:
+      # The CD smoke test sets evaluation.stub_generator (no LLM in GitHub's runner).
+      API_GENERATOR: ${API_GENERATOR:-generator}
       # Default: Ollama on the host machine (option 1 above).
       OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
     extra_hosts:
       - "host.docker.internal:host-gateway"     # makes that name work on Linux too
+    volumes:
+      - api-data:/app/data                        # generations + feedback (SQLite) survive restarts
     restart: unless-stopped
     # healthcheck: defined in api/Dockerfile (GET /api/health)
+
+  # ---- monitoring ----
+  prometheus:
+    image: prom/prometheus:v3.4.0
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:12.0.0
+    depends_on:
+      - prometheus
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/cigen.json
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
 
   # ---- option 2 only (docker compose --profile ollama ...) ----
   ollama:
@@ -58,3 +97,6 @@ services:
 
 volumes:
   ollama:
+  api-data:
+  prometheus:
+  grafana:

@@ -10,9 +10,10 @@ Endpoints (all under /api, so the same paths work behind nginx later):
     GET  /api/version    the generator being served and the version the gate accepted
     GET  /api/health     the process is up (liveness)
     GET  /api/ready      it can work: git, actionlint and the LLM are there (readiness)
+    GET  /metrics        Prometheus metrics (outside /api: nginx does not expose it)
 
 Each /generate and /feedback writes ONE JSON line to the console (logger "api"):
-the monitoring part will read these fields (language, retries, lint, time, version).
+the details of one request. /metrics has the totals; api/store.py keeps generations + ratings.
 If the frontend/ folder exists (running from the project), it is served at /.
 """
 from __future__ import annotations
@@ -29,15 +30,18 @@ from typing import Literal
 
 import requests
 from fastapi import APIRouter, FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
+from prometheus_client import CONTENT_TYPE_LATEST
 from pydantic import BaseModel, Field
 
 from evaluation.lint import find_actionlint
 from registry import Registry
 
 from .config import Settings
+from .metrics import Metrics
 from .pipeline import Pipeline, PipelineError
+from .store import Store
 
 ROOT = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = ROOT / "frontend"
@@ -106,14 +110,16 @@ class ErrorResponse(BaseModel):
 # ---- the app -------------------------------------------------------------------
 
 def create_app(pipeline: Pipeline | None = None, registry: Registry | None = None,
-               frontend_dir: Path | None = FRONTEND_DIR) -> FastAPI:
-    """Tests pass their own pipeline (stub generator, fake GitHub) and registry."""
+               frontend_dir: Path | None = FRONTEND_DIR, store: Store | None = None) -> FastAPI:
+    """Tests pass their own pipeline (stub generator, fake GitHub), registry and store."""
     _setup_logging()
+    s = Settings.from_env()
     if pipeline is None:
-        s = Settings.from_env()
         pipeline = Pipeline(importlib.import_module(s.generator), s.max_concurrent, s.queue_wait_seconds,
                             s.git_timeout_seconds, s.cache_size)
     registry = registry or Registry()
+    store = store or Store(s.db_path)
+    metrics = Metrics()
 
     app = FastAPI(title="CI workflow generator", version="1.0",
                   description="Give a public GitHub Python repository, get a GitHub Actions CI workflow.")
@@ -130,11 +136,15 @@ def create_app(pipeline: Pipeline | None = None, registry: Registry | None = Non
         try:
             result = pipeline.run(body.repo_url)
         except PipelineError as e:
+            metrics.requests.labels(status=str(e.http_status), error=e.code).inc()
             log_event("generate", request_id=request_id, repo_url=body.repo_url, status=e.http_status,
                       error=e.code, message=e.message, total_seconds=round(time.perf_counter() - start, 2),
                       **pipeline.version())
             return JSONResponse(status_code=e.http_status,
                                 content={"request_id": request_id, "error": e.code, "message": e.message})
+        metrics.requests.labels(status="200", error="").inc()
+        metrics.observe_generation(result)
+        store.add_generation(request_id, result)
         d = result["detected"]
         log_event("generate", request_id=request_id, repo=result["repo"], commit=result["commit"], status=200,
                   language=d.get("language"), package_manager=d.get("package_manager"),
@@ -144,8 +154,12 @@ def create_app(pipeline: Pipeline | None = None, registry: Registry | None = Non
                   **result["version"])
         return {"request_id": request_id, **result}
 
-    @api.post("/feedback", status_code=202)
+    @api.post("/feedback", status_code=202, responses={404: {"model": ErrorResponse}})
     def feedback(body: FeedbackRequest):
+        if not store.add_feedback(body.request_id, body.rating, body.comment):
+            return JSONResponse(status_code=404, content={"request_id": body.request_id, "error": "unknown_request",
+                                                          "message": "no generation with this request_id"})
+        metrics.feedback.labels(rating=body.rating).inc()
         log_event("feedback", request_id=body.request_id, rating=body.rating, comment=body.comment,
                   **pipeline.version())
         return {"status": "recorded"}
@@ -187,6 +201,10 @@ def create_app(pipeline: Pipeline | None = None, registry: Registry | None = Non
                   message=str(exc)[:500])
         return JSONResponse(status_code=500, content={"request_id": request_id, "error": "internal_error",
                                                       "message": "unexpected server error"})
+
+    @app.get("/metrics", include_in_schema=False)
+    def prometheus_metrics():
+        return Response(metrics.render(pipeline.version(), registry.current("api")), media_type=CONTENT_TYPE_LATEST)
 
     app.include_router(api)
     if frontend_dir and Path(frontend_dir).is_dir():
