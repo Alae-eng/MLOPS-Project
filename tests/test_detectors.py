@@ -80,7 +80,7 @@ def test_pip_project_with_test_extra(tmp_path):
         dev = ["pytest", "ruff"]
     """})
     d = detect(repo)
-    assert d["install_command"] == "pip install -e .[dev]"
+    assert d["install_command"] == 'pip install -e ".[dev]"'
     assert d["test_command"] == "python -m pytest"
 
 
