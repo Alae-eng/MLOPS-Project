@@ -1,0 +1,98 @@
+# CD: build the Docker images, smoke-test them, publish them to GHCR (~5 min).
+#
+#   pull request          build + smoke test only (a broken Dockerfile is caught before merging)
+#   CI passed on main     build + smoke test + push, tagged <commit sha> and latest
+#
+# It waits for CI (workflow_run), so only tested code, with a generator version the
+# gate accepted (CI runs gate --ci), is published. The images contain prompts/CURRENT:
+# a gate promotion merged into main becomes a new published image.
+# Run the published version anywhere: docker compose pull && docker compose up
+name: CD
+
+on:
+  pull_request:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cd-${{ github.event.workflow_run.head_sha || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build-test-push:
+    # On main: only after a successful CI run started by a push (not by a pull request).
+    if: >-
+      github.event_name == 'pull_request' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write          # push to ghcr.io with the built-in GITHUB_TOKEN (no secret to manage)
+    env:
+      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SHA }}        # the exact commit CI tested
+
+      # GHCR names must be lowercase (Alae-eng/MLOPS-Project -> alae-eng/mlops-project).
+      # docker-compose.yml reads both variables for its image names.
+      - name: Image names
+        run: |
+          echo "IMAGE_PREFIX=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+          echo "IMAGE_TAG=$SHA" >> "$GITHUB_ENV"
+
+      - name: Build images
+        run: docker compose build api frontend
+
+      # Starts the real containers (nginx -> api) and uses them like a user would.
+      # The template generator replaces the LLM: no Ollama here, and the model's quality
+      # is CT's job. This checks the wiring: proxy, git, detectors, actionlint, the image.
+      - name: Smoke test
+        env:
+          API_GENERATOR: evaluation.stub_generator
+        run: |
+          docker compose up -d --wait api frontend
+          curl -fsS http://localhost:8080/ | grep -q '</html>'
+          curl -fsS http://localhost:8080/api/ready
+          # This repo itself: public, Python, and always there.
+          curl -fsS -X POST http://localhost:8080/api/generate \
+            -H 'Content-Type: application/json' \
+            -d "{\"repo_url\": \"https://github.com/${GITHUB_REPOSITORY}\"}" > generate.json
+          jq -e '.lint_ok == true and (.workflow | length > 0)' generate.json
+
+      - name: Container logs (on failure)
+        if: failure()
+        run: docker compose logs api frontend
+
+      - name: Stop containers
+        if: always()
+        run: docker compose down
+
+      - name: Log in to GHCR
+        if: github.event_name == 'workflow_run'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push images (<sha> and latest)
+        if: github.event_name == 'workflow_run'
+        run: |
+          for service in api frontend; do
+            image="$IMAGE_PREFIX-$service"
+            docker push "$image:$SHA"
+            docker tag "$image:$SHA" "$image:latest"
+            docker push "$image:latest"
+          done

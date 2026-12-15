@@ -1,0 +1,8 @@
+# Loads every dashboard JSON in /var/lib/grafana/dashboards at startup (dashboards as code).
+apiVersion: 1
+providers:
+  - name: cigen
+    folder: ""
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

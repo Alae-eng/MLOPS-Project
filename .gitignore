@@ -8,3 +8,4 @@ __pycache__/
 evaluation/.clones/
 tools/
 evaluation/.runok_cache/
+data/

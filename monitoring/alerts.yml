@@ -1,0 +1,37 @@
+# Alert rules. Seen in Prometheus (http://localhost:9090/alerts) and Grafana.
+# Sending them (mail, Slack) would need Alertmanager: not set up in this project.
+groups:
+  - name: cigen
+    rules:
+      # Live rates over the last hour (recording rules: computed once, reused below).
+      - record: cigen:lint_checked:1h
+        expr: sum(increase(cigen_generations_total{lint=~"ok|fail"}[1h]))
+      - record: cigen:lint_pass_rate:1h
+        expr: sum(increase(cigen_generations_total{lint="ok"}[1h])) / cigen:lint_checked:1h
+      - record: cigen:avg_retries:1h
+        expr: sum(increase(cigen_retries_total[1h])) / sum(increase(cigen_generations_total[1h]))
+
+      - alert: ApiDown
+        expr: up{job="api"} == 0
+        for: 1m
+        annotations:
+          summary: "The API does not answer Prometheus"
+
+      - alert: LlmUnavailable
+        expr: sum(increase(cigen_requests_total{error="unavailable"}[5m])) > 0
+        annotations:
+          summary: "Requests failed because the LLM (Ollama) is down or the model is missing"
+
+      # Quality below what CT measured for the accepted version (cigen_baseline, from the
+      # registry), by more than chance explains: 2 standard errors of a rate measured on
+      # n live generations, sqrt(p(1-p)/n). No hand-typed threshold.
+      # Needs at least 10 generations in the hour, so a single bad repo cannot fire it.
+      - alert: LintPassRateBelowBaseline
+        expr: |
+          cigen:lint_pass_rate:1h
+            < scalar(cigen_baseline{metric="lint_pass_rate"})
+              - 2 * sqrt(scalar(cigen_baseline{metric="lint_pass_rate"}) * (1 - scalar(cigen_baseline{metric="lint_pass_rate"})) / cigen:lint_checked:1h)
+          and cigen:lint_checked:1h >= 10
+        for: 15m
+        annotations:
+          summary: "Generated workflows fail lint more often than in CT for this version"
