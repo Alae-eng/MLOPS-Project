@@ -1,0 +1,400 @@
+Using cached httpx-0.29.0-py3-none-any.whl (73 kB)
+Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+Using cached huggingface_hub-2.7.0-py3-none-any.whl (869 kB)
+Downloading huggingface_hub_rvc-0.1.4-py3-none-any.whl (54 kB)
+Downloading icmplib-3.0.4-py3-none-any.whl (30 kB)
+Downloading ijson-3.6.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (150 kB)
+Downloading imageio-2.38.2-py3-none-any.whl (328 kB)
+Downloading imageio_ffmpeg-0.8.2-py3-none-manylinux_2_28_x86_64.whl (68.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 68.0/68.0 MB 4.9 MB/s eta 0:00:00
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading kernels-0.18.3-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.6/2.6 MB 6.1 MB/s eta 0:00:00
+Downloading librosa-1.0.1-py3-none-any.whl (301 kB)
+Downloading loguru-0.8.0-py3-none-any.whl (69 kB)
+Downloading lycoris_lora-4.1.3-py3-none-any.whl (289 kB)
+Downloading lyricsgenius-3.19.0-py3-none-any.whl (52 kB)
+Downloading mutagen-1.48.1-py3-none-any.whl (195 kB)
+Downloading num2words-0.5.14-py3-none-any.whl (163 kB)
+Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+Downloading onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl (27.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 27.8/27.8 MB 5.8 MB/s eta 0:00:00
+Downloading open_clip_torch-4.3.0-py3-none-any.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 6.2 MB/s eta 0:00:00
+Downloading optimum_quanto-0.2.7-py3-none-any.whl (165 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+Downloading peft-0.22.0-py3-none-any.whl (886 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 886.7/886.7 kB 5.6 MB/s eta 0:00:00
+Downloading peft_singlora-0.2.0-py3-none-any.whl (9.6 kB)
+Using cached pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading praat_parselmouth-0.4.7-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (10.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.7/10.7 MB 4.7 MB/s eta 0:00:00
+Downloading prodigy_plus_schedule_free-2.0.1-py3-none-any.whl (24 kB)
+Using cached psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Downloading py3langid-0.4.0-py3-none-any.whl (4.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.6/4.6 MB 5.3 MB/s eta 0:00:00
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Downloading pypinyin-0.55.0-py2.py3-none-any.whl (840 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 840.2/840.2 kB 4.7 MB/s eta 0:00:00
+Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+Using cached safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Downloading scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.6/9.6 MB 2.2 MB/s eta 0:00:00
+Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+Downloading sdnq-0.3.0-py3-none-any.whl (153 kB)
+Downloading sentencepiece-0.2.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (1.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 2.1 MB/s eta 0:00:00
+Downloading skrample-0.7.0-py3-none-any.whl (88 kB)
+Using cached soundfile-0.14.0-py2.py3-none-manylinux_2_28_x86_64.whl (1.3 MB)
+Downloading spacy-3.8.21-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (7.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 2.9 MB/s eta 0:00:00
+Downloading sse_starlette-4.0.0-py3-none-any.whl (23 kB)
+Downloading tensorboard-2.22.0-py3-none-any.whl (5.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 3.2 MB/s eta 0:00:00
+Downloading tiktoken-0.14.0-cp312-cp312-manylinux_2_28_x86_64.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 2.6 MB/s eta 0:00:00
+Using cached tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.4 MB)
+Downloading toml-0.10.2-py2.py3-none-any.whl (16 kB)
+Downloading torch_optimi-0.3.4-py3-none-any.whl (55 kB)
+Using cached torchcodec-1.0.0-py3-none-manylinux_2_27_x86_64.whl (10.0 MB)
+Downloading torchmetrics-1.9.0-py3-none-any.whl (983 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 983.4/983.4 kB 2.7 MB/s eta 0:00:00
+Downloading torchsde-0.2.6-py3-none-any.whl (61 kB)
+Downloading transformers-5.24.1-py3-none-any.whl (13.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.6/13.6 MB 1.1 MB/s eta 0:00:00
+Downloading vector_quantize_pytorch-1.34.1-py3-none-any.whl (66 kB)
+Downloading wandb-0.31.3-py3-none-manylinux_2_28_x86_64.whl (20.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.9/20.9 MB 1.7 MB/s eta 0:00:00
+Downloading cwevals-0.0.1b3-py3-none-any.whl (261 kB)
+Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (827 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 827.3/827.3 kB 4.0 MB/s eta 0:00:00
+Downloading webshart-0.9.12-cp312-abi3-manylinux_2_39_x86_64.whl (13.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.0/13.0 MB 5.2 MB/s eta 0:00:00
+Downloading absl_py-2.5.1-py3-none-any.whl (137 kB)
+Using cached aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Using cached aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Using cached annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+Using cached attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading catalogue-2.0.10-py3-none-any.whl (17 kB)
+Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+Using cached cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Using cached click-8.5.1-py3-none-any.whl (126 kB)
+Downloading confection-1.3.4-py3-none-any.whl (35 kB)
+Downloading cymem-2.0.16-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (274 kB)
+Downloading decorator-5.3.2-py3-none-any.whl (11 kB)
+Using cached dill-0.4.1-py3-none-any.whl (120 kB)
+Using cached einops-0.8.2-py3-none-any.whl (65 kB)
+Downloading einx-0.4.3-py3-none-any.whl (163 kB)
+Downloading email_validator-2.4.0-py3-none-any.whl (36 kB)
+Downloading fastapi_cli-0.0.34-py3-none-any.whl (14 kB)
+Downloading fastar-0.12.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (808 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 808.1/808.1 kB 8.2 MB/s eta 0:00:00
+Using cached frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (242 kB)
+Using cached fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading grpcio-1.86.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 8.9 MB/s eta 0:00:00
+Using cached httpx2-2.18.1-py3-none-any.whl (99 kB)
+Using cached httpcore2-2.18.1-py3-none-any.whl (87 kB)
+Using cached idna-3.22-py3-none-any.whl (70 kB)
+Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading jmespath-1.1.0-py3-none-any.whl (20 kB)
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading julius-0.2.8-py3-none-any.whl (21 kB)
+Downloading lameenc-1.9.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_34_x86_64.whl (187 kB)
+Downloading lazy_loader-0.6-py3-none-any.whl (8.8 kB)
+Downloading lightning_utilities-0.15.3-py3-none-any.whl (31 kB)
+Downloading markdown-3.11.4-py3-none-any.whl (119 kB)
+Downloading msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (475 kB)
+Using cached multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (516 kB)
+Using cached multiprocess-0.70.19-py312-none-any.whl (150 kB)
+Downloading murmurhash-1.0.16-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl (132 kB)
+Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+Downloading numba-0.68.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 11.3 MB/s eta 0:00:00
+Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+Downloading opentelemetry_exporter_otlp_proto_common-1.46.1-py3-none-any.whl (15 kB)
+Downloading opentelemetry_proto-1.46.1-py3-none-any.whl (72 kB)
+Downloading opentelemetry_exporter_otlp_proto_http-1.46.1-py3-none-any.whl (22 kB)
+Downloading opentelemetry_exporter_http_transport-0.67b1-py3-none-any.whl (14 kB)
+Downloading opentelemetry_exporter_otlp_common-0.67b1-py3-none-any.whl (12 kB)
+Downloading opentelemetry_sdk-1.46.1-py3-none-any.whl (143 kB)
+Downloading opentelemetry_semantic_conventions-0.67b1-py3-none-any.whl (223 kB)
+Downloading pooch-1.9.0-py3-none-any.whl (67 kB)
+Using cached platformdirs-4.15.1-py3-none-any.whl (95 kB)
+Downloading preshed-3.0.16-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (982 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 982.6/982.6 kB 10.3 MB/s eta 0:00:00
+Using cached propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (250 kB)
+Using cached protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl (360 kB)
+Using cached pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl (55.0 MB)
+Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+Downloading pydantic_extra_types-2.11.1-py3-none-any.whl (79 kB)
+Downloading pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (848 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 848.8/848.8 kB 9.4 MB/s eta 0:00:00
+Using cached regex-2026.12.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (824 kB)
+Downloading s3transfer-0.19.4-py3-none-any.whl (97 kB)
+Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Downloading soupsieve-4.1.5-py3-none-any.whl (62 kB)
+Downloading soxr-1.2.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (254 kB)
+Downloading spacy_legacy-3.0.12-py2.py3-none-any.whl (29 kB)
+Downloading spacy_loggers-1.0.5-py3-none-any.whl (22 kB)
+Downloading sphn-0.2.1-cp312-cp312-manylinux_2_24_x86_64.whl (18.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.1/18.1 MB 11.4 MB/s eta 0:00:00
+Downloading srsly-2.5.6-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 10.6 MB/s eta 0:00:00
+Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+Downloading tensorboard_data_server-0.7.2-py3-none-manylinux_2_31_x86_64.whl (6.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 12.4 MB/s eta 0:00:00
+Downloading thinc-10.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 11.7 MB/s eta 0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading timm-1.0.32-py3-none-any.whl (2.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.8/2.8 MB 12.2 MB/s eta 0:00:00
+Using cached tomlkit-0.15.3-py3-none-any.whl (55 kB)
+Using cached torch-2.15.0-cp312-cp312-manylinux_2_28_x86_64.whl (539.2 MB)
+Using cached cuda_toolkit-13.2.2-py2.py3-none-any.whl (2.6 kB)
+Using cached nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_x86_64.whl (519.2 MB)
+Using cached nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl (170.1 MB)
+Using cached nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl (216.0 MB)
+Using cached nvidia_nvshmem_cu13-3.7.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (135.4 MB)
+Using cached nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_x86_64.whl (404.9 MB)
+Using cached nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_x86_64.whl (12.0 MB)
+Using cached nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (47.0 MB)
+Using cached nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+Using cached nvidia_cufft-12.2.0.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218.3 MB)
+Using cached nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_x86_64.whl (1.4 MB)
+Using cached nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_x86_64.whl (227.9 MB)
+Using cached nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (151.0 MB)
+Using cached nvidia_nvtx-13.2.86-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (153 kB)
+Downloading torch_einops_utils-0.2.11-py3-none-any.whl (39 kB)
+Using cached torchaudio-2.11.1-py3-none-manylinux_2_28_x86_64.whl (1.8 MB)
+Using cached tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading trampoline-0.1.2-py3-none-any.whl (5.2 kB)
+Using cached typer-0.29.3-py3-none-any.whl (121 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+Downloading uvicorn-0.57.0-py3-none-any.whl (89 kB)
+Downloading wasabi-1.1.3-py3-none-any.whl (27 kB)
+Downloading weasel-1.1.0-py3-none-any.whl (55 kB)
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Using cached xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (472 kB)
+Using cached yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+Downloading av-19.1.0-cp312-abi3-manylinux_2_28_x86_64.whl (29.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.6/29.6 MB 10.9 MB/s eta 0:00:00
+Downloading flatbuffers-26.12.11-py3-none-any.whl (30 kB)
+Downloading ftfy-6.3.1-py3-none-any.whl (44 kB)
+Downloading importlib_metadata-10.2.0-py3-none-any.whl (34 kB)
+Downloading ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (183 kB)
+Downloading seaborn-0.13.2-py3-none-any.whl (294 kB)
+Downloading torchvision-0.29.2-py3-none-manylinux_2_28_x86_64.whl (7.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.6/7.6 MB 12.1 MB/s eta 0:00:00
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading blis-1.3.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (14.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.3/14.3 MB 12.4 MB/s eta 0:00:00
+Downloading cloudpathlib-0.26.0-py3-none-any.whl (66 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Using cached cuda_bindings-13.5.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (8.4 MB)
+Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+Downloading dnspython-2.9.2-py3-none-any.whl (360 kB)
+Downloading fastapi_cloud_cli-0.29.2-py3-none-any.whl (110 kB)
+Downloading googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
+Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (552 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 552.8/552.8 kB 13.8 MB/s eta 0:00:00
+Downloading lazy_importer-0.1.0-py3-none-any.whl (12 kB)
+Downloading llvmlite-0.50.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (59.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.7/59.7 MB 9.9 MB/s eta 0:00:00
+Using cached markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 3.4 MB/s eta 0:00:00
+Using cached networkx-3.7-py3-none-any.whl (2.1 MB)
+Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Using cached rich-15.0.0-py3-none-any.whl (310 kB)
+Downloading rich_toolkit-0.20.6-py3-none-any.whl (39 kB)
+Using cached shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+Downloading smart_open-10.0.4-py3-none-any.whl (77 kB)
+Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Using cached triton-3.9.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (285.7 MB)
+Using cached truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading uvloop-0.24.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 2.9 MB/s eta 0:00:00
+Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+Downloading frozendict-2.5.1-py3-none-any.whl (18 kB)
+Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+Using cached sniffio-1.3.1-py3-none-any.whl (10 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading agent_detector-2.0.0-py3-none-any.whl (9.4 kB)
+Using cached contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (383 kB)
+Downloading cuda_pathfinder-1.10.0-py3-none-any.whl (64 kB)
+Using cached cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading detect_installer-0.2.1-py3-none-any.whl (5.4 kB)
+Using cached fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+Using cached kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+Using cached markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Using cached nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (47.3 MB)
+Using cached pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading rignore-0.8.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (927 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 927.8/927.8 kB 3.0 MB/s eta 0:00:00
+Downloading sentry_sdk-3.1.0-py3-none-any.whl (482 kB)
+Using cached nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.1 MB)
+Downloading wrapt-2.5.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (250 kB)
+Using cached mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Building wheels for collected packages: simpletuner, atomicwrites, iterutils, mup, docopt
+  Building editable for simpletuner (pyproject.toml): started
+  Building editable for simpletuner (pyproject.toml): finished with status 'done'
+  Created wheel for simpletuner: filename=simpletuner-5.1.0-0.editable-py3-none-any.whl size=27027 sha256=df36f1c8f39b2facd1d07d2d726c0c8bbfd4ad074490fdd823ac22256eae5189
+  Stored in directory: /tmp/pip-ephem-wheel-cache-_naj0pr8/wheels/35/4e/3d/0b406d92f6c99dbca74e87be689c4175d2dee15adb9064fcc1
+  Building wheel for atomicwrites (pyproject.toml): started
+  Building wheel for atomicwrites (pyproject.toml): finished with status 'done'
+  Created wheel for atomicwrites: filename=atomicwrites-1.4.1-py2.py3-none-any.whl size=7019 sha256=101649f7bd423abe0f4bd834ab443abf351be22d52de3089f005616d33bb21cf
+  Stored in directory: /cache/pip/wheels/6b/37/a4/ae30755673c2d1e07228f13b4491fcaef62438f771d5012d07
+  Building wheel for iterutils (pyproject.toml): started
+  Building wheel for iterutils (pyproject.toml): finished with status 'done'
+  Created wheel for iterutils: filename=iterutils-0.1.6-py3-none-any.whl size=3785 sha256=76faa9dd2d66bdc5ee7b48fba6e024a513c3f7b8af642c197090617f55b894a6
+  Stored in directory: /cache/pip/wheels/f5/ac/de/0caed69fdae96d6000fe47903aea2eba4a9bf490c25254ef3c
+  Building wheel for mup (pyproject.toml): started
+  Building wheel for mup (pyproject.toml): finished with status 'done'
+  Created wheel for mup: filename=mup-1.0.0-py3-none-any.whl size=23718 sha256=399cf2525650633e67885ecaa0ff9fb599c007391e0e9678fdbfc59296927daa
+  Stored in directory: /cache/pip/wheels/05/d2/b3/6c9337d770160e18d95735f139be998987fd43a23fb8126dfb
+  Building wheel for docopt (pyproject.toml): started
+  Building wheel for docopt (pyproject.toml): finished with status 'done'
+  Created wheel for docopt: filename=docopt-0.6.2-py2.py3-none-any.whl size=13781 sha256=9d88cd55b4e4141a260e1af47a011285fc2fbf68585a778c683174565b4fe1eb
+  Stored in directory: /cache/pip/wheels/1a/bf/a1/4cee4f7678c68c5875ca89eaccf460593539805c3906722228
+Successfully built simpletuner atomicwrites iterutils mup docopt
+Installing collected packages: trampoline, nvidia-nvjitlink, nvidia-cusparselt-cu13, mpmath, iterutils, hangul-romanize, flatbuffers, docopt, cuda-toolkit, zipp, xxhash, wrapt, websockets, wcwidth, wasabi, uvloop, urllib3, tzdata, typing_extensions, truststore, triton, tqdm, torchcodec, tomlkit, toml, threadpoolctl, tensorboard-data-server, sympy, sphn, spacy-loggers, spacy-legacy, soupsieve, sniffio, shellingham, setuptools, sentencepiece, safetensors, rignore, regex, pyyaml, python-multipart, python-dotenv, pypinyin, pyparsing, pygments, pycparser, pyarrow, psutil, protobuf, propcache, pluggy, platformdirs, pillow, packaging, nvidia-nvtx, nvidia-nccl-cu13, nvidia-cusparse, nvidia-cufile, nvidia-cufft, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-cccl, numpy, num2words, ninja, networkx, narwhals, mutagen, murmurhash, multidict, msgpack, mdurl, MarkupSafe, markdown, loguru, llvmlite, lazy-importer, lameenc, kiwisolver, jmespath, iniconfig, imageio-ffmpeg, ijson, idna, icmplib, httptools, hf-xet, h11, fsspec, frozenlist, frozendict, fonttools, filelock, fastar, einops, dnspython, distro, dill, detect-installer, decorator, cymem, cycler, cuda-pathfinder, confection, colorama, cloudpickle, cloudpathlib, click, charset_normalizer, certifi, catalogue, av, attrs, atomicwrites, annotated-types, annotated-doc, aiosqlite, aiohappyeyeballs, agent-detector, absl-py, yarl, werkzeug, webshart, uvicorn, typing-inspection, trainingsample, srsly, soxr, smart-open, skrample, sentry-sdk, scipy, requests, python-dateutil, pytest, pydantic-core, py3langid, preshed, praat-parselmouth, opentelemetry-proto, opentelemetry-api, onnxruntime, nvidia-nvshmem-cu13, nvidia-cublas, numba, multiprocess, markdown-it-py, lightning-utilities, lazy_loader, joblib, jinja2, importlib_metadata, imageio, httpcore2, httpcore, grpcio, googleapis-common-protos, ftfy, faiss-cpu, email-validator, einx, cuda-bindings, contourpy, cffi, blis, beautifulsoup4, anyio, aiosignal, watchfiles, tiktoken, tensorboard, starlette, soundfile, scikit-learn, rich, pydantic, pooch, pandas, opentelemetry-semantic-conventions, opentelemetry-exporter-otlp-proto-common, opentelemetry-exporter-http-transport, nvidia-cusolver, nvidia-cudnn-cu13, matplotlib, lyricsgenius, httpx2, httpx, cryptography, botocore, aiohttp, typer, thinc, sse-starlette, seaborn, s3transfer, rich-toolkit, pydantic-settings, pydantic-extra-types, opentelemetry-sdk, librosa, huggingface-hub, fastapi, cwevals, weasel, wandb, torch, tokenizers, opentelemetry-exporter-otlp-common, kernels, fastapi-cloud-cli, fastapi-cli, diffusers, datasets, boto3, transformers, torchvision, torchsde, torchmetrics, torchaudio, torch-optimi, torch-einops-utils, spacy, prodigy-plus-schedule-free, optimum-quanto, opentelemetry-exporter-otlp-proto-http, lycoris-lora, julius, accelerate, vector-quantize-pytorch, timm, sdnq, peft, mup, huggingface-hub-rvc, demucs, peft-singlora, open-clip-torch, simpletuner
+Successfully installed MarkupSafe-3.0.4 absl-py-2.5.1 accelerate-1.16.0 agent-detector-2.0.0 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 aiosqlite-0.22.1 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 atomicwrites-1.4.1 attrs-26.1.0 av-19.1.0 beautifulsoup4-4.15.0 blis-1.3.4 boto3-1.45.0 botocore-1.45.0 catalogue-2.0.10 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cloudpathlib-0.26.0 cloudpickle-3.1.3 colorama-0.4.6 confection-1.3.4 contourpy-1.4.0 cryptography-51.0.1 cuda-bindings-13.5.1 cuda-pathfinder-1.10.0 cuda-toolkit-13.2.2 cwevals-0.0.1b3 cycler-0.12.1 cymem-2.0.16 datasets-5.2.0 decorator-5.3.2 demucs-4.1.0 detect-installer-0.2.1 diffusers-0.43.0 dill-0.4.1 distro-1.9.0 dnspython-2.9.2 docopt-0.6.2 einops-0.8.2 einx-0.4.3 email-validator-2.4.0 faiss-cpu-1.16.1 fastapi-0.168.1 fastapi-cli-0.0.34 fastapi-cloud-cli-0.29.2 fastar-0.12.0 filelock-4.6.1 flatbuffers-26.12.11 fonttools-4.69.1 frozendict-2.5.1 frozenlist-1.8.0 fsspec-2026.9.0 ftfy-6.3.1 googleapis-common-protos-1.76.0 grpcio-1.86.1 h11-0.16.0 hangul-romanize-0.1.0 hf-xet-1.8.2 httpcore-1.0.9 httpcore2-2.18.1 httptools-0.9.0 httpx-0.29.0 httpx2-2.18.1 huggingface-hub-2.7.0 huggingface-hub-rvc-0.1.4 icmplib-3.0.4 idna-3.22 ijson-3.6.0 imageio-2.38.2 imageio-ffmpeg-0.8.2 importlib_metadata-10.2.0 iniconfig-2.3.1 iterutils-0.1.6 jinja2-3.1.6 jmespath-1.1.0 joblib-1.6.0 julius-0.2.8 kernels-0.18.3 kiwisolver-1.5.1 lameenc-1.9.0 lazy-importer-0.1.0 lazy_loader-0.6 librosa-1.0.1 lightning-utilities-0.15.3 llvmlite-0.50.0 loguru-0.8.0 lycoris-lora-4.1.3 lyricsgenius-3.19.0 markdown-3.11.4 markdown-it-py-4.3.0 matplotlib-3.11.2 mdurl-0.1.2 mpmath-1.3.0 msgpack-1.2.4 multidict-7.2.1 multiprocess-0.70.19 mup-1.0.0 murmurhash-1.0.16 mutagen-1.48.1 narwhals-2.31.0 networkx-3.7 ninja-1.13.2 num2words-0.5.14 numba-0.68.1 numpy-2.5.5 nvidia-cublas-13.4.1.3 nvidia-cuda-cccl-13.3.5.0.6 nvidia-cuda-cupti-13.2.86 nvidia-cuda-nvrtc-13.2.86 nvidia-cuda-runtime-13.2.86 nvidia-cudnn-cu13-9.26.0.51 nvidia-cufft-12.2.0.57 nvidia-cufile-1.17.1.22 nvidia-cusolver-12.2.0.11 nvidia-cusparse-12.7.10.12 nvidia-cusparselt-cu13-0.8.1 nvidia-nccl-cu13-2.30.7 nvidia-nvjitlink-13.5.79 nvidia-nvshmem-cu13-3.7.2 nvidia-nvtx-13.2.86 onnxruntime-1.32.0 open-clip-torch-4.3.0 opentelemetry-api-1.46.1 opentelemetry-exporter-http-transport-0.67b1 opentelemetry-exporter-otlp-common-0.67b1 opentelemetry-exporter-otlp-proto-common-1.46.1 opentelemetry-exporter-otlp-proto-http-1.46.1 opentelemetry-proto-1.46.1 opentelemetry-sdk-1.46.1 opentelemetry-semantic-conventions-0.67b1 optimum-quanto-0.2.7 packaging-26.4 pandas-3.1.2 peft-0.22.0 peft-singlora-0.2.0 pillow-13.0.0 platformdirs-4.15.1 pluggy-1.7.0 pooch-1.9.0 praat-parselmouth-0.4.7 preshed-3.0.16 prodigy-plus-schedule-free-2.0.1 propcache-0.5.4 protobuf-7.37.0 psutil-7.2.2 py3langid-0.4.0 pyarrow-26.0.1 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-extra-types-2.11.1 pydantic-settings-2.16.4 pygments-2.21.0 pyparsing-3.3.3 pypinyin-0.55.0 pytest-9.2.0 python-dateutil-4.0.0 python-dotenv-1.2.4 python-multipart-0.0.34 pyyaml-6.0.5 regex-2026.12.10 requests-2.34.2 rich-15.0.0 rich-toolkit-0.20.6 rignore-0.8.1 s3transfer-0.19.4 safetensors-0.8.0 scikit-learn-1.10.0 scipy-1.18.1 sdnq-0.3.0 seaborn-0.13.2 sentencepiece-0.2.3 sentry-sdk-3.1.0 setuptools-84.2.1 shellingham-1.5.4 simpletuner-5.1.0 skrample-0.7.0 smart-open-10.0.4 sniffio-1.3.1 soundfile-0.14.0 soupsieve-4.1.5 soxr-1.2.0 spacy-3.8.21 spacy-legacy-3.0.12 spacy-loggers-1.0.5 sphn-0.2.1 srsly-2.5.6 sse-starlette-4.0.0 starlette-1.10.0 sympy-1.14.0 tensorboard-2.22.0 tensorboard-data-server-0.7.2 thinc-10.0.0 threadpoolctl-3.8.0 tiktoken-0.14.0 timm-1.0.32 tokenizers-0.23.3 toml-0.10.2 tomlkit-0.15.3 torch-2.15.0 torch-einops-utils-0.2.11 torch-optimi-0.3.4 torchaudio-2.11.1 torchcodec-1.0.0 torchmetrics-1.9.0 torchsde-0.2.6 torchvision-0.29.2 tqdm-4.70.1 trainingsample-0.4.0 trampoline-0.1.2 transformers-5.24.1 triton-3.9.0 truststore-0.10.5 typer-0.29.3 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.1 uvicorn-0.57.0 uvloop-0.24.0 vector-quantize-pytorch-1.34.1 wandb-0.31.3 wasabi-1.1.3 watchfiles-1.3.0 wcwidth-0.9.6 weasel-1.1.0 webshart-0.9.12 websockets-17.4 werkzeug-3.1.9 wrapt-2.5.2 xxhash-4.1.0 yarl-1.25.1 zipp-4.1.2
+##runok step 0 exit 0
+##runok step 1 start
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/runner/work/repo
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.15.1
+collected 7811 items / 7 errors
+
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/test_htmx_behavior.py _________________
+ImportError while importing test module '/home/runner/work/repo/tests/test_htmx_behavior.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_htmx_behavior.py:8: in <module>
+    from selenium.common.exceptions import TimeoutException
+E   ModuleNotFoundError: No module named 'selenium'
+__________ ERROR collecting tests/test_torchao_operator_integrity.py ___________
+ImportError while importing test module '/home/runner/work/repo/tests/test_torchao_operator_integrity.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+[1m[31m/usr/local/lib/python3.12/importlib/__init__.py[0m:90: in import_module
+    [0m[94mreturn[39;49;00m _bootstrap._gcd_import(name[level:], package, level)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mtests/test_torchao_operator_integrity.py[0m:7: in <module>
+    [0m[94mfrom[39;49;00m[90m [39;49;00m[04m[96msimpletuner[39;49;00m[04m[96m.[39;49;00m[04m[96mhelpers[39;49;00m[04m[96m.[39;49;00m[04m[96mtraining[39;49;00m[04m[96m.[39;49;00m[04m[96mquantisation[39;49;00m[90m [39;49;00m[94mimport[39;49;00m torchao_workarounds[90m[39;49;00m
+[1m[31msimpletuner/helpers/training/quantisation/torchao_workarounds.py[0m:6: in <module>
+    [0m[94mfrom[39;49;00m[90m [39;49;00m[04m[96mtorchao[39;49;00m[04m[96m.[39;49;00m[04m[96mprototype[39;49;00m[04m[96m.[39;49;00m[04m[96mquantized_training[39;49;00m[04m[96m.[39;49;00m[04m[96mint8[39;49;00m[90m [39;49;00m[94mimport[39;49;00m Int8QuantizedTrainingLinearWeight[90m[39;49;00m
+[1m[31mE   ModuleNotFoundError: No module named 'torchao.prototype'; 'torchao' is not a package[0m
+______________ ERROR collecting tests/test_training_report_e2e.py ______________
+ImportError while importing test module '/home/runner/work/repo/tests/test_training_report_e2e.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+[1m[31m/usr/local/lib/python3.12/importlib/__init__.py[0m:90: in import_module
+    [0m[94mreturn[39;49;00m _bootstrap._gcd_import(name[level:], package, level)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mtests/test_training_report_e2e.py[0m:10: in <module>
+    [0m[94mfrom[39;49;00m[90m [39;49;00m[04m[96mselenium[39;49;00m[90m [39;49;00m[94mimport[39;49;00m webdriver[90m[39;49;00m
+[1m[31mE   ModuleNotFoundError: No module named 'selenium'[0m
+____________ ERROR collecting tests/test_webui_cloudflare_access.py ____________
+ImportError while importing test module '/home/runner/work/repo/tests/test_webui_cloudflare_access.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+[1m[31m/usr/local/lib/python3.12/importlib/__init__.py[0m:90: in import_module
+    [0m[94mreturn[39;49;00m _bootstrap._gcd_import(name[level:], package, level)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mtests/test_webui_cloudflare_access.py[0m:1: in <module>
+    [0m[94mfrom[39;49;00m[90m [39;49;00m[04m[96mselenium[39;49;00m[04m[96m.[39;49;00m[04m[96mwebdriver[39;49;00m[04m[96m.[39;49;00m[04m[96mcommon[39;49;00m[04m[96m.[39;49;00m[04m[96mby[39;49;00m[90m [39;49;00m[94mimport[39;49;00m By[90m[39;49;00m
+[1m[31mE   ModuleNotFoundError: No module named 'selenium'[0m
+___________________ ERROR collecting tests/test_webui_e2e.py ___________________
+ImportError while importing test module '/home/runner/work/repo/tests/test_webui_e2e.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+[1m[31m/usr/local/lib/python3.12/importlib/__init__.py[0m:90: in import_module
+    [0m[94mreturn[39;49;00m _bootstrap._gcd_import(name[level:], package, level)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mtests/test_webui_e2e.py[0m:15: in <module>
+    [0m[94mfrom[39;49;00m[90m [39;49;00m[04m[96mselenium[39;49;00m[04m[96m.[39;49;00m[04m[96mcommon[39;49;00m[04m[96m.[39;49;00m[04m[96mexceptions[39;49;00m[90m [39;49;00m[94mimport[39;49;00m StaleElementReferenceException, TimeoutException[90m[39;49;00m
+[1m[31mE   ModuleNotFoundError: No module named 'selenium'[0m
+____________ ERROR collecting tests/test_webui_environment_gpus.py _____________
+ImportError while importing test module '/home/runner/work/repo/tests/test_webui_environment_gpus.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+[1m[31m/usr/local/lib/python3.12/importlib/__init__.py[0m:90: in import_module
+    [0m[94mreturn[39;49;00m _bootstrap._gcd_import(name[level:], package, level)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mtests/test_webui_environment_gpus.py[0m:1: in <module>
+    [0m[94mfrom[39;49;00m[90m [39;49;00m[04m[96mselenium[39;49;00m[04m[96m.[39;49;00m[04m[96mwebdriver[39;49;00m[04m[96m.[39;49;00m[04m[96mcommon[39;49;00m[04m[96m.[39;49;00m[04m[96mby[39;49;00m[90m [39;49;00m[94mimport[39;49;00m By[90m[39;49;00m
+[1m[31mE   ModuleNotFoundError: No module named 'selenium'[0m
+________________ ERROR collecting tests/test_webui_r2_picker.py ________________
+ImportError while importing test module '/home/runner/work/repo/tests/test_webui_r2_picker.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+[1m[31m/usr/local/lib/python3.12/importlib/__init__.py[0m:90: in import_module
+    [0m[94mreturn[39;49;00m _bootstrap._gcd_import(name[level:], package, level)[90m[39;49;00m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mtests/test_webui_r2_picker.py[0m:3: in <module>
+    [0m[94mfrom[39;49;00m[90m [39;49;00m[04m[96mselenium[39;49;00m[04m[96m.[39;49;00m[04m[96mwebdriver[39;49;00m[04m[96m.[39;49;00m[04m[96mcommon[39;49;00m[04m[96m.[39;49;00m[04m[96mby[39;49;00m[90m [39;49;00m[94mimport[39;49;00m By[90m[39;49;00m
+[1m[31mE   ModuleNotFoundError: No module named 'selenium'[0m
+=============================== warnings summary ===============================
+../../../../usr/local/lib/python3.12/site-packages/opentelemetry/_logs/__init__.py:27
+  /usr/local/lib/python3.12/site-packages/opentelemetry/_logs/__init__.py:27: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    warnings.warn(
+
+simpletuner/__init__.py:123
+  /home/runner/work/repo/simpletuner/__init__.py:123: UserWarning: Cannot import flash_attn, install flash_attn to use Flash2Varlen attention for better performance
+    return _original_warn(message, *args, **kwargs)
+
+simpletuner/__init__.py:123
+  /home/runner/work/repo/simpletuner/__init__.py:123: UserWarning: Cannot import triton, install triton to use fused RMSNorm for better performance
+    return _original_warn(message, *args, **kwargs)
+
+simpletuner/__init__.py:123
+  /home/runner/work/repo/simpletuner/__init__.py:123: UserWarning: Cannot import flash_attn, install flash_attn to use fused SwiGLU for better performance
+    return _original_warn(message, *args, **kwargs)
+
+simpletuner/__init__.py:123
+  /home/runner/work/repo/simpletuner/__init__.py:123: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    return _original_warn(message, *args, **kwargs)
+
+../../../../usr/local/lib/python3.12/site-packages/torch/amp/autocast_mode.py:285
+  /usr/local/lib/python3.12/site-packages/torch/amp/autocast_mode.py:285: UserWarning: CUDA is not available or torch_xla is imported. Disabling autocast.
+    warnings.warn(
+
+../../../../usr/local/lib/python3.12/site-packages/torch/amp/autocast_mode.py:304
+  /usr/local/lib/python3.12/site-packages/torch/amp/autocast_mode.py:304: UserWarning: In CPU autocast, but the target dtype is not supported. Disabling autocast.
+  CPU Autocast only supports dtypes of torch.bfloat16, torch.float16 currently.
+    warnings.warn(error_message, stacklevel=2)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_htmx_behavior.py
+ERROR tests/test_torchao_operator_integrity.py
+ERROR tests/test_training_report_e2e.py
+ERROR tests/test_webui_cloudflare_access.py
+ERROR tests/test_webui_e2e.py
+ERROR tests/test_webui_environment_gpus.py
+ERROR tests/test_webui_r2_picker.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 7 errors during collection !!!!!!!!!!!!!!!!!!!!
+======================== 7 warnings, 7 errors in 42.85s ========================
+##runok step 1 exit 2

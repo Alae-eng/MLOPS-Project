@@ -1,3 +1,4 @@
 {"at": "2026-12-13T22:19:55Z", "action": "promote", "experiment_id": "20261213-221955__v2__qwen2.5-coder-3b__dev", "prompt_version": "v2", "model": "qwen2.5-coder:3b", "lint_pass_rate": 1.0, "reason": "passed gate"}
 {"at": "2026-12-14T00:27:44Z", "action": "promote", "track": "repair", "experiment_id": "20261214-001319__v3__qwen2.5-coder-3b__repair-v1-max3__dev", "prompt_version": "v3", "model": "qwen2.5-coder:3b", "lint_pass_rate": 1.0, "reason": "passed gate"}
 {"at": "2026-12-14T00:27:45Z", "action": "promote", "track": "repair", "experiment_id": "20261214-002745__v3__qwen2.5-coder-3b__repair-v2-max3__dev", "prompt_version": "v3", "model": "qwen2.5-coder:3b", "lint_pass_rate": 1.0, "reason": "passed gate"}
+{"at": "2026-12-14T21:53:05Z", "action": "promote", "track": "repair", "experiment_id": "20261214-144651__v3__qwen2.5-coder-3b__repair-v4-max4__dev", "prompt_version": "v3", "model": "qwen2.5-coder:3b", "lint_pass_rate": 1.0, "reason": "passed gate"}

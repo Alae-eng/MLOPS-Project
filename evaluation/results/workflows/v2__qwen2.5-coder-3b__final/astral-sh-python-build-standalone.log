@@ -1,0 +1,68 @@
+##runok clone start
+##runok clone exit 0
+##runok step 0 start
+Collecting uv
+  Using cached uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)
+Using cached uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (18.2 MB)
+Installing collected packages: uv
+Successfully installed uv-0.13.15
+##runok step 0 exit 0
+##runok step 1 start
+Using CPython 3.14.11 interpreter at: /usr/local/bin/python3.14
+Creating virtual environment at: .venv
+Resolved 44 packages in 0.58ms
+   Building python-build-standalone @ file:///home/runner/work/repo
+      Built python-build-standalone @ file:///home/runner/work/repo
+Prepared 8 packages in 6.07s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 16 packages in 38ms
+ + astral-yaml==0.0.7
+ + attrs==26.1.0
+ + certifi==2026.10.19
+ + charset-normalizer==3.4.6
+ + docker==7.1.0
+ + idna==3.20
+ + jinja2==3.1.6
+ + jsonschema==4.24.1
+ + jsonschema-specifications==2025.9.1
+ + junitparser==4.0.2
+ + markupsafe==3.0.3
+ + python-build-standalone==0.1.0 (from file:///home/runner/work/repo)
+ + referencing==0.37.0
+ + requests==2.34.2
+ + rpds-py==0.30.0
+ + urllib3==2.8.0
+##runok step 1 exit 0
+##runok step 2 start
+............error: patch failed: changed.txt:1
+error: changed.txt: patch does not apply
+.error: patch failed: source.txt:1
+error: source.txt: patch does not apply
+..
+----------------------------------------------------------------------
+Ran 15 tests in 0.114s
+
+OK
+compressing Python archive to /tmp/tmpvzb08f7g/small.tar.zst
+/tmp/tmpvzb08f7g/small.tar.zst has SHA256 861b2bc3b2b0928d66a96eba367e91c2510316c7e6438764ab39c5887fdf4c75
+compressing Python archive to /tmp/tmpvzb08f7g/fast.tar.zst
+/tmp/tmpvzb08f7g/fast.tar.zst has SHA256 d2ce1dce3aff08ffcd363e9cb1c3e6af0d631abdd90e70d3a41476d5cf6b7b59
+compressing Python archive to /tmp/tmpsph0ez8j/default.tar.zst
+/tmp/tmpsph0ez8j/default.tar.zst has SHA256 993a4288ee2e29b81844002d0634e5ae2d0d86c1c5d1b6e1e11ed6ceafef7db5
+compressing Python archive to /tmp/tmpsph0ez8j/small.tar.zst
+/tmp/tmpsph0ez8j/small.tar.zst has SHA256 993a4288ee2e29b81844002d0634e5ae2d0d86c1c5d1b6e1e11ed6ceafef7db5
+compressing Python archive to /tmp/tmptv9h83xb/distribution.tar.zst
+/tmp/tmptv9h83xb/distribution.tar.zst has SHA256 c5e2fc41b0f5566b898e5297edffd4e89c48b013d8407880baa9ff5561afd38d
+staged 2 release artifacts and SHA256SUMS
+verified 2 release archives against SHA256SUMS
+missing release artifact: cpython-3.12.10-x86_64-unknown-linux-gnu-install_only-20260324T1200.tar.gz
+None> applying change.patch to /tmp/tmpbleiz3e0
+None> applying change.patch to /tmp/tmp1ax7t_oi
+None> applying change.patch to /tmp/tmp6wkkcs8a/source tree
+None> applying change.patch to /tmp/tmprnytw4y4/source tree
+None> applying change.patch to /tmp/tmp5_s08e_l/source tree
+None> applying change.patch to /tmp/tmpqoerww9s/source tree
+##runok step 2 exit 0
+##runok done

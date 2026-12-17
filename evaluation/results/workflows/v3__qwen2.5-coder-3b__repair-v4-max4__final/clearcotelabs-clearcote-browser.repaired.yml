@@ -1,0 +1,28 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Update package index
+        run: sudo apt-get update
+      - name: Install pip
+        run: sudo apt-get install -y python3-pip
+      - name: Install pytest
+        run: pip install pytest
+      - name: Install SDK
+        run: pip install -e sdk/python
+      - name: Install MCP
+        run: pip install -e mcp anyio
+      - name: Run tests
+        run: python -m pytest
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build Docker image
+        run: docker build -t app .

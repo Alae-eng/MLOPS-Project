@@ -1,0 +1,153 @@
+##runok clone start
+##runok clone exit 0
+##runok step 0 start
+Collecting uv
+  Using cached uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)
+Using cached uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (18.2 MB)
+Installing collected packages: uv
+Successfully installed uv-0.13.15
+##runok step 0 exit 0
+##runok step 1 start
+Using CPython 3.12.16 interpreter at: /usr/local/bin/python3
+Creating virtual environment at: .venv
+Resolved 73 packages in 3.74s
+   Building nngeometry @ file:///home/runner/work/repo
+      Built nngeometry @ file:///home/runner/work/repo
+Downloading torch (199.8MiB)
+Downloading jedi (4.7MiB)
+Downloading numpy (15.0MiB)
+Downloading fonttools (6.4MiB)
+Downloading debugpy (3.8MiB)
+Downloading matplotlib (9.4MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading torchvision (1.6MiB)
+ Downloaded torchvision
+ Downloaded torch
+ Downloaded kiwisolver
+ Downloaded debugpy
+ Downloaded jedi
+ Downloaded fonttools
+ Downloaded matplotlib
+ Downloaded numpy
+Prepared 28 packages in 38.88s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 63 packages in 9.07s
+ + asttokens==3.0.2
+ + certifi==2026.11.20
+ + charset-normalizer==3.5.3
+ + comm==0.2.3
+ + contourpy==1.4.0
+ + coverage==7.18.0
+ + cycler==0.12.1
+ + debugpy==1.8.22
+ + execnet==2.1.2
+ + executing==2.3.0
+ + filelock==4.6.1
+ + fonttools==4.69.1
+ + fsspec==2026.9.0
+ + idna==3.22
+ + iniconfig==2.3.1
+ + ipykernel==7.4.0
+ + ipython==9.19.1
+ + ipython-pygments-lexers==1.2.0
+ + jedi==0.20.2
+ + jinja2==3.1.6
+ + jupyter-client==8.10.0
+ + jupyter-core==5.9.1
+ + kiwisolver==1.5.1
+ + markupsafe==3.0.4
+ + matplotlib==3.11.2
+ + matplotlib-inline==0.2.2
+ + mnist1d==0.0.2.post1
+ + mpmath==1.3.0
+ + nest-asyncio2==1.7.4
+ + networkx==3.7
+ + nngeometry==0.0.0.dev1 (from file:///home/runner/work/repo)
+ + numpy==2.5.5
+ + packaging==26.4
+ + parso==0.8.8
+ + pexpect==4.9.0
+ + pillow==13.0.0
+ + platformdirs==4.15.1
+ + pluggy==1.7.0
+ + prompt-toolkit==3.0.53
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.4
+ + pygments==2.21.0
+ + pyparsing==3.3.3
+ + pytest==9.2.0
+ + pytest-cov==7.1.0
+ + pytest-xdist==3.9.0
+ + python-dateutil==4.0.0
+ + pyzmq==27.3.0
+ + requests==2.34.2
+ + scipy==1.18.1
+ + setuptools==84.2.1
+ + stack-data==0.6.3
+ + sympy==1.14.0
+ + torch==2.15.0+cpu
+ + torchvision==0.29.2+cpu
+ + tornado==6.6.2
+ + tqdm==4.70.1
+ + traitlets==5.16.1
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + urllib3==2.8.1
+ + wcwidth==0.9.6
+##runok step 1 exit 0
+##runok step 2 start
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/runner/work/repo
+configfile: pyproject.toml
+plugins: xdist-3.9.0, platformdirs-4.15.1, cov-7.1.0
+collected 102 items
+
+tests/test_conv_switch.py .                                              [  0%]
+tests/test_deprecation.py ..                                             [  2%]
+tests/test_dtypes.py ..                                                  [  4%]
+tests/test_gram.py .                                                     [  5%]
+tests/test_hessian.py ....                                               [  9%]
+tests/test_jacobian.py .                                                 [ 10%]
+tests/test_layers.py ....                                                [ 14%]
+tests/test_maths.py .                                                    [ 15%]
+tests/test_metrics.py ............                                       [ 27%]
+tests/test_mha.py ..                                                     [ 29%]
+tests/test_pickle.py ....                                                [ 33%]
+tests/test_pmateye.py .                                                  [ 34%]
+tests/test_pmatmixed.py ..                                               [ 36%]
+tests/test_representations.py ....                                       [ 40%]
+tests/test_torch_func_backend.py ........                                [ 48%]
+tests/test_torch_hooks.py .............................                  [ 76%]
+tests/test_torch_hooks_ekfac.py ...                                      [ 79%]
+tests/test_torch_hooks_kfac.py .......                                   [ 86%]
+tests/test_utils.py ..                                                   [ 88%]
+tests/test_vector.py ............                                        [100%]
+
+=============================== warnings summary ===============================
+tests/test_hessian.py::test_hessian_vs_FIM[PMatDense]
+  /home/runner/work/repo/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/test_pmatmixed.py::test_pmatmixed_ekfac
+tests/test_pmatmixed.py::test_pmatmixed_onlyekfac
+  /home/runner/work/repo/nngeometry/object/pspace.py:1309: UserWarning: It is required that you call .update_diag to obtain
+                            the true EKFAC matrix, otherwise the representation is equivalent
+                            to using KFAC
+    warnings.warn(
+
+tests/test_vector.py::test_detach
+  /home/runner/work/repo/tests/test_vector.py:113: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at /__w/pytorch/pytorch/build/aten/src/ATen/core/TensorBody.h:488.)
+    assert pvec_clone_dict[layer_id][0].grad is None
+
+tests/test_vector.py::test_detach
+  /home/runner/work/repo/tests/test_vector.py:117: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at /__w/pytorch/pytorch/build/aten/src/ATen/core/TensorBody.h:488.)
+    assert pvec_clone_dict[layer_id][1].grad is None
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 102 passed, 5 warnings in 419.03s (0:06:59) ==================
+##runok step 2 exit 0
+##runok done

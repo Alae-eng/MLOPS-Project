@@ -1,0 +1,67 @@
+##runok clone start
+##runok clone exit 0
+##runok step 0 start
+Obtaining file:///home/runner/work/repo
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Collecting numpy>=1.24 (from quant-trading-math==1.2.0)
+  Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting scipy>=1.10 (from quant-trading-math==1.2.0)
+  Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting pytest>=7 (from quant-trading-math==1.2.0)
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting iniconfig>=2 (from pytest>=7->quant-trading-math==1.2.0)
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest>=7->quant-trading-math==1.2.0)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest>=7->quant-trading-math==1.2.0)
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest>=7->quant-trading-math==1.2.0)
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 2.1 MB/s eta 0:00:00
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Building wheels for collected packages: quant-trading-math
+  Building editable for quant-trading-math (pyproject.toml): started
+  Building editable for quant-trading-math (pyproject.toml): finished with status 'done'
+  Created wheel for quant-trading-math: filename=quant_trading_math-1.2.0-0.editable-py3-none-any.whl size=9003 sha256=2119156c56ff39244258b1e3e0fed5ce94507c8ea40680ad2c63f67d962c0877
+  Stored in directory: /tmp/pip-ephem-wheel-cache-87anulzy/wheels/35/4e/3d/0b406d92f6c99dbca74e87be689c4175d2dee15adb9064fcc1
+Successfully built quant-trading-math
+Installing collected packages: pygments, pluggy, packaging, numpy, iniconfig, scipy, pytest, quant-trading-math
+Successfully installed iniconfig-2.3.1 numpy-2.5.5 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 quant-trading-math-1.2.0 scipy-1.18.1
+##runok step 0 exit 0
+##runok step 1 start
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/runner/work/repo
+configfile: pyproject.toml
+testpaths: tests
+collected 226 items
+
+tests/test_check.py .........                                            [  3%]
+tests/test_level01.py .....................                              [ 13%]
+tests/test_level02.py .....................                              [ 22%]
+tests/test_level03.py ..................                                 [ 30%]
+tests/test_level04.py .................                                  [ 38%]
+tests/test_level05.py .............................                      [ 50%]
+tests/test_level06.py ....................                               [ 59%]
+tests/test_level07.py ...............................                    [ 73%]
+tests/test_level08.py ................                                   [ 80%]
+tests/test_level09.py ....................                               [ 89%]
+tests/test_level10.py ....................                               [ 98%]
+tests/test_mcp_server.py ....                                            [100%]
+
+============================= 226 passed in 58.31s =============================
+##runok step 1 exit 0
+##runok done

@@ -23,10 +23,10 @@ def _generator_settings(prompt_version: str, model: str) -> dict | None:
         import generator
     except Exception:  # generator missing or broken: still allow registering
         return None
-    s = generator.settings()
-    if s["prompt_version"] != prompt_version or s["model"] != model:
-        print(f"warning: generator is now {s['prompt_version']}/{s['model']}, results are "
-              f"{prompt_version}/{model}; settings not recorded", file=sys.stderr)
+    s = generator.settings(prompt_version)   # the results' prompt, not necessarily prompts/CURRENT
+    if s["model"] != model:
+        print(f"warning: generator model is now {s['model']}, results used {model}; "
+              f"settings not recorded", file=sys.stderr)
         return None
     return s
 

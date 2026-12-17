@@ -1,0 +1,400 @@
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_profileauto.py:21: in <module>
+    from clearcote._profileauto import (  # noqa: E402
+E   ModuleNotFoundError: No module named 'clearcote'
+_____________ ERROR collecting sdk/python/tests/test_profilelib.py _____________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_profilelib.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_profilelib.py:6: in <module>
+    from clearcote._profilelib import (
+E   ModuleNotFoundError: No module named 'clearcote'
+____________ ERROR collecting sdk/python/tests/test_realcomputer.py ____________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_realcomputer.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_realcomputer.py:6: in <module>
+    from clearcote import _realcomputer as R
+E   ModuleNotFoundError: No module named 'clearcote'
+______________ ERROR collecting sdk/python/tests/test_release.py _______________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_release.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_release.py:4: in <module>
+    from clearcote.release import PLATFORMS, RELEASE, REPO, SIGNING_KEY_FPR, platform_release
+E   ModuleNotFoundError: No module named 'clearcote'
+_______________ ERROR collecting sdk/python/tests/test_render.py _______________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_render.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_render.py:1: in <module>
+    from clearcote._render import evaluate_render_info
+E   ModuleNotFoundError: No module named 'clearcote'
+______________ ERROR collecting sdk/python/tests/test_reqproxy.py ______________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_reqproxy.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_reqproxy.py:17: in <module>
+    from clearcote._launchopts import resolve_proxy
+E   ModuleNotFoundError: No module named 'clearcote'
+__________ ERROR collecting sdk/python/tests/test_runtime_bindings.py __________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_runtime_bindings.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_runtime_bindings.py:15: in <module>
+    import clearcote
+E   ModuleNotFoundError: No module named 'clearcote'
+_____________ ERROR collecting sdk/python/tests/test_schemamode.py _____________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_schemamode.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_schemamode.py:6: in <module>
+    from clearcote._noisemode import PROFILE_STATE_FILE, resolve_noise_per_profile
+E   ModuleNotFoundError: No module named 'clearcote'
+_______________ ERROR collecting sdk/python/tests/test_serve.py ________________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_serve.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_serve.py:7: in <module>
+    from clearcote import Server, serve
+E   ModuleNotFoundError: No module named 'clearcote'
+____________ ERROR collecting sdk/python/tests/test_serve_close.py _____________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_serve_close.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_serve_close.py:31: in <module>
+    import clearcote
+E   ModuleNotFoundError: No module named 'clearcote'
+___________ ERROR collecting sdk/python/tests/test_serve_geometry.py ___________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_serve_geometry.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_serve_geometry.py:13: in <module>
+    import clearcote
+E   ModuleNotFoundError: No module named 'clearcote'
+___________ ERROR collecting sdk/python/tests/test_shaderdialect.py ____________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_shaderdialect.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_shaderdialect.py:3: in <module>
+    from clearcote import _shaderdialect
+E   ModuleNotFoundError: No module named 'clearcote'
+_________ ERROR collecting sdk/python/tests/test_shared_file_parity.py _________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_shared_file_parity.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_shared_file_parity.py:18: in <module>
+    import clearcote
+E   ModuleNotFoundError: No module named 'clearcote'
+_____________ ERROR collecting sdk/python/tests/test_site_burst.py _____________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_site_burst.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_site_burst.py:20: in <module>
+    from _fake_build import FakeBuildServer
+sdk/python/tests/_fake_build.py:21: in <module>
+    from _manifest_signer import signed_answer
+sdk/python/tests/_manifest_signer.py:12: in <module>
+    from clearcote import _ed25519 as ed
+E   ModuleNotFoundError: No module named 'clearcote'
+___________ ERROR collecting sdk/python/tests/test_stock_runtime.py ____________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_stock_runtime.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_stock_runtime.py:22: in <module>
+    import clearcote
+E   ModuleNotFoundError: No module named 'clearcote'
+____________ ERROR collecting sdk/python/tests/test_switch_probe.py ____________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_switch_probe.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_switch_probe.py:18: in <module>
+    from clearcote import _launchopts as L
+E   ModuleNotFoundError: No module named 'clearcote'
+_________ ERROR collecting sdk/python/tests/test_throwaway_profiles.py _________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_throwaway_profiles.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_throwaway_profiles.py:28: in <module>
+    import clearcote
+E   ModuleNotFoundError: No module named 'clearcote'
+_________ ERROR collecting sdk/python/tests/test_udp_relay_fallback.py _________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_udp_relay_fallback.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_udp_relay_fallback.py:7: in <module>
+    from clearcote._launchopts import socks5_udp_refused, udp_relay_or_fallback
+E   ModuleNotFoundError: No module named 'clearcote'
+______________ ERROR collecting sdk/python/tests/test_versions.py ______________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_versions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_versions.py:9: in <module>
+    from clearcote.release import CATALOG_FALLBACK
+E   ModuleNotFoundError: No module named 'clearcote'
+______________ ERROR collecting sdk/python/tests/test_warnings.py ______________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_warnings.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_warnings.py:3: in <module>
+    from clearcote._warnings import coherence_warnings
+E   ModuleNotFoundError: No module named 'clearcote'
+______________ ERROR collecting sdk/python/tests/test_widevine.py ______________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_widevine.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_widevine.py:5: in <module>
+    from clearcote import _widevine
+E   ModuleNotFoundError: No module named 'clearcote'
+__________ ERROR collecting sdk/python/tests/test_widevine_default.py __________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_widevine_default.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_widevine_default.py:20: in <module>
+    import clearcote
+E   ModuleNotFoundError: No module named 'clearcote'
+___________ ERROR collecting sdk/python/tests/test_widevine_live.py ____________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_widevine_live.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_widevine_live.py:13: in <module>
+    import clearcote
+E   ModuleNotFoundError: No module named 'clearcote'
+___________ ERROR collecting sdk/python/tests/test_widevine_macos.py ___________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_widevine_macos.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_widevine_macos.py:22: in <module>
+    import clearcote._widevine as W
+E   ModuleNotFoundError: No module named 'clearcote'
+_____________ ERROR collecting sdk/python/tests/test_win_launch.py _____________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_win_launch.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_win_launch.py:22: in <module>
+    import clearcote
+E   ModuleNotFoundError: No module named 'clearcote'
+__________ ERROR collecting sdk/python/tests/test_window_geometry.py ___________
+ImportError while importing test module '/home/runner/work/repo/sdk/python/tests/test_window_geometry.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sdk/python/tests/test_window_geometry.py:30: in <module>
+    import clearcote
+E   ModuleNotFoundError: No module named 'clearcote'
+=============================== warnings summary ===============================
+mcp/tests/test_browser_e2e.py:92
+  /home/runner/work/repo/mcp/tests/test_browser_e2e.py:92: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+mcp/tests/test_browser_e2e.py:250
+  /home/runner/work/repo/mcp/tests/test_browser_e2e.py:250: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+mcp/tests/test_browser_e2e.py:265
+  /home/runner/work/repo/mcp/tests/test_browser_e2e.py:265: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+mcp/tests/test_browser_e2e.py:393
+  /home/runner/work/repo/mcp/tests/test_browser_e2e.py:393: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+mcp/tests/test_browser_e2e.py:458
+  /home/runner/work/repo/mcp/tests/test_browser_e2e.py:458: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR mcp/tests/test_egress.py
+ERROR mcp/tests/test_mcpb.py
+ERROR mcp/tests/test_packaging.py
+ERROR mcp/tests/test_read_page.py
+ERROR mcp/tests/test_registry.py
+ERROR mcp/tests/test_screenshot.py
+ERROR mcp/tests/test_server.py
+ERROR mcp/tests/test_shutdown.py
+ERROR mcp/tests/test_stdio_e2e.py
+ERROR sdk/python/tests/test_agent.py
+ERROR sdk/python/tests/test_angle_device_id.py
+ERROR sdk/python/tests/test_async_api.py
+ERROR sdk/python/tests/test_autofill_live.py
+ERROR sdk/python/tests/test_autofillpref.py
+ERROR sdk/python/tests/test_bench.py
+ERROR sdk/python/tests/test_catalog_cache.py
+ERROR sdk/python/tests/test_clockcheck.py
+ERROR sdk/python/tests/test_cloud.py
+ERROR sdk/python/tests/test_cloud_launch.py
+ERROR sdk/python/tests/test_colorscheme.py
+ERROR sdk/python/tests/test_connect.py
+ERROR sdk/python/tests/test_containerseed.py
+ERROR sdk/python/tests/test_crlset.py
+ERROR sdk/python/tests/test_device_login.py
+ERROR sdk/python/tests/test_docker_launch.py
+ERROR sdk/python/tests/test_docker_launch_live.py
+ERROR sdk/python/tests/test_fingerprint.py
+ERROR sdk/python/tests/test_font_dirs.py
+ERROR sdk/python/tests/test_fontpersona.py
+ERROR sdk/python/tests/test_fonts.py
+ERROR sdk/python/tests/test_forms.py
+ERROR sdk/python/tests/test_geoip.py
+ERROR sdk/python/tests/test_geoip_default.py
+ERROR sdk/python/tests/test_geometry.py
+ERROR sdk/python/tests/test_gpg_verify.py
+ERROR sdk/python/tests/test_gpu_host_guard.py
+ERROR sdk/python/tests/test_gpu_vendor.py
+ERROR sdk/python/tests/test_hostfacts_probe.py
+ERROR sdk/python/tests/test_httpcache.py
+ERROR sdk/python/tests/test_humanize.py
+ERROR sdk/python/tests/test_humanize_after_action.py
+ERROR sdk/python/tests/test_humanize_after_action_async.py
+ERROR sdk/python/tests/test_humanize_dragscroll.py
+ERROR sdk/python/tests/test_humanize_dragscroll_async.py
+ERROR sdk/python/tests/test_humanize_engine_route.py
+ERROR sdk/python/tests/test_humanize_forms_async.py
+ERROR sdk/python/tests/test_humanize_keyboard.py
+ERROR sdk/python/tests/test_humanize_notch_rollover.py
+ERROR sdk/python/tests/test_humanize_options.py
+ERROR sdk/python/tests/test_humanize_pacing.py
+ERROR sdk/python/tests/test_humanize_timing_aim.py
+ERROR sdk/python/tests/test_humanize_trace_taps.py
+ERROR sdk/python/tests/test_humanize_triage_sync.py
+ERROR sdk/python/tests/test_install_integrity.py
+ERROR sdk/python/tests/test_install_lock.py
+ERROR sdk/python/tests/test_install_lock_processes.py
+ERROR sdk/python/tests/test_isolated.py
+ERROR sdk/python/tests/test_keys.py
+ERROR sdk/python/tests/test_languages.py
+ERROR sdk/python/tests/test_launch_smoke.py
+ERROR sdk/python/tests/test_launchopts.py
+ERROR sdk/python/tests/test_license.py
+ERROR sdk/python/tests/test_license_challenge.py
+ERROR sdk/python/tests/test_license_lease_base.py
+ERROR sdk/python/tests/test_license_paid_per_browser.py
+ERROR sdk/python/tests/test_license_per_browser.py
+ERROR sdk/python/tests/test_license_reuse.py
+ERROR sdk/python/tests/test_license_stale_token.py
+ERROR sdk/python/tests/test_macos_native.py
+ERROR sdk/python/tests/test_motion.py
+ERROR sdk/python/tests/test_motion_shape.py
+ERROR sdk/python/tests/test_motion_vectors_sc232.py
+ERROR sdk/python/tests/test_motionscore_actions.py
+ERROR sdk/python/tests/test_noisemode.py
+ERROR sdk/python/tests/test_offline.py
+ERROR sdk/python/tests/test_parity_cli.py
+ERROR sdk/python/tests/test_parity_cloud_cli.py
+ERROR sdk/python/tests/test_parity_launch.py
+ERROR sdk/python/tests/test_parity_multiplex.py
+ERROR sdk/python/tests/test_parity_network.py
+ERROR sdk/python/tests/test_passthrough.py
+ERROR sdk/python/tests/test_persona.py
+ERROR sdk/python/tests/test_personaenv.py
+ERROR sdk/python/tests/test_press_and_hold.py
+ERROR sdk/python/tests/test_pro_download_fallback.py
+ERROR sdk/python/tests/test_pro_lookup_lease_host.py
+ERROR sdk/python/tests/test_pro_manifest.py
+ERROR sdk/python/tests/test_pro_meta_cache.py
+ERROR sdk/python/tests/test_profile.py
+ERROR sdk/python/tests/test_profile_auto_launch.py
+ERROR sdk/python/tests/test_profileauto.py
+ERROR sdk/python/tests/test_profilelib.py
+ERROR sdk/python/tests/test_realcomputer.py
+ERROR sdk/python/tests/test_release.py
+ERROR sdk/python/tests/test_render.py
+ERROR sdk/python/tests/test_reqproxy.py
+ERROR sdk/python/tests/test_runtime_bindings.py
+ERROR sdk/python/tests/test_schemamode.py
+ERROR sdk/python/tests/test_serve.py
+ERROR sdk/python/tests/test_serve_close.py
+ERROR sdk/python/tests/test_serve_geometry.py
+ERROR sdk/python/tests/test_shaderdialect.py
+ERROR sdk/python/tests/test_shared_file_parity.py
+ERROR sdk/python/tests/test_site_burst.py
+ERROR sdk/python/tests/test_stock_runtime.py
+ERROR sdk/python/tests/test_switch_probe.py
+ERROR sdk/python/tests/test_throwaway_profiles.py
+ERROR sdk/python/tests/test_udp_relay_fallback.py
+ERROR sdk/python/tests/test_versions.py
+ERROR sdk/python/tests/test_warnings.py
+ERROR sdk/python/tests/test_widevine.py
+ERROR sdk/python/tests/test_widevine_default.py
+ERROR sdk/python/tests/test_widevine_live.py
+ERROR sdk/python/tests/test_widevine_macos.py
+ERROR sdk/python/tests/test_win_launch.py
+ERROR sdk/python/tests/test_window_geometry.py
+!!!!!!!!!!!!!!!!!! Interrupted: 116 errors during collection !!!!!!!!!!!!!!!!!!!
+================== 1 skipped, 5 warnings, 116 errors in 3.87s ==================
+##runok step 1 exit 2

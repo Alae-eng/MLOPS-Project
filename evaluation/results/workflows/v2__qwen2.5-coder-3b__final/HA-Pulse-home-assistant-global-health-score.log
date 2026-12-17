@@ -1,0 +1,12 @@
+##runok clone start
+##runok clone exit 0
+##runok step 0 start
+Collecting pytest>=8.0.0 (from -r requirements_test.txt (line 1))
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pytest-asyncio>=0.23.0 (from -r requirements_test.txt (line 2))
+  Using cached pytest_asyncio-1.5.0-py3-none-any.whl.metadata (4.4 kB)
+Collecting pytest-cov>=5.0.0 (from -r requirements_test.txt (line 3))
+  Using cached pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+ERROR: Could not find a version that satisfies the requirement pytest-homeassistant==2026.11.0 (from versions: 0.1.0, 0.1.1, 0.1.2, 0.1.3)
+ERROR: No matching distribution found for pytest-homeassistant==2026.11.0
+##runok step 0 exit 1

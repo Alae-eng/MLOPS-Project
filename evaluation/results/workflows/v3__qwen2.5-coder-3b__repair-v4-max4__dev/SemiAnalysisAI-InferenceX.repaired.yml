@@ -1,0 +1,16 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          pip install pytest
+          pip install -e inferencex-e2e -e power_model -e video-generation -r video-generation/reference/requirements-linux.txt aiohttp matplotlib numpy packaging pandas pyarrow pytest pytest-xdist torch transformers
+      - name: Run tests
+        run: python -m pytest

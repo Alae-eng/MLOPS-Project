@@ -50,7 +50,7 @@ def summarize(results_file, dataset=ROOT / "dataset" / "repos.json"):
         "avg_seconds": round(sum(r["seconds"] for r in scored) / n, 1) if n else None,
         "n_run": len(ran),
         "run_pass_rate": round(sum(r["run_ok"] for r in ran) / len(ran), 3) if ran else None,
-        "avg_run_seconds": round(sum(r["run_seconds"] or 0 for r in ran) / len(ran), 1) if ran else None,
+        "avg_run_seconds": round(sum(r.get("run_seconds") or 0 for r in ran) / len(ran), 1) if ran else None,
         "run_failures": {r["repo"]: r.get("run_reason") for r in scored
                          if r.get("run_ok") is False or (r.get("run_reason") or "").startswith("infra")},
         **calibrated(ran, rows, dataset),

@@ -1,0 +1,315 @@
+##runok clone start
+##runok clone exit 0
+##runok step 0 start
+Collecting uv
+  Using cached uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)
+Using cached uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (18.2 MB)
+Installing collected packages: uv
+Successfully installed uv-0.13.15
+##runok step 0 exit 0
+##runok step 1 start
+Using CPython 3.12.16 interpreter at: /usr/local/bin/python3
+Creating virtual environment at: .venv
+Resolved 163 packages in 0.95ms
+   Updating https://github.com/huggingface/msgboard.git (563911d586e3435f2aadb25d7a8f565cce828406)
+   Building legion @ file:///home/runner/work/repo
+Downloading tokenizers (3.2MiB)
+Downloading ruff (9.9MiB)
+Downloading tiktoken (1.1MiB)
+Downloading uvloop (4.3MiB)
+Downloading botocore (15.5MiB)
+Downloading aiohttp (1.8MiB)
+Downloading openai (2.3MiB)
+Downloading hf-xet (4.0MiB)
+Downloading pydantic-core (2.1MiB)
+Downloading harbor (2.4MiB)
+Downloading pyqwest (5.5MiB)
+Downloading litellm (41.8MiB)
+      Built legion @ file:///home/runner/work/repo
+ Downloaded tiktoken
+    Updated https://github.com/huggingface/msgboard.git (563911d586e3435f2aadb25d7a8f565cce828406)
+   Building msgboard @ git+https://github.com/huggingface/msgboard.git@563911d586e3435f2aadb25d7a8f565cce828406
+ Downloaded aiohttp
+ Downloaded pydantic-core
+ Downloaded openai
+ Downloaded harbor
+      Built msgboard @ git+https://github.com/huggingface/msgboard.git@563911d586e3435f2aadb25d7a8f565cce828406
+ Downloaded tokenizers
+ Downloaded hf-xet
+ Downloaded uvloop
+ Downloaded pyqwest
+ Downloaded ruff
+ Downloaded botocore
+ Downloaded litellm
+Prepared 68 packages in 6.31s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 117 packages in 948ms
+ + aiohappyeyeballs==2.7.1
+ + aiohttp==3.14.5
+ + aiosignal==1.4.0
+ + annotated-doc==0.0.5
+ + annotated-types==0.8.0
+ + anyio==4.15.1
+ + attrs==26.1.0
+ + boto3==1.43.124
+ + botocore==1.43.124
+ + bracex==3.2.3
+ + certifi==2026.10.23
+ + cffi==2.1.1
+ + charset-normalizer==3.5.2
+ + click==8.5.0
+ + connectrpc==0.12.1
+ + cryptography==50.0.2
+ + deprecation==2.1.0
+ + dirhash==0.5.0
+ + dockerfile-parse==2.0.1
+ + e2b==2.64.0
+ + e2b-dockerfile-utils==0.1.2
+ + exceptiongroup==1.3.1
+ + execnet==2.1.2
+ + fastapi==0.143.1
+ + fastuuid==0.14.0
+ + filelock==3.32.7
+ + frozenlist==1.8.0
+ + fsspec==2026.9.0
+ + h11==0.16.0
+ + h2==4.4.1
+ + harbor==0.25.0
+ + hf-xet==1.7.0
+ + hpack==4.2.0
+ + httpcore==1.0.9
+ + httpcore2==2.13.1
+ + httptools==0.9.0
+ + httpx==0.28.1
+ + httpx2==2.13.1
+ + huggingface-hub==2.2.0
+ + hyperframe==6.1.0
+ + idna==3.20
+ + importlib-metadata==8.9.0
+ + iniconfig==2.3.1
+ + jinja2==3.1.6
+ + jiter==0.18.0
+ + jmespath==1.1.0
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + legion==0.0.1 (from file:///home/runner/work/repo)
+ + litellm==1.110.0
+ + markdown-it-py==4.2.0
+ + markupsafe==3.0.4
+ + mdurl==0.1.2
+ + msgboard==0.1.0 (from git+https://github.com/huggingface/msgboard.git@563911d586e3435f2aadb25d7a8f565cce828406)
+ + multidict==7.2.1
+ + openai==3.46.0
+ + opentelemetry-api==1.45.1
+ + packaging==26.3
+ + pathspec==1.1.1
+ + platformdirs==4.14.5
+ + pluggy==1.6.0
+ + podman-compose==1.5.0
+ + postgrest==2.34.0
+ + propcache==0.5.4
+ + protobuf-py==0.6.0
+ + protobuf-py-ext==0.6.0
+ + pycparser==3.11
+ + pydantic==2.14.1
+ + pydantic-core==2.50.1
+ + pydantic-settings==2.16.2
+ + pygments==2.21.0
+ + pyjwt==2.15.1
+ + pyqwest==0.12.0
+ + pytest==9.1.1
+ + pytest-asyncio==1.4.0
+ + pytest-xdist==3.8.0
+ + python-dateutil==2.9.0.post0
+ + python-dotenv==1.2.4
+ + pyyaml==6.0.3
+ + realtime==2.34.0
+ + referencing==0.37.0
+ + regex==2026.9.29
+ + requests==2.34.2
+ + respx==0.23.1
+ + rich==15.0.0
+ + rpds-py==2026.9.1
+ + ruff==0.17.0
+ + s3transfer==0.19.3
+ + scantree==0.0.4
+ + semver==3.1.0
+ + shellingham==1.5.4
+ + shortuuid==1.0.13
+ + six==1.17.0
+ + sniffio==1.3.1
+ + starlette==1.8.0
+ + storage3==2.34.0
+ + supabase==2.34.0
+ + supabase-auth==2.34.0
+ + supabase-functions==2.34.0
+ + tenacity==9.2.1
+ + tiktoken==0.14.0
+ + tokenizers==0.23.3
+ + toml==0.10.2
+ + tomli==2.5.0
+ + tqdm==4.70.1
+ + truststore==0.10.5
+ + typer==0.27.3
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.4
+ + urllib3==2.8.0
+ + uvicorn==0.54.0
+ + uvloop==0.23.0
+ + watchfiles==1.3.0
+ + wcmatch==11.2
+ + websockets==15.0.1
+ + yarl==1.25.1
+ + zipp==4.1.2
+##runok step 1 exit 0
+##runok step 2 start
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/runner/work/repo
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.14.5, anyio-4.15.1, asyncio-1.4.0, respx-0.23.1, xdist-3.8.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 2769 items
+
+tests/harbor/test_adapter.py ........................................... [  1%]
+........................................................................ [  4%]
+.........                                                                [  4%]
+tests/harbor/test_cli_launch.py ..................                       [  5%]
+tests/harbor/test_config_sources.py .................................... [  6%]
+................                                                         [  7%]
+tests/harbor/test_envs.py ......................................         [  8%]
+tests/harbor/test_gateway.py ..........                                  [  8%]
+tests/harbor/test_hf_repo.py ..................                          [  9%]
+tests/harbor/test_launch.py ..................................           [ 10%]
+tests/harbor/test_local_repo.py ..........                               [ 10%]
+tests/harbor/test_math_experiment_specs.py ......................        [ 11%]
+tests/harbor/test_message_board.py ..........                            [ 12%]
+tests/harbor/test_message_board_extra.py .                               [ 12%]
+tests/harbor/test_message_board_hooks.py ...                             [ 12%]
+tests/harbor/test_message_board_live.py s                                [ 12%]
+tests/harbor/test_message_board_space.py ...                             [ 12%]
+tests/harbor/test_networking.py ......                                   [ 12%]
+tests/harbor/test_pi_setup.py .........ss.....ss                         [ 13%]
+tests/harbor/test_pi_wire.py sssssssssss                                 [ 13%]
+tests/harbor/test_podman_healthchecks.py ..                              [ 13%]
+tests/harbor/test_registry_auth.py .....................                 [ 14%]
+tests/harbor/test_resources.py ........                                  [ 14%]
+tests/harbor/test_results.py .....                                       [ 14%]
+tests/harbor/test_roles.py ........                                      [ 15%]
+tests/harbor/test_sources_download.py .................................. [ 16%]
+.......................                                                  [ 17%]
+tests/harbor/test_spawn.py ......                                        [ 17%]
+tests/harbor/test_spec.py .............................................. [ 19%]
+................................................                         [ 20%]
+tests/harbor/test_tools.py ..................                            [ 21%]
+tests/harbor/test_verifier.py .....................                      [ 22%]
+tests/harbor/test_verify.py ................                             [ 22%]
+tests/harbor/test_worker_host.py ..............                          [ 23%]
+tests/harbor/test_world.py ....                                          [ 23%]
+tests/test_admission.py ......                                           [ 23%]
+tests/test_agent_controller_calls.py .............                       [ 24%]
+tests/test_api.py ...................                                    [ 24%]
+tests/test_billing.py ..............................                     [ 26%]
+tests/test_board_retry.py ..                                             [ 26%]
+tests/test_board_space.py ..........................                     [ 27%]
+tests/test_bulk_prompt.py .....                                          [ 27%]
+tests/test_children_prompt.py ...                                        [ 27%]
+tests/test_cib_parity.py .........ss                                     [ 27%]
+tests/test_cli.py ..........                                             [ 28%]
+tests/test_cli_pretty.py .                                               [ 28%]
+tests/test_cli_retry.py ...                                              [ 28%]
+tests/test_client.py ......                                              [ 28%]
+tests/test_comms.py ..............                                       [ 28%]
+tests/test_controller_job.py ..................................          [ 30%]
+tests/test_evidence.py ................................................. [ 31%]
+...................................                                      [ 33%]
+tests/test_export.py ................................................... [ 35%]
+........................................................................ [ 37%]
+..................................................                       [ 39%]
+tests/test_export_parallel.py ...............................            [ 40%]
+tests/test_health.py ...................                                 [ 41%]
+tests/test_hub_retry.py .........................                        [ 42%]
+tests/test_inference_controller.py ..................................... [ 43%]
+...........................................                              [ 45%]
+tests/test_inference_spec.py ........................................... [ 46%]
+...................................................                      [ 48%]
+tests/test_inference_worker.py ....                                      [ 48%]
+tests/test_isolation.py .....sss..........s                              [ 49%]
+tests/test_jobs.py ......                                                [ 49%]
+tests/test_latency.py .............................                      [ 50%]
+tests/test_lifecycle.py .............                                    [ 51%]
+tests/test_live.py ..............                                        [ 51%]
+tests/test_local.py .............................                        [ 52%]
+tests/test_loop_controller.py .......................................... [ 54%]
+.....................                                                    [ 54%]
+tests/test_loop_notices.py ........                                      [ 55%]
+tests/test_loop_spec.py ................................                 [ 56%]
+tests/test_loop_worker.py .................                              [ 56%]
+tests/test_naming.py .....                                               [ 57%]
+tests/test_ops.py ....                                                   [ 57%]
+tests/test_parallel_mode.py ............................................ [ 58%]
+.......................                                                  [ 59%]
+tests/test_pause.py ........                                             [ 59%]
+tests/test_prices.py .....                                               [ 60%]
+tests/test_profiles.py ..................                                [ 60%]
+tests/test_ramp.py .........                                             [ 61%]
+tests/test_reconcile.py .........................................        [ 62%]
+tests/test_redact.py ................................................... [ 64%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+.....                                                                    [ 72%]
+tests/test_registry.py ......                                            [ 72%]
+tests/test_results.py .................................................. [ 74%]
+...............................................                          [ 76%]
+tests/test_rundir.py ............................................        [ 77%]
+tests/test_runs.py .......                                               [ 77%]
+tests/test_secrets_file.py ......                                        [ 78%]
+tests/test_selector.py ................................................. [ 79%]
+........                                                                 [ 80%]
+tests/test_servers.py ...............                                    [ 80%]
+tests/test_slurm.py ...............                                      [ 81%]
+tests/test_slurm_scripts.py ......s..................                    [ 82%]
+tests/test_spawn_api.py ......................                           [ 83%]
+tests/test_spawn_cli.py ...                                              [ 83%]
+tests/test_spawn_spec.py .....................                           [ 83%]
+tests/test_spawn_worker.py .                                             [ 83%]
+tests/test_speccli.py ...................                                [ 84%]
+tests/test_specrender.py ........                                        [ 84%]
+tests/test_stats.py ...                                                  [ 85%]
+tests/test_status.py ................                                    [ 85%]
+tests/test_stop_signals.py .....                                         [ 85%]
+tests/test_sweep.py .................................................... [ 87%]
+........................................................................ [ 90%]
+                                                                         [ 90%]
+tests/test_team_selector.py ........................                     [ 91%]
+tests/test_throttle.py ......                                            [ 91%]
+tests/test_token_accounting.py ...                                       [ 91%]
+tests/test_tools.py ..................                                   [ 92%]
+tests/test_tools_shipping.py ....                                        [ 92%]
+tests/test_up_down.py .........                                          [ 92%]
+tests/test_voting.py ...........                                         [ 92%]
+tests/test_worker_agents.py ...................                          [ 93%]
+tests/test_worker_cgroup.py ........                                     [ 93%]
+tests/test_worker_errors.py ..                                           [ 94%]
+tests/test_worker_events.py ....                                         [ 94%]
+tests/test_worker_harbor.py .........                                    [ 94%]
+tests/test_worker_main.py ...........................                    [ 95%]
+tests/test_worker_oom.py .                                               [ 95%]
+tests/test_worker_preempt.py ..........                                  [ 95%]
+tests/test_worker_sync.py ..........................................     [ 97%]
+tests/test_workspace_v2.py .........                                     [ 97%]
+tests/test_world.py ....................                                 [ 98%]
+tests/test_world_admin.py ...................                            [ 99%]
+tests/test_world_lanes.py ........                                       [ 99%]
+tests/test_world_metrics.py ......                                       [ 99%]
+tests/test_world_move.py ...                                             [ 99%]
+tests/test_world_pools.py ...                                            [ 99%]
+tests/test_world_store.py .....                                          [100%]
+
+================= 2746 passed, 23 skipped in 402.82s (0:06:42) =================
+##runok step 2 exit 0
+##runok done

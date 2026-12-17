@@ -1,0 +1,388 @@
+##runok clone start
+##runok clone exit 0
+##runok step 0 start
+Collecting uv
+  Using cached uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)
+Using cached uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (18.2 MB)
+Installing collected packages: uv
+Successfully installed uv-0.13.15
+##runok step 0 exit 0
+##runok step 1 start
+Using CPython 3.12.16 interpreter at: /usr/local/bin/python3.12
+Creating virtual environment at: .venv
+Resolved 42 packages in 0.61ms
+   Building django-lfs @ file:///home/runner/work/repo
+Downloading python-stdnum (1.1MiB)
+Downloading django-localflavor (2.9MiB)
+Downloading django (7.9MiB)
+   Building django-ranged-response==0.2.0
+      Built django-ranged-response==0.2.0
+      Built django-lfs @ file:///home/runner/work/repo
+ Downloaded python-stdnum
+ Downloaded django-localflavor
+ Downloaded django
+Prepared 19 packages in 10.10s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 35 packages in 591ms
+ + asgiref==3.13.0
+ + babel==2.19.0
+ + coverage==7.18.0
+ + crispy-bootstrap5==2026.9
+ + django==5.2.19
+ + django-appconf==1.2.0
+ + django-compressor==4.7.0
+ + django-countries==9.1.0
+ + django-crispy-forms==2.7
+ + django-lfs==1.16.0 (from file:///home/runner/work/repo)
+ + django-localflavor==5.1
+ + django-portlets==2.0.0
+ + django-ranged-response==0.2.0
+ + django-reviews==3.1.0
+ + django-simple-captcha==0.8.0
+ + execnet==2.1.2
+ + iniconfig==2.3.1
+ + lfs-contact==2.0.0
+ + lfs-order-numbers==2.0.0
+ + lfs-postal==1.0.0
+ + packaging==26.4
+ + pillow==13.0.0
+ + pluggy==1.7.0
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + pytest-cov==7.1.0
+ + pytest-django==4.14.0
+ + pytest-mock==3.17.0
+ + pytest-xdist==3.8.0
+ + python-stdnum==2.2
+ + rcssmin==1.3.0
+ + rjsmin==1.3.0
+ + ruff==0.17.6
+ + sqlparse==0.6.1
+ + typing-extensions==4.16.0
+##runok step 1 exit 0
+##runok step 2 start
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+django: version: 5.2.19, settings: tests.settings (from ini)
+rootdir: /home/runner/work/repo
+configfile: pyproject.toml
+testpaths: lfs
+plugins: mock-3.17.0, cov-7.1.0, django-4.14.0, xdist-3.8.0
+collected 4993 items
+
+lfs/addresses/tests/test_addresses.py ......                             [  0%]
+lfs/caching/tests/test_caching.py ....................                   [  0%]
+lfs/cart/tests/test_cart.py ............................................ [  1%]
+.........................                                                [  1%]
+lfs/catalog/tests/test_back_in_stock.py ................................ [  2%]
+.........                                                                [  2%]
+lfs/catalog/tests/test_catalog_views.py ....................             [  3%]
+lfs/catalog/tests/test_categories.py ...............                     [  3%]
+lfs/catalog/tests/test_changed_product_type.py ..................        [  3%]
+lfs/catalog/tests/test_cleanup_back_in_stock.py .....                    [  3%]
+lfs/catalog/tests/test_filters.py ...................................... [  4%]
+..                                                                       [  4%]
+lfs/catalog/tests/test_google_aspect_migration.py .............          [  4%]
+lfs/catalog/tests/test_product_page_csrf.py .                            [  4%]
+lfs/catalog/tests/test_products.py ..................................... [  5%]
+....................                                                     [  6%]
+lfs/catalog/tests/test_property_price.py ...                             [  6%]
+lfs/catalog/tests/test_reviewable.py ....                                [  6%]
+lfs/catalog/tests/test_stock.py ..                                       [  6%]
+lfs/catalog/tests/test_tracking.py .....                                 [  6%]
+lfs/catalog/tests/test_units.py ..............                           [  6%]
+lfs/catalog/tests/test_units_migration.py ....                           [  6%]
+lfs/checkout/tests/test_check_and_pay_terms.py ....                      [  6%]
+lfs/checkout/tests/test_checkout.py .................................... [  7%]
+....................                                                     [  7%]
+lfs/checkout/tests/test_different_shipping_address.py ...                [  8%]
+lfs/checkout/tests/test_payment_processing.py .....                      [  8%]
+lfs/checkout/tests/test_variant_of_changed_product.py .......            [  8%]
+lfs/core/tests/test_lfs_init.py .s..                                     [  8%]
+lfs/core/tests/test_lfs_tags.py ........................................ [  9%]
+.........                                                                [  9%]
+lfs/core/tests/test_migrations_independent_of_settings.py .              [  9%]
+lfs/core/tests/test_regenerate_thumbs.py ....                            [  9%]
+lfs/core/tests/test_seo_tags.py .............                            [  9%]
+lfs/core/tests/test_settings_defaults.py .......                         [  9%]
+lfs/core/tests/test_shop.py ..................                           [ 10%]
+lfs/core/tests/test_sitemaps.py ....                                     [ 10%]
+lfs/core/tests/test_tabs.py ...                                          [ 10%]
+lfs/core/tests/test_utils.py .........................                   [ 10%]
+lfs/core/tests/test_views.py ..                                          [ 10%]
+lfs/criteria/tests/test_criteria.py .................................... [ 11%]
+........................                                                 [ 12%]
+lfs/customer/tests/test_customer.py .................................... [ 12%]
+...........                                                              [ 12%]
+lfs/customer/tests/test_long_passwords.py ..                             [ 13%]
+lfs/customer/tests/test_password_validation.py ........                  [ 13%]
+lfs/customer/tests/test_registration_spam.py .......                     [ 13%]
+lfs/customer_tax/tests/test_customer_tax.py ..                           [ 13%]
+lfs/discounts/tests/test_discounts.py .......................            [ 13%]
+lfs/gross_price/tests/test_gross_price.py ........                       [ 13%]
+lfs/mail/tests/test_mail.py ......................                       [ 14%]
+lfs/manage/tests/actions/test_action_links.py ...............            [ 14%]
+lfs/manage/tests/actions/test_actions_views.py ...........               [ 14%]
+lfs/manage/tests/back_in_stock/test_back_in_stock_views.py ............. [ 15%]
+......                                                                   [ 15%]
+lfs/manage/tests/carts/test_carts_views.py ....................          [ 15%]
+lfs/manage/tests/categories/test_categories_views.py ................... [ 16%]
+...                                                                      [ 16%]
+lfs/manage/tests/categories/test_category_level.py ..                    [ 16%]
+lfs/manage/tests/categories/test_category_products.py .................. [ 16%]
+.....                                                                    [ 16%]
+lfs/manage/tests/criteria/test_criteria_checkboxes.py ...                [ 16%]
+lfs/manage/tests/criteria/test_criteria_order.py ....................... [ 17%]
+.............                                                            [ 17%]
+lfs/manage/tests/criteria/test_criteria_tab_messages.py ....             [ 17%]
+lfs/manage/tests/criteria/test_criteria_views.py .....................   [ 17%]
+lfs/manage/tests/criteria/test_price_criteria_pages.py ....              [ 18%]
+lfs/manage/tests/customer_taxes/test_customer_tax_views.py .........     [ 18%]
+lfs/manage/tests/customers/test_customers_views.py ...................   [ 18%]
+lfs/manage/tests/dashboard/test_back_in_stock_tile.py ....               [ 18%]
+lfs/manage/tests/dashboard/test_customize.py ........................... [ 19%]
+.....................................................................    [ 20%]
+lfs/manage/tests/dashboard/test_dashboard.py ........................... [ 21%]
+...........                                                              [ 21%]
+lfs/manage/tests/dashboard/test_greeting.py ...............              [ 21%]
+lfs/manage/tests/dashboard/test_low_stock.py ...........                 [ 21%]
+lfs/manage/tests/dashboard/test_manage_root.py ..                        [ 21%]
+lfs/manage/tests/delivery_times/test_delivery_times_views.py ........... [ 22%]
+.........                                                                [ 22%]
+lfs/manage/tests/discounts/test_discount_products.py ................... [ 22%]
+...                                                                      [ 22%]
+lfs/manage/tests/discounts/test_discount_views.py ...........            [ 22%]
+lfs/manage/tests/featured/test_featured_views.py ....................... [ 23%]
+....                                                                     [ 23%]
+lfs/manage/tests/image_browser/test_image_browser_views.py .......       [ 23%]
+lfs/manage/tests/images/test_image_views.py .................            [ 24%]
+lfs/manage/tests/information/test_information_views.py ..                [ 24%]
+lfs/manage/tests/manufacturers/test_manufacturer_products.py ........... [ 24%]
+...................                                                      [ 24%]
+lfs/manage/tests/manufacturers/test_manufacturers_views.py ............  [ 24%]
+lfs/manage/tests/orders/test_order_detail_rows.py ..                     [ 24%]
+lfs/manage/tests/orders/test_order_views.py ............................ [ 25%]
+..                                                                       [ 25%]
+lfs/manage/tests/pages/test_page_views.py ...................            [ 25%]
+lfs/manage/tests/payment_methods/test_payment_methods_views.py ......... [ 26%]
+.........                                                                [ 26%]
+lfs/manage/tests/portlets/test_portlet_views.py ........................ [ 26%]
+.............................                                            [ 27%]
+lfs/manage/tests/product_taxes/test_product_taxes_views.py .........     [ 27%]
+lfs/manage/tests/products/test_product_list_tabs.py .................... [ 27%]
+..................................                                       [ 28%]
+lfs/manage/tests/products/test_product_properties_tab.py ............... [ 28%]
+.....                                                                    [ 29%]
+lfs/manage/tests/products/test_product_tab_selects.py ....               [ 29%]
+lfs/manage/tests/products/test_product_tabs_from_addons.py ............. [ 29%]
+.                                                                        [ 29%]
+lfs/manage/tests/products/test_product_units.py ........                 [ 29%]
+lfs/manage/tests/products/test_products_forms.py .......                 [ 29%]
+lfs/manage/tests/products/test_products_services.py .................... [ 30%]
+..                                                                       [ 30%]
+lfs/manage/tests/products/test_products_views.py ....................... [ 30%]
+........................................................................ [ 32%]
+...............s................................                         [ 32%]
+lfs/manage/tests/properties/test_properties_views.py ................... [ 33%]
+.........................................................                [ 34%]
+lfs/manage/tests/property_groups/test_property_groups_sort_permissions.py . [ 34%]
+..                                                                       [ 34%]
+lfs/manage/tests/property_groups/test_property_groups_views.py ......... [ 34%]
+........................................                                 [ 35%]
+lfs/manage/tests/review_mails/test_review_mails_views.py ............... [ 35%]
+...                                                                      [ 35%]
+lfs/manage/tests/reviews/test_reviews_views.py ................          [ 36%]
+lfs/manage/tests/shipping_methods/test_shipping_methods_views.py ....... [ 36%]
+..............                                                           [ 36%]
+lfs/manage/tests/shop/test_shop_carousel_optional.py ..ss                [ 36%]
+lfs/manage/tests/shop/test_shop_tabs_from_addons.py ............         [ 36%]
+lfs/manage/tests/shop/test_shop_units.py ...........                     [ 37%]
+lfs/manage/tests/shop/test_shop_views.py ........................        [ 37%]
+lfs/manage/tests/static_blocks/test_static_blocks_views.py ............. [ 37%]
+.......                                                                  [ 38%]
+lfs/manage/tests/test_add_dialogs.py ................................... [ 38%]
+..........                                                               [ 38%]
+lfs/manage/tests/test_checkboxes.py .............                        [ 39%]
+lfs/manage/tests/test_date_filters.py .........                          [ 39%]
+lfs/manage/tests/test_delete_views.py ..........................         [ 39%]
+lfs/manage/tests/test_empty_pages.py ....                                [ 39%]
+lfs/manage/tests/test_footer.py .                                        [ 40%]
+lfs/manage/tests/test_german_interface.py ......                         [ 40%]
+lfs/manage/tests/test_grouped_prices.py ......                           [ 40%]
+lfs/manage/tests/test_hashed_static_files.py ...                         [ 40%]
+lfs/manage/tests/test_help_links.py .                                    [ 40%]
+lfs/manage/tests/test_language.py ..                                     [ 40%]
+lfs/manage/tests/test_load_on_scroll.py ................................ [ 41%]
+.................................                                        [ 41%]
+lfs/manage/tests/test_local_day.py .......                               [ 41%]
+lfs/manage/tests/test_menu_entries.py .............................      [ 42%]
+lfs/manage/tests/test_prices_tab_palette.py ..                           [ 42%]
+lfs/manage/tests/test_scoped_to_owner.py .........................       [ 42%]
+lfs/manage/tests/tools/test_tools_views.py .....                         [ 43%]
+lfs/manage/tests/topsellers/test_topseller_views.py .................... [ 43%]
+.........                                                                [ 43%]
+lfs/manage/tests/vouchers/test_voucher_views.py ........................ [ 44%]
+..........                                                               [ 44%]
+lfs/manufacturer/tests/test_manufacturer.py ...........                  [ 44%]
+lfs/marketing/tests/test_marketing.py ...............                    [ 44%]
+lfs/marketing/tests/test_send_rating_mails_command.py ....               [ 44%]
+lfs/net_price/tests/test_net_price.py ........                           [ 45%]
+lfs/order/tests/test_figures.py .....                                    [ 45%]
+lfs/order/tests/test_filters.py .......                                  [ 45%]
+lfs/order/tests/test_order.py .................                          [ 45%]
+lfs/page/tests/test_page.py ........                                     [ 45%]
+lfs/payment/tests/test_payment_methods.py ..............                 [ 46%]
+lfs/portlet/tests/test_portlets.py ..........................            [ 46%]
+lfs/search/tests/test_search.py ..............                           [ 46%]
+lfs/shipping/tests/test_shipping.py ...................                  [ 47%]
+lfs/tests/attacks/access/test_customer_data.py ......................... [ 47%]
+....                                                                     [ 47%]
+lfs/tests/attacks/access/test_management_access.py ..................... [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 62%]
+........................................................................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+...........                                                              [ 77%]
+lfs/tests/attacks/access/test_reviews.py ..........                      [ 77%]
+lfs/tests/attacks/cart/test_cart_attacks.py ............................ [ 78%]
+......................................                                   [ 78%]
+lfs/tests/attacks/cart/test_checkout_attacks.py ........................ [ 79%]
+....                                                                     [ 79%]
+lfs/tests/attacks/cart/test_voucher_attacks.py ....................      [ 79%]
+lfs/tests/attacks/cart/test_voucher_reservation.py ..................... [ 80%]
+.......                                                                  [ 80%]
+lfs/tests/attacks/input/test_csrf.py ................................... [ 81%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+........                                                                 [ 89%]
+lfs/tests/attacks/input/test_malformed_input.py ........x............... [ 90%]
+................................                                         [ 91%]
+lfs/tests/attacks/input/test_open_redirect.py .......................... [ 91%]
+....................                                                     [ 91%]
+lfs/tests/attacks/input/test_xss.py .................................... [ 92%]
+..........                                                               [ 92%]
+lfs/theme/tests/test_accessories.py ......                               [ 92%]
+lfs/theme/tests/test_added_to_cart.py ....                               [ 93%]
+lfs/theme/tests/test_addons.py .s                                        [ 93%]
+lfs/theme/tests/test_attachments.py ..                                   [ 93%]
+lfs/theme/tests/test_back_in_stock_form.py .......                       [ 93%]
+lfs/theme/tests/test_category_header.py ...                              [ 93%]
+lfs/theme/tests/test_category_page.py ....                               [ 93%]
+lfs/theme/tests/test_check_and_pay_terms.py .                            [ 93%]
+lfs/theme/tests/test_configurable_product.py .....                       [ 93%]
+lfs/theme/tests/test_contact.py .                                        [ 93%]
+lfs/theme/tests/test_filter_portlet.py .....                             [ 93%]
+lfs/theme/tests/test_layout.py .......                                   [ 93%]
+lfs/theme/tests/test_manufacturers.py .....                              [ 93%]
+lfs/theme/tests/test_mobile_menu.py .                                    [ 93%]
+lfs/theme/tests/test_my_account.py .......                               [ 94%]
+lfs/theme/tests/test_navigation.py .........                             [ 94%]
+lfs/theme/tests/test_og_description.py .........                         [ 94%]
+lfs/theme/tests/test_order_mails.py ...                                  [ 94%]
+lfs/theme/tests/test_organization.py ...                                 [ 94%]
+lfs/theme/tests/test_page.py .                                           [ 94%]
+lfs/theme/tests/test_pages.py ..............                             [ 94%]
+lfs/theme/tests/test_pages_portlet.py .                                  [ 94%]
+lfs/theme/tests/test_pagination.py ....                                  [ 94%]
+lfs/theme/tests/test_paypal_pages.py ..                                  [ 94%]
+lfs/theme/tests/test_portlet_slots.py ..                                 [ 95%]
+lfs/theme/tests/test_price_filter.py ......                              [ 95%]
+lfs/theme/tests/test_product_cards.py ........                           [ 95%]
+lfs/theme/tests/test_product_group.py .........                          [ 95%]
+lfs/theme/tests/test_product_images.py ......                            [ 95%]
+lfs/theme/tests/test_product_list.py .....................               [ 96%]
+lfs/theme/tests/test_product_page.py ...                                 [ 96%]
+lfs/theme/tests/test_product_portlets.py .........................       [ 96%]
+lfs/theme/tests/test_rating_mail.py ......                               [ 96%]
+lfs/theme/tests/test_review_pages.py .....                               [ 96%]
+lfs/theme/tests/test_reviews_tab.py .....                                [ 96%]
+lfs/theme/tests/test_shop_messages.py .....                              [ 96%]
+lfs/theme/tests/test_shop_page.py .                                      [ 97%]
+lfs/theme/tests/test_star_rating.py ....                                 [ 97%]
+lfs/theme/tests/test_thank_you_page.py ........                          [ 97%]
+lfs/theme/tests/test_titles.py .....                                     [ 97%]
+lfs/theme/tests/test_topseller_page.py .....                             [ 97%]
+lfs/theme/tests/test_variant_change.py ..                                [ 97%]
+lfs/theme/tests/test_variant_list.py .......                             [ 97%]
+lfs/utils/tests/test_utils.py .                                          [ 97%]
+lfs/voucher/tests/test_vouchers.py ......................                [ 98%]
+lfs/theme/tests/test_bulk_prices.py sss                                  [ 98%]
+lfs/theme/tests/test_checkout_tracking.py s                              [ 98%]
+lfs/catalog/tests/test_delivery_times.py ...........................     [ 98%]
+lfs/core/tests/test_seo_tags.py .                                        [ 98%]
+lfs/core/tests/test_settings_defaults.py ..                              [ 98%]
+lfs/core/tests/test_widgets.py ...                                       [ 98%]
+lfs/customer/tests/test_registration_spam.py .                           [ 98%]
+lfs/manage/tests/products/test_product_tabs_from_addons.py ....          [ 98%]
+lfs/manage/tests/products/test_products_services.py ......               [ 99%]
+lfs/manage/tests/shop/test_shop_tabs_from_addons.py ...                  [ 99%]
+lfs/manage/tests/test_help_links.py ......                               [ 99%]
+lfs/manage/tests/test_menu_entries.py .                                  [ 99%]
+lfs/manage/tests/test_pagination.py ...                                  [ 99%]
+lfs/tests/attacks/input/test_csrf.py ..                                  [ 99%]
+lfs/theme/tests/test_carousel.py .....                                   [ 99%]
+lfs/theme/tests/test_editor_html.py ...............                      [ 99%]
+lfs/theme/tests/test_star_rating.py .......                              [ 99%]
+lfs/theme/tests/test_stripe_card_fields.py .                             [ 99%]
+lfs/utils/tests/test_utils.py ....                                       [100%]
+
+=============================== warnings summary ===============================
+lfs/catalog/tests/test_cleanup_back_in_stock.py::test_deletes_unconfirmed_notifications_older_than_7_days_only[lfs_cleanup]
+lfs/catalog/tests/test_cleanup_back_in_stock.py::test_deletes_notifications_30_days_after_their_mail_went_out[lfs_cleanup]
+  /home/runner/work/repo/.venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1612: RuntimeWarning: DateTimeField Cart.modification_date received a naive datetime (2026-12-08 00:00:00) while time zone support is active.
+    warnings.warn(
+
+lfs/catalog/tests/test_cleanup_back_in_stock.py::test_deletes_unconfirmed_notifications_older_than_7_days_only[lfs_cleanup]
+lfs/catalog/tests/test_cleanup_back_in_stock.py::test_deletes_notifications_30_days_after_their_mail_went_out[lfs_cleanup]
+lfs/customer/tests/test_customer.py::TestCleanup::test_addresses_without_customer_or_order_are_removed_after_ten_days
+  /home/runner/work/repo/.venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1612: RuntimeWarning: DateTimeField BaseAddress.created received a naive datetime (2026-12-05 00:00:00) while time zone support is active.
+    warnings.warn(
+
+lfs/core/tests/test_sitemaps.py::test_the_sitemap_lists_what_a_visitor_can_open
+lfs/core/tests/test_sitemaps.py::test_only_manufacturers_with_active_products_are_listed
+lfs/core/tests/test_sitemaps.py::test_a_products_lastmod_is_its_last_change
+  /home/runner/work/repo/.venv/lib/python3.12/site-packages/django/contrib/sitemaps/__init__.py:73: UnorderedObjectListWarning: Pagination may yield inconsistent results with an unordered object_list: <class 'lfs.core.models.Shop'> QuerySet.
+    return paginator.Paginator(self._items(), self.limit)
+
+lfs/customer/tests/test_customer.py::TestAccountPages::test_orders_shows_only_the_own_orders_filtered_by_months
+  /home/runner/work/repo/.venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1671: RuntimeWarning: DateTimeField Order.created received a naive datetime (2026-11-15 16:14:23.891120) while time zone support is active.
+    warnings.warn(
+
+lfs/customer/tests/test_customer.py::TestAccountPages::test_orders_shows_only_the_own_orders_filtered_by_months
+  /home/runner/work/repo/.venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1671: RuntimeWarning: DateTimeField Order.created received a naive datetime (2026-11-15 16:14:23.897103) while time zone support is active.
+    warnings.warn(
+
+lfs/order/tests/test_order.py::TestTheOrder::test_keeps_the_message_the_delivery_date_and_the_bank_account
+  /home/runner/work/repo/.venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1671: RuntimeWarning: DateTimeField Order.requested_delivery_date received a naive datetime (2026-12-24 10:00:00) while time zone support is active.
+    warnings.warn(
+
+lfs/tests/attacks/access/test_customer_data.py::TestOrders::test_order_list_filter_post_does_not_show_the_orders_of_another_customer
+  /home/runner/work/repo/.venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1671: RuntimeWarning: DateTimeField Order.created received a naive datetime (2025-12-20 16:18:14.134501) while time zone support is active.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+===== 4983 passed, 9 skipped, 1 xfailed, 12 warnings in 561.16s (0:09:21) ======
+##runok step 2 exit 0
+##runok done

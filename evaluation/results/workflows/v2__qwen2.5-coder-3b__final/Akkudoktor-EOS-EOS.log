@@ -1,0 +1,400 @@
+ + pydantic-core==2.50.5
+ + pydantic-extra-types==2.11.2
+ + pydantic-settings==2.16.3
+ + pygments==2.21.0
+ + pypdf==7.0.0
+ + pytest==9.2.0
+ + pytest-asyncio==1.5.0
+ + pytest-cov==7.1.0
+ + pytest-xdist==3.8.0
+ + pytest-xprocess==1.0.2
+ + python-dateutil==2.9.0.post0
+ + python-discovery==1.6.4
+ + python-dotenv==1.2.3
+ + python-fasthtml==0.15.2
+ + python-multipart==0.0.32
+ + pytz==2026.3.post1
+ + pyyaml==6.0.3
+ + questionary==2.1.1
+ + requests==2.34.2
+ + rich==15.0.0
+ + rich-toolkit==0.20.6
+ + roman-numerals==4.1.0
+ + scikit-learn==1.9.1
+ + scipy==1.17.1
+ + scipy-stubs==1.17.1.5
+ + shellingham==1.5.4
+ + six==1.17.0
+ + smmap==5.0.3
+ + snowballstemmer==3.1.1
+ + soupsieve==2.9.2
+ + sphinx==9.0.4
+ + sphinx-rtd-theme==3.1.0
+ + sphinx-tabs==3.5.0
+ + sphinxcontrib-applehelp==2.0.0
+ + sphinxcontrib-devhelp==2.0.0
+ + sphinxcontrib-htmlhelp==2.1.0
+ + sphinxcontrib-jquery==4.1
+ + sphinxcontrib-jsmath==1.0.1
+ + sphinxcontrib-mermaid==2.1.1
+ + sphinxcontrib-qthelp==2.0.0
+ + sphinxcontrib-serializinghtml==2.0.0
+ + starlette==1.7.0
+ + statsmodels==0.15.0
+ + termcolor==3.3.0
+ + threadpoolctl==3.8.0
+ + tokenize-rt==6.2.0
+ + tomlkit==0.15.1
+ + tornado==6.6.1
+ + truststore==0.10.4
+ + typer==0.27.2
+ + types-docutils==0.23.0.20260923
+ + types-psutil==7.2.2.20261122
+ + types-pyyaml==6.0.12.20261103
+ + types-requests==2.33.0.20261030
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.4
+ + tzdata==2026.3
+ + tzfpy==2.1.2
+ + urllib3==2.8.0
+ + uvicorn==0.54.0
+ + uvloop==0.22.1
+ + virtualenv==21.14.13
+ + watchfiles==1.2.0
+ + wcwidth==0.8.3
+ + websockets==17.1
+ + wrapt==2.4.0
+ + xyzservices==2026.9.1
+##runok step 1 exit 0
+##runok step 2 start
+/home/runner/work/repo/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.6.0
+rootdir: /home/runner/work/repo
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.15.1, asyncio-1.5.0, cov-7.1.0, platformdirs-4.14.9, xdist-3.8.0, xprocess-1.0.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 6370 items
+
+tests/test_absence.py ...............                                    [  0%]
+tests/test_adapter.py .......                                            [  0%]
+tests/test_adapternodered.py ........                                    [  0%]
+tests/test_ai.py .................................................       [  1%]
+tests/test_appliancelimits.py ....................                       [  1%]
+tests/test_appliancemidnight.py ........................................ [  2%]
+........................................................................ [  3%]
+...............................                                          [  3%]
+tests/test_appliancereports.py ......................................... [  4%]
+........................................................................ [  5%]
+...................                                                      [  5%]
+tests/test_applianceruns.py ............................................ [  6%]
+...............................................                          [  7%]
+tests/test_appliancescheduling.py ...................                    [  7%]
+tests/test_cache.py .................................................... [  8%]
+...............                                                          [  8%]
+tests/test_chargepowerstep.py ...........                                [  8%]
+tests/test_config.py ................................................... [  9%]
+....................................                                     [ 10%]
+tests/test_configabc.py ................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+..............................................                           [ 13%]
+tests/test_configmigrate.py ............................................ [ 14%]
+.                                                                        [ 14%]
+tests/test_configpartialupdate.py ...................................... [ 15%]
+........................................................................ [ 16%]
+......                                                                   [ 16%]
+tests/test_dataabccompact.py ......................................      [ 17%]
+tests/test_dataabccontainer.py ......................s.                  [ 17%]
+tests/test_dataabcprovider.py ..................                         [ 17%]
+tests/test_dataabcrecord.py ........................................     [ 18%]
+tests/test_dataabcsequence.py .......................................... [ 18%]
+..................                                                       [ 19%]
+tests/test_dataabcsequencedb.py ........................................ [ 19%]
+.............................                                            [ 20%]
+tests/test_database.py ................................................. [ 21%]
+..............                                                           [ 21%]
+tests/test_databaseabc.py .............................................. [ 22%]
+.........                                                                [ 22%]
+tests/test_datetimeutil.py ............................................. [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+............................                                             [ 29%]
+tests/test_dependencywarnings.py .                                       [ 29%]
+tests/test_devicesprofilebattery.py .................................... [ 29%]
+........................................................................ [ 30%]
+........................................................                 [ 31%]
+tests/test_devicesprofilecurve.py .....................                  [ 31%]
+tests/test_devicesprofileinverter.py ..............................      [ 32%]
+tests/test_devicesprofilestore.py ...................................... [ 32%]
+.....................                                                    [ 33%]
+tests/test_devicessettingsbattery.py ................................... [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+..............................................                           [ 36%]
+tests/test_devicessettingsinverter.py .................................. [ 37%]
+.                                                                        [ 37%]
+tests/test_doc.py ....sss                                                [ 37%]
+tests/test_docsphinx.py .s.....                                          [ 37%]
+tests/test_docstringrst.py .                                             [ 37%]
+tests/test_elecfeefixed.py .............s                                [ 37%]
+tests/test_elecpriceabc.py .......                                       [ 37%]
+tests/test_elecpriceakkudoktor.py ...........s                           [ 38%]
+tests/test_elecpricecalibration.py ....                                  [ 38%]
+tests/test_elecpriceenergycharts.py .................................... [ 38%]
+........................................................................ [ 39%]
+......................s                                                  [ 40%]
+tests/test_elecpricefixed.py .........s                                  [ 40%]
+tests/test_elecpriceimport.py ..........                                 [ 40%]
+tests/test_elecpriceresidualload.py .................................... [ 41%]
+...................                                                      [ 41%]
+tests/test_elecpricesmard.py ...                                         [ 41%]
+tests/test_elecpricetibber.py ...................                        [ 41%]
+tests/test_emplan.py ................                                    [ 42%]
+tests/test_emsnotify.py ....                                             [ 42%]
+tests/test_eosdashbrowser.py ssss                                        [ 42%]
+tests/test_eosdashcomponents.py ........                                 [ 42%]
+tests/test_eosdashconfig.py .......                                      [ 42%]
+tests/test_eosdashprediction.py .................                        [ 42%]
+tests/test_eosdashprofile.py ........................................... [ 43%]
+..................................................                       [ 44%]
+tests/test_eosdashserver.py ............                                 [ 44%]
+tests/test_eosdashsettings.py .......................................    [ 44%]
+tests/test_eosdashwizard.py ............................................ [ 45%]
+.........                                                                [ 45%]
+tests/test_feedintariffabc.py .......                                    [ 45%]
+tests/test_feedintariffakkudoktor.py .....                               [ 45%]
+tests/test_feedintariffdvhubonline.py ...........s                       [ 46%]
+tests/test_feedintariffenergycharts.py ................................. [ 46%]
+........................................................................ [ 47%]
+.                                                                        [ 47%]
+tests/test_feedintarifffixed.py ..                                       [ 47%]
+tests/test_feedintariffsmard.py .                                        [ 47%]
+tests/test_feedintarifftibber.py ......                                  [ 47%]
+tests/test_footer.py ...                                                 [ 48%]
+tests/test_forecastcoverage.py ....                                      [ 48%]
+tests/test_formerimportlimit.py ......                                   [ 48%]
+tests/test_formersearchsettings.py ..................................... [ 48%]
+................                                                         [ 48%]
+tests/test_formersettings.py ........................................... [ 49%]
+........................................................................ [ 50%]
+.....................                                                    [ 51%]
+tests/test_frostphysics.py ................................              [ 51%]
+tests/test_fullcharge.py ...................................             [ 52%]
+tests/test_fullchargerequest.py ........................................ [ 52%]
+..                                                                       [ 52%]
+tests/test_genetic0migration.py ........................................ [ 53%]
+..........................                                               [ 53%]
+tests/test_gridinterpolator.py .........                                 [ 54%]
+tests/test_homeassistant.py .....ss...............                       [ 54%]
+tests/test_hourlyrequest.py ...........................................  [ 55%]
+tests/test_interpolator.py ..............                                [ 55%]
+tests/test_inverterzeropower.py ........................................ [ 55%]
+....................                                                     [ 56%]
+tests/test_jit.py ..................                                     [ 56%]
+tests/test_kernelchargelimits.py ........................                [ 56%]
+tests/test_kernelinvariants.py ....................................      [ 57%]
+tests/test_kernelinverter.py ........................................... [ 58%]
+................                                                         [ 58%]
+tests/test_kernelinvertercurve.py ...................................... [ 58%]
+..............................................................           [ 59%]
+tests/test_kernelobjectiveunits.py ....................................  [ 60%]
+tests/test_kernelstorage.py ............................................ [ 61%]
+........................................................................ [ 62%]
+..............                                                           [ 62%]
+tests/test_lazyimports.py ....                                           [ 62%]
+tests/test_legacysolution.py ............                                [ 62%]
+tests/test_loadakkudoktor.py .................                           [ 63%]
+tests/test_loadvrm.py .....                                              [ 63%]
+tests/test_logging.py ..                                                 [ 63%]
+tests/test_measurement.py .............................................. [ 63%]
+...............................................                          [ 64%]
+tests/test_measurementbatterycapacity.py .........................       [ 65%]
+tests/test_measurementenergy.py ......................................   [ 65%]
+tests/test_measurementhousehold.py ........................              [ 65%]
+tests/test_noderedpricepreflight.py s                                    [ 65%]
+tests/test_ohmrakel42ems.py ............                                 [ 66%]
+tests/test_ohmrakel42reserve.py ........................................ [ 66%]
+......                                                                   [ 66%]
+tests/test_ohmrakel42settings.py .............                           [ 67%]
+tests/test_ohmrakel42solution.py ....................................    [ 67%]
+tests/test_ohmrakel42tailoutput.py ...............                       [ 67%]
+tests/test_optimizationcompatibility.py ...........                      [ 68%]
+tests/test_optimizeresponse.py .....                                     [ 68%]
+tests/test_peakshaving.py .......................................        [ 68%]
+tests/test_planningblock.py ..                                           [ 68%]
+tests/test_planninggrid.py ...............................               [ 69%]
+tests/test_planningrequestdevices.py ................................... [ 69%]
+...................................................................      [ 70%]
+tests/test_planningrequestthermal.py ................................... [ 71%]
+....................                                                     [ 71%]
+tests/test_prediction.py .............                                   [ 71%]
+tests/test_predictionabc.py ............................s............... [ 72%]
+..                                                                       [ 72%]
+tests/test_presence.py ................................................  [ 73%]
+tests/test_presenceabsencerest.py .............                          [ 73%]
+tests/test_priceabc.py ..........                                        [ 73%]
+tests/test_pvakkuadapt.py .............................................  [ 74%]
+tests/test_pvakkuadaptquality.py ..........                              [ 74%]
+tests/test_pvakkuadaptresponse.py ..............                         [ 74%]
+tests/test_pvakkuadapttrend.py ..............                            [ 75%]
+tests/test_pvforecast.py .......                                         [ 75%]
+tests/test_pvforecastakkudoktor.py .........                             [ 75%]
+tests/test_pvforecastakkudoktorlocal.py ................................ [ 75%]
+........................                                                 [ 76%]
+tests/test_pvforecastakkudoktorlocalsnow.py ....................         [ 76%]
+tests/test_pvforecastforecastsolar.py .................                  [ 76%]
+tests/test_pvforecasthomeassistant.py .........                          [ 76%]
+tests/test_pvforecastimport.py ..........                                [ 77%]
+tests/test_pvforecastpvlib.py .......................................... [ 77%]
+....................                                                     [ 78%]
+tests/test_pvforecastpvnode.py .........                                 [ 78%]
+tests/test_pvforecastsolcast.py ............                             [ 78%]
+tests/test_pvforecastvrm.py .....                                        [ 78%]
+tests/test_pydantic.py ................................................. [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 82%]
+.............                                                            [ 82%]
+tests/test_resterror.py ...........                                      [ 83%]
+tests/test_retentionmanager.py ......................................... [ 83%]
+.................                                                        [ 83%]
+tests/test_scriptlintfilenames.py ..............................         [ 84%]
+tests/test_scriptshardtestfiles.py ...........                           [ 84%]
+tests/test_searchexact.py .........................................      [ 85%]
+tests/test_searchguard.py ............................................   [ 85%]
+tests/test_searchobjectivehelpers.py ....                                [ 85%]
+tests/test_server.py ................................................... [ 86%]
+.                                                                        [ 86%]
+tests/test_servercleanup.py .....................                        [ 87%]
+tests/test_serverconfigsecrets.py .........                              [ 87%]
+tests/test_serverendpoint.py .                                           [ 87%]
+tests/test_servermarker.py .........                                     [ 87%]
+tests/test_serverports.py ............................                   [ 87%]
+tests/test_serverrestprofile.py ..........................               [ 88%]
+tests/test_solutioncolumns.py ................                           [ 88%]
+tests/test_stringutil.py ..........................                      [ 88%]
+tests/test_system.py .............                                       [ 89%]
+tests/test_tailhorizon.py .............................................. [ 89%]
+.....                                                                    [ 89%]
+tests/test_terminalvalue.py .............                                [ 90%]
+tests/test_thermalcomfort.py ............                                [ 90%]
+tests/test_thermalconfigbase.py .............                            [ 90%]
+tests/test_thermaldevice.py ............................................ [ 91%]
+                                                                         [ 91%]
+tests/test_thermaldiagnostics.py ...                                     [ 91%]
+tests/test_thermaldistribution.py ...................................... [ 91%]
+.................................................                        [ 92%]
+tests/test_thermaldistributionlearning.py .................              [ 92%]
+tests/test_thermallearning.py .......................................... [ 93%]
+.................                                                        [ 93%]
+tests/test_thermalmodels.py ............................................ [ 94%]
+..................................................                       [ 95%]
+tests/test_thermalsearch.py .......................................      [ 95%]
+tests/test_thermalsettings.py .......................................... [ 96%]
+...........................................                              [ 97%]
+tests/test_thermaltracking.py .......................................... [ 97%]
+............................                                             [ 98%]
+tests/test_thermaltrackingpowercache.py ..                               [ 98%]
+tests/test_typingmodels.py .......................                       [ 98%]
+tests/test_typingmypytooling.py s                                        [ 98%]
+tests/test_version.py ................................                   [ 99%]
+tests/test_weatherbrightsky.py .......                                   [ 99%]
+tests/test_weatherclearoutside.py ..........sss                          [ 99%]
+tests/test_weatherimport.py ..........                                   [ 99%]
+tests/test_weatheropenmeteo.py .................                         [100%]
+
+=============================== warnings summary ===============================
+src/akkudoktoreos/devices/settings/batterysettings.py:1403
+  /home/runner/work/repo/src/akkudoktoreos/devices/settings/batterysettings.py:1403: DeprecationWarning: String shape expressions like '*' are deprecated, use type expressions instead, e.g. Shape[L[3], int, Range[L[2], L[4]], *Repeat]
+    def validate_and_sort_charge_rates(cls, v: Any) -> NDArray[Shape["*"], float]:
+
+src/akkudoktoreos/core/dataabc.py:1514
+  /home/runner/work/repo/src/akkudoktoreos/core/dataabc.py:1514: DeprecationWarning: String shape expressions like '*' are deprecated, use type expressions instead, e.g. Shape[L[3], int, Range[L[2], L[4]], *Repeat]
+    ) -> NDArray[Shape["*"], Any]:
+
+src/akkudoktoreos/core/dataabc.py:2688
+  /home/runner/work/repo/src/akkudoktoreos/core/dataabc.py:2688: DeprecationWarning: String shape expressions like '*' are deprecated, use type expressions instead, e.g. Shape[L[3], int, Range[L[2], L[4]], *Repeat]
+    ) -> NDArray[Shape["*"], Any]:
+
+src/akkudoktoreos/measurement/measurement.py:577
+  /home/runner/work/repo/src/akkudoktoreos/measurement/measurement.py:577: DeprecationWarning: String shape expressions like '*' are deprecated, use type expressions instead, e.g. Shape[L[3], int, Range[L[2], L[4]], *Repeat]
+    ) -> dict[str, NDArray[Shape["*"], float]]:
+
+src/akkudoktoreos/measurement/measurement.py:859
+  /home/runner/work/repo/src/akkudoktoreos/measurement/measurement.py:859: DeprecationWarning: String shape expressions like '*' are deprecated, use type expressions instead, e.g. Shape[L[3], int, Range[L[2], L[4]], *Repeat]
+    ) -> NDArray[Shape["*"], float]:
+
+.venv/lib/python3.13/site-packages/_pytest/python.py:144
+  /home/runner/work/repo/.venv/lib/python3.13/site-packages/_pytest/python.py:144: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: tests/test_appliancereports.py::TestOnceAcrossMidnight::test_the_order_of_the_start_reports_does_not_matter, argvalues type: permutations
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+tests/test_ai.py::TestMattpocockSkills::test_engineering_skills_match_upstream
+  /home/runner/work/repo/tests/test_ai.py:170: UserWarning: ai/skills/engineering differs from mattpocock/skills@main:
+    changed: ask-matt/SKILL.md
+    changed: code-review/SKILL.md
+    changed: domain-modeling/ADR-FORMAT.md
+    changed: domain-modeling/GLOSSARY-FORMAT.md
+    changed: domain-modeling/SKILL.md
+    changed: implement-spec/SKILL.md
+    changed: implement/SKILL.md
+    changed: improve-codebase-architecture/HTML-REPORT.md
+    changed: improve-codebase-architecture/SKILL.md
+    changed: prototype/SKILL.md
+    changed: retro/SKILL.md
+    changed: setup-matt-pocock-skills/SKILL.md
+    changed: setup-matt-pocock-skills/issue-tracker-github.md
+    changed: setup-matt-pocock-skills/issue-tracker-gitlab.md
+    changed: setup-matt-pocock-skills/issue-tracker-local.md
+    changed: tdd/SKILL.md
+    changed: to-tickets/SKILL.md
+    changed: wayfinder/SKILL.md
+    changed: wizard/template.sh
+  Run 'uv run python scripts/update_mattpocock_skills.py' to update.
+    warnings.warn(
+
+tests/test_eosdashprediction.py: 35 warnings
+  /home/runner/work/repo/.venv/lib/python3.13/site-packages/bokeh/models/sources.py:318: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    _df.reset_index(inplace=True)
+
+tests/test_planningrequestdevices.py::test_an_objective_that_is_only_infinite_with_the_other_costs_is_an_error
+  /home/runner/work/repo/src/akkudoktoreos/optimization/search/moves.py:447: RuntimeWarning: overflow encountered in scalar subtract
+    total -= stored_energy_value(values[row], finals[storage])
+
+tests/test_pvakkuadapt.py: 7 warnings
+tests/test_pvforecastakkudoktorlocal.py: 66 warnings
+tests/test_pvforecastakkudoktorlocalsnow.py: 30 warnings
+tests/test_pvforecastpvlib.py: 7 warnings
+tests/test_weatherbrightsky.py: 4 warnings
+tests/test_weatherclearoutside.py: 58 warnings
+tests/test_weatheropenmeteo.py: 7 warnings
+  /home/runner/work/repo/.venv/lib/python3.13/site-packages/pvlib/tools.py:217: Pandas4Warning: DatetimeIndex.dayofyear is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_year instead.
+    return _pandas_to_utc(pd_object).dayofyear
+
+tests/test_pvakkuadapt.py: 5 warnings
+tests/test_pvforecastakkudoktorlocal.py: 35 warnings
+tests/test_weatherbrightsky.py: 2 warnings
+tests/test_weatherclearoutside.py: 29 warnings
+tests/test_weatheropenmeteo.py: 6 warnings
+  /home/runner/work/repo/.venv/lib/python3.13/site-packages/pvlib/clearsky.py:248: Pandas4Warning: DatetimeIndex.dayofyear is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_year instead.
+    dayofyear = time_utc.dayofyear
+
+tests/test_pvforecastakkudoktorlocalsnow.py::test_step_model_matches_pvlib_coverage_nrel
+  /home/runner/work/repo/.venv/lib/python3.13/site-packages/pvlib/snow.py:61: Pandas4Warning: A future version of pandas will return a BaseOffset object instead of a string from infer_freq. Use pd.set_option('future.infer_freq_returns_offset', True) to get the future behavior, or set to False to keep the old behavior and silence this warning. To preserve the string representation, use ``infer_freq(...).freqstr``.
+    freq = pd.infer_freq(snowfall.index)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========== 6348 passed, 22 skipped, 300 warnings in 857.81s (0:14:17) ==========
+##runok step 2 exit 0
+##runok done

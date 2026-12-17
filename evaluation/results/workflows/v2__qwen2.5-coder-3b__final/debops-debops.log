@@ -1,0 +1,81 @@
+##runok clone start
+##runok clone exit 0
+##runok step 0 start
+Obtaining file:///home/runner/work/repo
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Collecting distro (from debops==3.4.0)
+  Using cached distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting dnspython (from debops==3.4.0)
+  Using cached dnspython-2.9.2-py3-none-any.whl.metadata (5.8 kB)
+Collecting future (from debops==3.4.0)
+  Downloading future-1.0.0-py3-none-any.whl.metadata (4.0 kB)
+Collecting jinja2 (from debops==3.4.0)
+  Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting jsonschema (from debops==3.4.0)
+  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting packaging (from debops==3.4.0)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pyyaml (from debops==3.4.0)
+  Using cached pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting pyxdg (from debops==3.4.0)
+  Downloading pyxdg-0.28-py2.py3-none-any.whl.metadata (567 bytes)
+Collecting toml (from debops==3.4.0)
+  Using cached toml-0.10.2-py2.py3-none-any.whl.metadata (7.1 kB)
+Collecting python-dotenv (from debops==3.4.0)
+  Using cached python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Collecting gitpython (from debops==3.4.0)
+  Downloading gitpython-3.2.1-py3-none-any.whl.metadata (13 kB)
+Collecting gitdb<5,>=4.0.1 (from gitpython->debops==3.4.0)
+  Downloading gitdb-4.0.12-py3-none-any.whl.metadata (1.2 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->debops==3.4.0)
+  Using cached markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting attrs>=22.2.0 (from jsonschema->debops==3.4.0)
+  Using cached attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting jsonschema-specifications>=2023.03.6 (from jsonschema->debops==3.4.0)
+  Using cached jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting referencing>=0.28.4 (from jsonschema->debops==3.4.0)
+  Using cached referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting rpds-py>=0.25.0 (from jsonschema->debops==3.4.0)
+  Using cached rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Collecting smmap<6,>=3.0.1 (from gitdb<5,>=4.0.1->gitpython->debops==3.4.0)
+  Downloading smmap-5.0.3-py3-none-any.whl.metadata (4.6 kB)
+Collecting typing-extensions>=4.4.0 (from referencing>=0.28.4->jsonschema->debops==3.4.0)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Using cached distro-1.9.0-py3-none-any.whl (20 kB)
+Using cached dnspython-2.9.2-py3-none-any.whl (360 kB)
+Downloading future-1.0.0-py3-none-any.whl (491 kB)
+Downloading gitpython-3.2.1-py3-none-any.whl (231 kB)
+Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Downloading pyxdg-0.28-py2.py3-none-any.whl (49 kB)
+Using cached pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (848 kB)
+Using cached toml-0.10.2-py2.py3-none-any.whl (16 kB)
+Using cached attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading gitdb-4.0.12-py3-none-any.whl (62 kB)
+Using cached jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Using cached markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Using cached referencing-0.37.0-py3-none-any.whl (26 kB)
+Using cached rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+Downloading smmap-5.0.3-py3-none-any.whl (24 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Building wheels for collected packages: debops
+  Building editable for debops (pyproject.toml): started
+  Building editable for debops (pyproject.toml): finished with status 'done'
+  Created wheel for debops: filename=debops-3.4.0-0.editable-py2.py3-none-any.whl size=84395 sha256=29d6437ed385c5fff20185f0207c04c530bee81c087c85bf67f142fced7ca6a5
+  Stored in directory: /tmp/pip-ephem-wheel-cache-hndtx7el/wheels/35/4e/3d/0b406d92f6c99dbca74e87be689c4175d2dee15adb9064fcc1
+Successfully built debops
+Installing collected packages: pyxdg, typing-extensions, toml, smmap, rpds-py, pyyaml, python-dotenv, packaging, MarkupSafe, future, dnspython, distro, attrs, referencing, jinja2, gitdb, jsonschema-specifications, gitpython, jsonschema, debops
+Successfully installed MarkupSafe-3.0.4 attrs-26.1.0 debops-3.4.0 distro-1.9.0 dnspython-2.9.2 future-1.0.0 gitdb-4.0.12 gitpython-3.2.1 jinja2-3.1.6 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 packaging-26.4 python-dotenv-1.2.4 pyxdg-0.28 pyyaml-6.0.5 referencing-0.37.0 rpds-py-2026.9.1 smmap-5.0.3 toml-0.10.2 typing-extensions-4.16.0
+##runok step 0 exit 0
+##runok step 1 start
+/usr/local/bin/python: No module named pytest
+##runok step 1 exit 1

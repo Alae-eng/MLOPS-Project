@@ -1,0 +1,400 @@
+strategies/tests/test_cheetah_exits.py:14: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+_____ ERROR collecting strategies/tests/test_chimp_family_topup_cohort.py ______
+ImportError while importing test module '/home/runner/work/repo/strategies/tests/test_chimp_family_topup_cohort.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+strategies/tests/test_chimp_family_topup_cohort.py:21: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+________ ERROR collecting strategies/tests/test_hornet_concentrated.py _________
+ImportError while importing test module '/home/runner/work/repo/strategies/tests/test_hornet_concentrated.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+strategies/tests/test_hornet_concentrated.py:38: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+____________ ERROR collecting strategies/tests/test_mantis_exits.py ____________
+ImportError while importing test module '/home/runner/work/repo/strategies/tests/test_mantis_exits.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+strategies/tests/test_mantis_exits.py:16: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+____ ERROR collecting strategies/tests/test_margin_pct_scales_the_tiers.py _____
+ImportError while importing test module '/home/runner/work/repo/strategies/tests/test_margin_pct_scales_the_tiers.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+strategies/tests/test_margin_pct_scales_the_tiers.py:27: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+____ ERROR collecting strategies/tests/test_no_null_optional_signal_keys.py ____
+ImportError while importing test module '/home/runner/work/repo/strategies/tests/test_no_null_optional_signal_keys.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+strategies/tests/test_no_null_optional_signal_keys.py:26: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+__________ ERROR collecting strategies/tests/test_one_price_ladder.py __________
+ImportError while importing test module '/home/runner/work/repo/strategies/tests/test_one_price_ladder.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+strategies/tests/test_one_price_ladder.py:33: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+________ ERROR collecting strategies/tests/test_penguin_family_drift.py ________
+ImportError while importing test module '/home/runner/work/repo/strategies/tests/test_penguin_family_drift.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+strategies/tests/test_penguin_family_drift.py:22: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+___ ERROR collecting strategies/tests/test_phase1_off_names_the_hard_stop.py ___
+ImportError while importing test module '/home/runner/work/repo/strategies/tests/test_phase1_off_names_the_hard_stop.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+strategies/tests/test_phase1_off_names_the_hard_stop.py:15: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+___________ ERROR collecting strategies/tests/test_pre_move_gate.py ____________
+ImportError while importing test module '/home/runner/work/repo/strategies/tests/test_pre_move_gate.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+strategies/tests/test_pre_move_gate.py:38: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+_____ ERROR collecting strategies/tests/test_raptor_direction_from_side.py _____
+ImportError while importing test module '/home/runner/work/repo/strategies/tests/test_raptor_direction_from_side.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+strategies/tests/test_raptor_direction_from_side.py:19: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+____________ ERROR collecting strategies/tests/test_raptor_exits.py ____________
+ImportError while importing test module '/home/runner/work/repo/strategies/tests/test_raptor_exits.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+strategies/tests/test_raptor_exits.py:14: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+____________ ERROR collecting strategies/tests/test_score_floors.py ____________
+ImportError while importing test module '/home/runner/work/repo/strategies/tests/test_score_floors.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+strategies/tests/test_score_floors.py:28: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+________ ERROR collecting strategies/tests/test_template_fee_config.py _________
+ImportError while importing test module '/home/runner/work/repo/strategies/tests/test_template_fee_config.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+strategies/tests/test_template_fee_config.py:21: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+______ ERROR collecting strategies/tests/test_version_tracks_behaviour.py ______
+ImportError while importing test module '/home/runner/work/repo/strategies/tests/test_version_tracks_behaviour.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+strategies/tests/test_version_tracks_behaviour.py:53: in <module>
+    import behaviour_hash as BH  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+senpi-trading-runtime/scripts/behaviour_hash.py:47: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+_________ ERROR collecting strategies/tortoise/tests/test_tortoise.py __________
+ImportError while importing test module '/home/runner/work/repo/strategies/tortoise/tests/test_tortoise.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+strategies/tortoise/tests/test_tortoise.py:18: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+____________ ERROR collecting strategies/viper/tests/test_engine.py ____________
+import file mismatch:
+imported module 'test_engine' has this __file__ attribute:
+  /home/runner/work/repo/strategies/ant/tests/test_engine.py
+which is not the same as the test file we want to collect:
+  /home/runner/work/repo/strategies/viper/tests/test_engine.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+__________ ERROR collecting strategies/volcano/tests/test_volcano.py ___________
+ImportError while importing test module '/home/runner/work/repo/strategies/volcano/tests/test_volcano.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+strategies/volcano/tests/test_volcano.py:25: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+__________ ERROR collecting strategies/vulture/tests/test_vulture.py ___________
+ImportError while importing test module '/home/runner/work/repo/strategies/vulture/tests/test_vulture.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+strategies/vulture/tests/test_vulture.py:15: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+___________ ERROR collecting strategies/weaver/tests/test_engine.py ____________
+import file mismatch:
+imported module 'test_engine' has this __file__ attribute:
+  /home/runner/work/repo/strategies/ant/tests/test_engine.py
+which is not the same as the test file we want to collect:
+  /home/runner/work/repo/strategies/weaver/tests/test_engine.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_________ ERROR collecting strategies/whalehunter/tests/test_engine.py _________
+import file mismatch:
+imported module 'test_engine' has this __file__ attribute:
+  /home/runner/work/repo/strategies/ant/tests/test_engine.py
+which is not the same as the test file we want to collect:
+  /home/runner/work/repo/strategies/whalehunter/tests/test_engine.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+____ ERROR collecting strategies/whalehunter/tests/test_engine_verbatim.py _____
+import file mismatch:
+imported module 'test_engine_verbatim' has this __file__ attribute:
+  /home/runner/work/repo/strategies/pilotfish/tests/test_engine_verbatim.py
+which is not the same as the test file we want to collect:
+  /home/runner/work/repo/strategies/whalehunter/tests/test_engine_verbatim.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+___ ERROR collecting strategies/whalehunter/tests/test_partial_headcount.py ____
+import file mismatch:
+imported module 'test_partial_headcount' has this __file__ attribute:
+  /home/runner/work/repo/strategies/phalanx/tests/test_partial_headcount.py
+which is not the same as the test file we want to collect:
+  /home/runner/work/repo/strategies/whalehunter/tests/test_partial_headcount.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+__________ ERROR collecting strategies/wolf/tests/test_margin_pct.py ___________
+ImportError while importing test module '/home/runner/work/repo/strategies/wolf/tests/test_margin_pct.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+strategies/wolf/tests/test_margin_pct.py:12: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+______________ ERROR collecting strategies/yak/tests/test_yak.py _______________
+ImportError while importing test module '/home/runner/work/repo/strategies/yak/tests/test_yak.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+strategies/yak/tests/test_yak.py:18: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+________________ ERROR collecting tests/test_context_budgets.py ________________
+ImportError while importing test module '/home/runner/work/repo/tests/test_context_budgets.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_context_budgets.py:29: in <module>
+    import openclaw_measure as om  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/context_budget/openclaw_measure.py:32: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+_______________ ERROR collecting tests/test_openclaw_measure.py ________________
+ImportError while importing test module '/home/runner/work/repo/tests/test_openclaw_measure.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_openclaw_measure.py:16: in <module>
+    import openclaw_measure as om  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/context_budget/openclaw_measure.py:32: in <module>
+    import yaml
+E   ModuleNotFoundError: No module named 'yaml'
+=========================== short test summary info ============================
+ERROR senpi-improve-trades/tests/test_improve_trades_skill_layout.py
+ERROR senpi-portfolio/tests/test_portfolio_skill_layout.py
+ERROR senpi-strategy-author/tests/test_decision7_table_matches_presets.py
+ERROR senpi-strategy-author/tests/test_exit_preview_matches_presets.py
+ERROR senpi-strategy-ops/tests/test_skill_surface.py
+ERROR senpi-strategy-ops/tests/test_status.py
+ERROR senpi-trading-runtime/tests/test_min_budget_golden.py
+ERROR strategies/armadillo/tests/test_engine.py
+ERROR strategies/asia-ai/tests/test_margin_pct.py
+ERROR strategies/athena/tests/test_arm_sizing.py
+ERROR strategies/athena/tests/test_entry_gates.py
+ERROR strategies/athena/tests/test_hedge_exits.py
+ERROR strategies/athena/tests/test_legs_verbatim.py
+ERROR strategies/athena-concentrated/tests/test_arm_sizing.py
+ERROR strategies/athena-concentrated/tests/test_hedge_exits.py
+ERROR strategies/athena-concentrated/tests/test_legs_verbatim.py
+ERROR strategies/athena-x/tests/test_hedge_exits_x.py
+ERROR strategies/athena-x/tests/test_price_parity.py
+ERROR strategies/bison/tests/test_leverage.py
+ERROR strategies/chameleon/tests/test_lookback.py
+ERROR strategies/chameleon/tests/test_turning_required.py
+ERROR strategies/chimp/tests/test_engine.py
+ERROR strategies/chimp/tests/test_package_shape.py
+ERROR strategies/chipmunk/tests/test_chipmunk.py
+ERROR strategies/chipmunk/tests/test_regime_window.py
+ERROR strategies/condor/tests/test_emit_path.py
+ERROR strategies/condor/tests/test_sizing_and_freshness.py
+ERROR strategies/condor-concentrated/tests/test_condor_concentrated.py
+ERROR strategies/condor-concentrated/tests/test_sizing_and_freshness.py
+ERROR strategies/cougar/tests/test_margin_pct.py
+ERROR strategies/crane/tests/test_engine.py
+ERROR strategies/cub/test_preipo_fresh_listing.py - AttributeError: module 'scoring' has no attribute 'score_thematic'
+ERROR strategies/dugong/tests/test_engine.py
+ERROR strategies/gannet/tests/test_gannet.py
+ERROR strategies/gannet-duo/tests/test_engine_parity.py
+ERROR strategies/gannet-duo/tests/test_gannet_duo.py
+ERROR strategies/gecko/tests/test_engine.py
+ERROR strategies/gibbon/tests/test_engine.py
+ERROR strategies/gibbon/tests/test_package_shape.py
+ERROR strategies/gorilla/tests/test_engine.py
+ERROR strategies/gorilla/tests/test_package_shape.py
+ERROR strategies/hen/tests/test_engine.py
+ERROR strategies/hydra/tests/test_hydra.py
+ERROR strategies/ibex/tests/test_engine_parity.py
+ERROR strategies/ibex/tests/test_ibex.py
+ERROR strategies/ibis-concentrated/tests/test_engine_parity.py
+ERROR strategies/ibis-concentrated/tests/test_ibis_concentrated.py
+ERROR strategies/kingfisher/tests/test_kingfisher.py
+ERROR strategies/kinkajou/tests/test_kinkajou.py
+ERROR strategies/koala/tests/test_asset_case.py
+ERROR strategies/koala/tests/test_koala.py
+ERROR strategies/kudu/tests/test_kudu.py
+ERROR strategies/lemur/tests/test_lemur.py
+ERROR strategies/magpie/tests/test_magpie.py
+ERROR strategies/manatee/tests/test_engine.py
+ERROR strategies/moose/tests/test_moose.py
+ERROR strategies/mustang/tests/test_mustang.py
+ERROR strategies/mustang-semis/tests/test_engine_parity.py
+ERROR strategies/mustang-semis/tests/test_mustang_semis.py
+ERROR strategies/mustang-sp500/tests/test_engine_parity.py
+ERROR strategies/mustang-sp500/tests/test_mustang_sp500.py
+ERROR strategies/ocelot/tests/test_ocelot.py
+ERROR strategies/orangutan/tests/test_engine.py
+ERROR strategies/orangutan/tests/test_package_shape.py
+ERROR strategies/oryx/tests/test_engine.py
+ERROR strategies/osprey/tests/test_beta_calibration.py
+ERROR strategies/otter/tests/test_book_and_tiers.py
+ERROR strategies/ox/tests/test_margin_pct.py
+ERROR strategies/pangolin/tests/test_hourly_funding.py
+ERROR strategies/petrel/tests/test_petrel.py
+ERROR strategies/phalanx/tests/test_scoring.py
+ERROR strategies/phalanx/tests/test_standing_consensus.py
+ERROR strategies/pilotfish/tests/test_engine.py
+ERROR strategies/pilotfish/tests/test_partial_headcount.py
+ERROR strategies/puffer/tests/test_engine.py
+ERROR strategies/puffer/tests/test_puffer.py
+ERROR strategies/puffin/tests/test_concentration.py
+ERROR strategies/puffin/tests/test_engine_parity.py
+ERROR strategies/puffin-duo/tests/test_concentration.py
+ERROR strategies/puffin-duo/tests/test_engine_parity.py
+ERROR strategies/puffin-duo/tests/test_scan_behaviour.py
+ERROR strategies/ram/tests/test_engine.py
+ERROR strategies/raven/tests/test_engine.py
+ERROR strategies/relativity-xyz/tests/test_engine.py
+ERROR strategies/rhino/tests/test_margin_pct.py
+ERROR strategies/rooster/tests/test_engine.py
+ERROR strategies/rotator/tests/test_event_feed.py
+ERROR strategies/salamander/tests/test_salamander.py
+ERROR strategies/salmon/tests/test_engine.py
+ERROR strategies/salmon/tests/test_salmon.py
+ERROR strategies/shadow/tests/test_active_cohort.py
+ERROR strategies/signals-hunter/tests/test_engine_parity.py
+ERROR strategies/signals-hunter/tests/test_scan_behaviour.py
+ERROR strategies/snapback/tests/test_snapback.py
+ERROR strategies/squid/tests/test_active_cohort.py
+ERROR strategies/squid/tests/test_blacklist_vendor_parity.py
+ERROR strategies/squid/tests/test_fresh_mirror.py
+ERROR strategies/squirrel/tests/test_engine_parity.py
+ERROR strategies/squirrel/tests/test_squirrel.py
+ERROR strategies/starling/tests/test_engine.py
+ERROR strategies/starling/tests/test_engine_verbatim.py
+ERROR strategies/starling/tests/test_partial_headcount.py
+ERROR strategies/swift/tests/test_engine.py
+ERROR strategies/terrapin/tests/test_engine.py
+ERROR strategies/tests/test_board_missing_row_not_aligned.py
+ERROR strategies/tests/test_board_momentum_rename_g1.py
+ERROR strategies/tests/test_board_momentum_rename_g2.py
+ERROR strategies/tests/test_board_momentum_rename_g3.py
+ERROR strategies/tests/test_board_momentum_rename_g4.py
+ERROR strategies/tests/test_camel.py
+ERROR strategies/tests/test_card_self_consistency.py
+ERROR strategies/tests/test_catalog_files_match.py
+ERROR strategies/tests/test_cheetah_exits.py
+ERROR strategies/tests/test_chimp_family_topup_cohort.py
+ERROR strategies/tests/test_hornet_concentrated.py
+ERROR strategies/tests/test_mantis_exits.py
+ERROR strategies/tests/test_margin_pct_scales_the_tiers.py
+ERROR strategies/tests/test_no_null_optional_signal_keys.py
+ERROR strategies/tests/test_one_price_ladder.py
+ERROR strategies/tests/test_penguin_family_drift.py
+ERROR strategies/tests/test_phase1_off_names_the_hard_stop.py
+ERROR strategies/tests/test_pre_move_gate.py
+ERROR strategies/tests/test_raptor_direction_from_side.py
+ERROR strategies/tests/test_raptor_exits.py
+ERROR strategies/tests/test_score_floors.py
+ERROR strategies/tests/test_template_fee_config.py
+ERROR strategies/tests/test_version_tracks_behaviour.py
+ERROR strategies/tortoise/tests/test_tortoise.py
+ERROR strategies/viper/tests/test_engine.py
+ERROR strategies/volcano/tests/test_volcano.py
+ERROR strategies/vulture/tests/test_vulture.py
+ERROR strategies/weaver/tests/test_engine.py
+ERROR strategies/whalehunter/tests/test_engine.py
+ERROR strategies/whalehunter/tests/test_engine_verbatim.py
+ERROR strategies/whalehunter/tests/test_partial_headcount.py
+ERROR strategies/wolf/tests/test_margin_pct.py
+ERROR strategies/yak/tests/test_yak.py
+ERROR tests/test_context_budgets.py
+ERROR tests/test_openclaw_measure.py
+!!!!!!!!!!!!!!!!!! Interrupted: 139 errors during collection !!!!!!!!!!!!!!!!!!!
+============================= 139 errors in 6.62s ==============================
+##runok step 1 exit 2

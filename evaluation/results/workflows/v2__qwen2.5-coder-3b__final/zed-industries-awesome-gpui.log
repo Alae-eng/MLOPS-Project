@@ -1,0 +1,46 @@
+##runok clone start
+##runok clone exit 0
+##runok step 0 start
+Collecting uv
+  Using cached uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)
+Using cached uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (18.2 MB)
+Installing collected packages: uv
+Successfully installed uv-0.13.15
+##runok step 0 exit 0
+##runok step 1 start
+Using CPython 3.12.16 interpreter at: /usr/local/bin/python3
+Creating virtual environment at: .venv
+Resolved 15 packages in 0.52ms
+Prepared 1 package in 168ms
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 13 packages in 146ms
+ + attrs==26.1.0
+ + iniconfig==2.3.1
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + packaging==26.3
+ + pluggy==1.7.0
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + python-dotenv==1.2.2
+ + referencing==0.37.0
+ + rfc3986-validator==0.1.1
+ + rpds-py==2026.6.3
+ + typing-extensions==4.16.0
+##runok step 1 exit 0
+##runok step 2 start
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/runner/work/repo
+configfile: pyproject.toml
+testpaths: tests
+collected 7 items
+
+tests/test_generate_readme.py ...                                        [ 42%]
+tests/test_project_catalog.py ....                                       [100%]
+
+============================== 7 passed in 0.13s ===============================
+##runok step 2 exit 0
+##runok done

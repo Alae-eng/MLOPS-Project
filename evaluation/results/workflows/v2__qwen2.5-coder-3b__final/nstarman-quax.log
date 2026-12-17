@@ -1,0 +1,265 @@
+##runok clone start
+##runok clone exit 0
+##runok step 0 start
+Collecting uv
+  Using cached uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)
+Using cached uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (18.2 MB)
+Installing collected packages: uv
+Successfully installed uv-0.13.15
+##runok step 0 exit 0
+##runok step 1 start
+Using CPython 3.12.16 interpreter at: /usr/local/bin/python3
+Creating virtual environment at: .venv
+Resolved 102 packages in 0.99ms
+   Building quax @ file:///home/runner/work/repo
+Downloading mkdocs (3.7MiB)
+Downloading prek (5.7MiB)
+Downloading numpy (15.8MiB)
+Downloading zensical-ui (9.6MiB)
+Downloading scipy (34.0MiB)
+Downloading ml-dtypes (4.8MiB)
+Downloading zensical (9.0MiB)
+Downloading jax (3.1MiB)
+Downloading jaxlib (81.5MiB)
+      Built quax @ file:///home/runner/work/repo
+ Downloaded jax
+ Downloaded mkdocs
+ Downloaded ml-dtypes
+ Downloaded prek
+ Downloaded zensical
+ Downloaded zensical-ui
+ Downloaded numpy
+ Downloaded scipy
+ Downloaded jaxlib
+Prepared 49 packages in 26.92s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 73 packages in 6.50s
+ + attrs==26.1.0
+ + beartype==0.23.1
+ + beautifulsoup4==4.14.3
+ + bleach==6.4.0
+ + click==8.3.1
+ + colorama==0.4.6
+ + defusedxml==0.7.1
+ + equinox==0.13.8
+ + fastjsonschema==2.21.2
+ + ghp-import==2.1.0
+ + griffe==1.15.0
+ + iniconfig==2.3.0
+ + jax==0.10.2
+ + jaxlib==0.10.2
+ + jaxtyping==0.3.11
+ + jinja2==3.1.6
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + jupyter-client==8.9.1
+ + jupyter-core==5.9.1
+ + jupyterlab-pygments==0.3.0
+ + markdown==3.10
+ + markdown-it-py==4.0.0
+ + markupsafe==3.0.3
+ + mdurl==0.1.2
+ + mergedeep==1.3.4
+ + mistune==3.3.4
+ + mkdocs==1.6.1
+ + mkdocs-autorefs==1.4.3
+ + mkdocs-get-deps==0.2.0
+ + mkdocstrings==1.0.8
+ + mkdocstrings-python==1.16.12
+ + ml-dtypes==0.5.4
+ + nbclient==0.10.4
+ + nbconvert==7.17.2
+ + nbformat==5.10.4
+ + numpy==2.3.5
+ + opt-einsum==3.4.0
+ + packaging==26.4
+ + pandocfilters==1.5.1
+ + pathspec==1.1.1
+ + platformdirs==4.5.0
+ + pluggy==1.6.0
+ + plum-dispatch==2.10.1
+ + prek==0.5.12
+ + pygments==2.20.0
+ + pymdown-extensions==12.3
+ + pytest==9.2.0
+ + pytest-env==1.8.8
+ + python-dateutil==2.9.0.post0
+ + python-dotenv==1.2.4
+ + pyyaml==6.0.3
+ + pyyaml-env-tag==1.1
+ + pyzmq==27.1.0
+ + quax==0.1.dev1 (from file:///home/runner/work/repo)
+ + referencing==0.37.0
+ + rich==14.2.0
+ + rpds-py==0.30.0
+ + ruff==0.17.6
+ + scipy==1.16.3
+ + six==1.17.0
+ + soupsieve==4.0
+ + sybil==10.2.0
+ + tinycss2==1.4.0
+ + tomli==2.4.1
+ + tornado==6.6.1
+ + traitlets==5.14.3
+ + typing-extensions==4.15.0
+ + wadler-lindig==0.1.7
+ + watchdog==6.0.0
+ + webencodings==0.5.1
+ + zensical==0.1.4
+ + zensical-ui==0.0.44
+##runok step 1 exit 0
+##runok step 2 start
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.6.0
+rootdir: /home/runner/work/repo
+configfile: pyproject.toml
+testpaths: README.md, skills, docs, src/, tests
+plugins: env-1.8.8, jaxtyping-0.3.11
+collected 1493 items / 2 skipped
+
+README.md ...s                                                           [  0%]
+skills/quax/SKILL.md .........                                           [  0%]
+docs/autodiff.md ..                                                      [  1%]
+docs/control-flow.md ..                                                  [  1%]
+docs/faq.md ......                                                       [  1%]
+docs/hijax-limits.md ...                                                 [  1%]
+docs/hijax.md ....                                                       [  2%]
+docs/how-quaxify-works.md .                                              [  2%]
+docs/how-to/build-a-hijax-value.md ............                          [  2%]
+docs/how-to/combine-with-jit-and-vmap.md .                               [  2%]
+docs/how-to/quaxify-part-of-a-function.md .                              [  3%]
+docs/how-to/recover-a-nan-gradient.md ...                                [  3%]
+docs/how-to/resolve-an-ambiguous-rule.md ..                              [  3%]
+docs/how-to/transform-metadata-under-autodiff.md ....                    [  3%]
+docs/how-to/use-a-custom-kernel.md ....                                  [  3%]
+docs/tutorials/use-a-quax-type.md ....                                   [  4%]
+tests/repo/test_benchmark_collection.py .....                            [  4%]
+tests/repo/test_doc_links.py .....                                       [  4%]
+tests/repo/test_version_guards.py .........                              [  5%]
+tests/unit/test_aval_binds_primitive.py ...                              [  5%]
+tests/unit/test_cache_gc.py .......                                      [  6%]
+tests/unit/test_core.py ........                                         [  6%]
+tests/unit/test_custom_jvp.py ...........                                [  7%]
+tests/unit/test_custom_vjp.py .............                              [  8%]
+tests/unit/test_examples_imports.py ..                                   [  8%]
+tests/unit/test_experimental_hijax.py ...............                    [  9%]
+tests/unit/test_fast_module.py .................                         [ 10%]
+tests/unit/test_hijax_interop.py .........                               [ 11%]
+tests/unit/test_jax_compat.py ............                               [ 11%]
+tests/unit/test_jit_quax_cache.py .........sssss                         [ 12%]
+tests/unit/test_lax/test_jax_array.py ....s......................s...... [ 15%]
+.....s..s..........ss.ss..............s......s.s.............s...s..sss. [ 19%]
+..s...sssss.........s........s.s.s.ss..ssssssssssssss...........s        [ 24%]
+tests/unit/test_lax/test_myarray.py ....s......................s........ [ 26%]
+...s..s..........ss.ss..............s......s.s.............s...s..sss... [ 31%]
+s...sssss.........s........sss.ss..ssssssssssssss.............s          [ 35%]
+tests/unit/test_numpy/test_jax_array.py ................................ [ 37%]
+.s...................................X.Xx............................... [ 42%]
+X...............s.......s.....s......................................... [ 47%]
+........................................................................ [ 52%]
+.....ssssssss........................xxss......................ss....... [ 57%]
+......s............s..s...................................               [ 61%]
+tests/unit/test_numpy/test_myarray.py .............ssx...........x.....s [ 63%]
+...........x..............x..X.Xxx.............................X....x... [ 68%]
+..x..sx.........s.......sxxxxx.....xx....s....x...sx.................... [ 73%]
+................................................x..x.........ssssssss... [ 77%]
+.......x..........x..xxssx.x..................sss........x....sx.x.x.x.x [ 82%]
+.x.s..s......x............................                               [ 85%]
+tests/unit/test_register.py .............                                [ 86%]
+tests/unit/test_scan.py ....                                             [ 86%]
+tests/unit/test_stage_value.py ..                                        [ 86%]
+tests/usage/test_cond.py .........                                       [ 87%]
+tests/usage/test_hijax.py ..........................                     [ 89%]
+tests/usage/test_loop_carry.py ........                                  [ 89%]
+tests/usage/test_lora.py ..............                                  [ 90%]
+tests/usage/test_named.py ............                                   [ 91%]
+tests/usage/test_prng.py .........                                       [ 91%]
+tests/usage/test_scan.py .......                                         [ 92%]
+tests/usage/test_sparse.py ....                                          [ 92%]
+tests/usage/test_structure_matrix.py .................................   [ 94%]
+tests/usage/test_unitful.py ......                                       [ 95%]
+tests/usage/test_while.py .....                                          [ 95%]
+tests/usage/test_zero.py .............s................................. [ 98%]
+....                                                                     [ 99%]
+tests/usage/test_zero_slice_validation.py ..............                 [100%]
+
+=============================== warnings summary ===============================
+tests/unit/test_numpy/test_jax_array.py::test_numpy_functions[complex128-args69-kw69]
+tests/unit/test_numpy/test_jax_array.py::test_numpy_functions[complex_-args71-kw71]
+tests/unit/test_numpy/test_myarray.py::test_numpy_functions[complex128-args63-kw63-True]
+tests/unit/test_numpy/test_myarray.py::test_numpy_functions[complex_-args65-kw65-True]
+  /home/runner/work/repo/.venv/lib/python3.12/site-packages/jax/_src/numpy/scalar_types.py:55: UserWarning: Explicitly requested dtype complex128 requested in asarray is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+    return asarray(x, dtype=self.dtype)
+
+tests/unit/test_numpy/test_jax_array.py::test_numpy_functions[double-args104-kw104]
+tests/unit/test_numpy/test_myarray.py::test_numpy_functions[double-args97-kw97-True]
+  /home/runner/work/repo/.venv/lib/python3.12/site-packages/jax/_src/numpy/scalar_types.py:55: UserWarning: Explicitly requested dtype float64 requested in asarray is not available, and will be truncated to dtype float32. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+    return asarray(x, dtype=self.dtype)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=================================== XPASSES ====================================
+=========================== short test summary info ============================
+SKIPPED [1] tests/integration/test_diffrax_dense.py:19: could not import 'diffrax': No module named 'diffrax'
+SKIPPED [1] tests/integration/test_diffrax_unitful.py:36: could not import 'diffrax': No module named 'diffrax'
+SKIPPED [1] .venv/lib/python3.12/site-packages/_pytest/unittest.py:521: diffrax not installed
+SKIPPED [5] tests/unit/test_jit_quax_cache.py:270: jax.Inline was introduced in JAX 0.11.0
+SKIPPED [42] tests/unit/test_lax/test_jax_array.py:36: TODO
+SKIPPED [1] tests/unit/test_lax/test_jax_array.py:239: TODO
+SKIPPED [40] tests/unit/test_lax/test_myarray.py:76: TODO
+SKIPPED [2] tests/unit/test_lax/test_myarray.py:76: unconditional skip
+SKIPPED [1] tests/unit/test_lax/test_myarray.py:318: TODO
+SKIPPED [17] tests/unit/test_numpy/test_jax_array.py:35: TODO
+SKIPPED [1] tests/unit/test_numpy/test_jax_array.py:35: removed in JAX v0.10.0
+SKIPPED [1] tests/unit/test_numpy/test_jax_array.py:35: not available
+SKIPPED [22] tests/unit/test_numpy/test_myarray.py:46: TODO
+SKIPPED [1] tests/unit/test_numpy/test_myarray.py:46: removed in JAX v0.10.0
+SKIPPED [1] tests/unit/test_numpy/test_myarray.py:46: not available
+SKIPPED [1] tests/usage/test_zero.py:179: dynamic quaxify is disabled for now
+XFAIL tests/unit/test_numpy/test_jax_array.py::test_numpy_functions[complexfloating-args72-kw72]
+XFAIL tests/unit/test_numpy/test_jax_array.py::test_numpy_functions[save-args285-kw285]
+XFAIL tests/unit/test_numpy/test_jax_array.py::test_numpy_functions[savez-args286-kw286]
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[arange-args15-kw15-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[argwhere-args27-kw27-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[bincount-args45-kw45-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[choose-args60-kw60-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[complexfloating-args66-kw66-True]
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[compress-args67-kw67-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[empty_like-args102-kw102-True] - Can't be supported with MD on primitives
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[extract-args108-kw108-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[flatnonzero-args112-kw112-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[frombuffer-args131-kw131-True]
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[fromfunction-args132-kw132-True]
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[fromstring-args133-kw133-True]
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[full-args134-kw134-True] - Can't be supported with MD on primitives
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[full_like-args135-kw135-True] - Can't be supported with MD on primitives
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[hamming-args141-kw141-True]
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[hanning-args142-kw142-True]
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[identity-args152-kw152-True]
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[intersect1d-args157-kw157-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[nonzero-args226-kw226-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[ones_like-args229-kw229-True] - Can't be supported with MD on primitives
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[ravel_multi_index-args257-kw257-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[roots-args268-kw268-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[save-args271-kw271-True]
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[savez-args272-kw272-True]
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[setdiff1d-args275-kw275-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[setxor1d-args277-kw277-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[trim_zeros-args307-kw307-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[union1d-args313-kw313-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[unique-args315-kw315-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[unique_all-args317-kw317-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[unique_counts-args319-kw319-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[unique_inverse-args321-kw321-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[unique_values-args323-kw323-True] - https://github.com/patrick-kidger/quax/issues/58
+XFAIL tests/unit/test_numpy/test_myarray.py::test_numpy_functions[zeros_like-args335-kw335-True] - Can't be supported with MD on primitives
+XPASS tests/unit/test_numpy/test_jax_array.py::test_numpy_functions[complex128-args69-kw69]
+XPASS tests/unit/test_numpy/test_jax_array.py::test_numpy_functions[complex_-args71-kw71]
+XPASS tests/unit/test_numpy/test_jax_array.py::test_numpy_functions[double-args104-kw104]
+XPASS tests/unit/test_numpy/test_myarray.py::test_numpy_functions[complex128-args63-kw63-True]
+XPASS tests/unit/test_numpy/test_myarray.py::test_numpy_functions[complex_-args65-kw65-True]
+XPASS tests/unit/test_numpy/test_myarray.py::test_numpy_functions[double-args97-kw97-True]
+= 1314 passed, 138 skipped, 37 xfailed, 6 xpassed, 6 warnings in 230.45s (0:03:50) =
+##runok step 2 exit 0
+##runok done

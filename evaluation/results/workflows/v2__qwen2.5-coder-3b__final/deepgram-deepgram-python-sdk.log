@@ -1,0 +1,276 @@
+##runok clone start
+##runok clone exit 0
+##runok step 0 start
+Collecting poetry
+  Downloading poetry-2.5.3-py3-none-any.whl.metadata (7.6 kB)
+Collecting build<2.0.0,>=1.2.1 (from poetry)
+  Using cached build-1.6.1-py3-none-any.whl.metadata (5.6 kB)
+Collecting cachecontrol<0.15.0,>=0.14.0 (from cachecontrol[filecache]<0.15.0,>=0.14.0->poetry)
+  Downloading cachecontrol-0.14.4-py3-none-any.whl.metadata (3.1 kB)
+Collecting cleo<3.0.0,>=2.1.0 (from poetry)
+  Downloading cleo-2.1.0-py3-none-any.whl.metadata (12 kB)
+Collecting dulwich<2,>=0.25.0 (from poetry)
+  Downloading dulwich-1.2.22-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (6.2 kB)
+Collecting fastjsonschema<3.0.0,>=2.18.0 (from poetry)
+  Downloading fastjsonschema-2.22.3-py3-none-any.whl.metadata (2.1 kB)
+Collecting findpython<0.9.0,>=0.6.2 (from poetry)
+  Downloading findpython-0.8.0-py3-none-any.whl.metadata (5.4 kB)
+Collecting installer<2.0.0,>=0.7.0 (from poetry)
+  Downloading installer-1.1.0-py3-none-any.whl.metadata (1.3 kB)
+Collecting keyring<26.0.0,>=25.1.0 (from poetry)
+  Using cached keyring-25.7.0-py3-none-any.whl.metadata (21 kB)
+Collecting packaging>=24.2 (from poetry)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pbs-installer>=2025.6.10 (from pbs-installer[download,install]>=2025.6.10->poetry)
+  Downloading pbs_installer-2026.12.11-py3-none-any.whl.metadata (1.2 kB)
+Collecting pkginfo<3.0,>=1.12 (from poetry)
+  Downloading pkginfo-2.0-py3-none-any.whl.metadata (1.8 kB)
+Collecting platformdirs<5,>=3.0.0 (from poetry)
+  Using cached platformdirs-4.15.1-py3-none-any.whl.metadata (5.7 kB)
+Collecting poetry-core==2.5.0 (from poetry)
+  Downloading poetry_core-2.5.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting pyproject-hooks<2.0.0,>=1.0.0 (from poetry)
+  Using cached pyproject_hooks-1.3.3-py3-none-any.whl.metadata (1.3 kB)
+Collecting requests<3.0,>=2.26 (from poetry)
+  Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting requests-toolbelt<2.0.0,>=1.0.0 (from poetry)
+  Using cached requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata (14 kB)
+Collecting shellingham<2.0,>=1.5 (from poetry)
+  Using cached shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+Collecting tomlkit<1.0.0,>=0.11.4 (from poetry)
+  Using cached tomlkit-0.15.3-py3-none-any.whl.metadata (3.4 kB)
+Collecting trove-classifiers>=2022.5.19 (from poetry)
+  Using cached trove_classifiers-2026.9.21.13-py3-none-any.whl.metadata (2.4 kB)
+Collecting virtualenv>=20.26.6 (from poetry)
+  Using cached virtualenv-21.18.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting msgpack<2.0.0,>=0.5.2 (from cachecontrol<0.15.0,>=0.14.0->cachecontrol[filecache]<0.15.0,>=0.14.0->poetry)
+  Using cached msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting filelock>=3.8.0 (from cachecontrol[filecache]<0.15.0,>=0.14.0->poetry)
+  Using cached filelock-4.6.1-py3-none-any.whl.metadata (2.3 kB)
+Collecting crashtest<0.5.0,>=0.4.1 (from cleo<3.0.0,>=2.1.0->poetry)
+  Downloading crashtest-0.4.1-py3-none-any.whl.metadata (1.1 kB)
+Collecting rapidfuzz<4.0.0,>=3.0.0 (from cleo<3.0.0,>=2.1.0->poetry)
+  Downloading rapidfuzz-3.14.7-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (12 kB)
+Collecting urllib3>=2.2.2 (from dulwich<2,>=0.25.0->poetry)
+  Using cached urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+Collecting SecretStorage>=3.2 (from keyring<26.0.0,>=25.1.0->poetry)
+  Using cached secretstorage-3.5.0-py3-none-any.whl.metadata (4.0 kB)
+Collecting jeepney>=0.4.2 (from keyring<26.0.0,>=25.1.0->poetry)
+  Using cached jeepney-0.9.0-py3-none-any.whl.metadata (1.2 kB)
+Collecting jaraco.classes (from keyring<26.0.0,>=25.1.0->poetry)
+  Using cached jaraco.classes-3.4.0-py3-none-any.whl.metadata (2.6 kB)
+Collecting jaraco.functools (from keyring<26.0.0,>=25.1.0->poetry)
+  Using cached jaraco_functools-4.6.0-py3-none-any.whl.metadata (2.9 kB)
+Collecting jaraco.context (from keyring<26.0.0,>=25.1.0->poetry)
+  Using cached jaraco_context-6.1.2-py3-none-any.whl.metadata (4.2 kB)
+Collecting httpx2<3,>=2.14.0 (from pbs-installer[download,install]>=2025.6.10->poetry)
+  Using cached httpx2-2.18.1-py3-none-any.whl.metadata (9.7 kB)
+Collecting backports.zstd>=1.0.0 (from pbs-installer[download,install]>=2025.6.10->poetry)
+  Downloading backports_zstd-1.9.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.8 kB)
+Collecting charset_normalizer<4,>=2 (from requests<3.0,>=2.26->poetry)
+  Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests<3.0,>=2.26->poetry)
+  Using cached idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting certifi>=2023.5.7 (from requests<3.0,>=2.26->poetry)
+  Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting distlib<1,>=0.4.3 (from virtualenv>=20.26.6->poetry)
+  Using cached distlib-0.4.5-py2.py3-none-any.whl.metadata (5.3 kB)
+Collecting python-discovery>=1.9.2 (from virtualenv>=20.26.6->poetry)
+  Using cached python_discovery-1.9.14-py3-none-any.whl.metadata (4.2 kB)
+Collecting anyio>=4.10 (from httpx2<3,>=2.14.0->pbs-installer[download,install]>=2025.6.10->poetry)
+  Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting httpcore2==2.18.1 (from httpx2<3,>=2.14.0->pbs-installer[download,install]>=2025.6.10->poetry)
+  Using cached httpcore2-2.18.1-py3-none-any.whl.metadata (31 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.14.0->pbs-installer[download,install]>=2025.6.10->poetry)
+  Using cached truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting typing-extensions>=4.5.0 (from httpx2<3,>=2.14.0->pbs-installer[download,install]>=2025.6.10->poetry)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting h11>=0.16 (from httpcore2==2.18.1->httpx2<3,>=2.14.0->pbs-installer[download,install]>=2025.6.10->poetry)
+  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting cryptography>=2.0 (from SecretStorage>=3.2->keyring<26.0.0,>=25.1.0->poetry)
+  Using cached cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+Collecting more-itertools (from jaraco.classes->keyring<26.0.0,>=25.1.0->poetry)
+  Using cached more_itertools-11.2.1-py3-none-any.whl.metadata (42 kB)
+Collecting cffi>=2.0.0 (from cryptography>=2.0->SecretStorage>=3.2->keyring<26.0.0,>=25.1.0->poetry)
+  Using cached cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography>=2.0->SecretStorage>=3.2->keyring<26.0.0,>=25.1.0->poetry)
+  Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Downloading poetry-2.5.3-py3-none-any.whl (307 kB)
+Downloading poetry_core-2.5.0-py3-none-any.whl (413 kB)
+Using cached build-1.6.1-py3-none-any.whl (31 kB)
+Downloading cachecontrol-0.14.4-py3-none-any.whl (22 kB)
+Downloading cleo-2.1.0-py3-none-any.whl (78 kB)
+Downloading dulwich-1.2.22-cp312-cp312-manylinux_2_28_x86_64.whl (1.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 10.3 MB/s eta 0:00:00
+Downloading fastjsonschema-2.22.3-py3-none-any.whl (28 kB)
+Downloading findpython-0.8.0-py3-none-any.whl (21 kB)
+Downloading installer-1.1.0-py3-none-any.whl (464 kB)
+Using cached keyring-25.7.0-py3-none-any.whl (39 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pbs_installer-2026.12.11-py3-none-any.whl (118 kB)
+Downloading pkginfo-2.0-py3-none-any.whl (16 kB)
+Using cached platformdirs-4.15.1-py3-none-any.whl (95 kB)
+Using cached pyproject_hooks-1.3.3-py3-none-any.whl (10 kB)
+Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+Using cached requests_toolbelt-1.0.0-py2.py3-none-any.whl (54 kB)
+Using cached shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+Using cached tomlkit-0.15.3-py3-none-any.whl (55 kB)
+Using cached trove_classifiers-2026.9.21.13-py3-none-any.whl (14 kB)
+Using cached virtualenv-21.18.1-py3-none-any.whl (3.0 MB)
+Downloading backports_zstd-1.9.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (498 kB)
+Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading crashtest-0.4.1-py3-none-any.whl (7.6 kB)
+Using cached distlib-0.4.5-py2.py3-none-any.whl (474 kB)
+Using cached filelock-4.6.1-py3-none-any.whl (250 kB)
+Using cached httpx2-2.18.1-py3-none-any.whl (99 kB)
+Using cached httpcore2-2.18.1-py3-none-any.whl (87 kB)
+Using cached idna-3.22-py3-none-any.whl (70 kB)
+Using cached jeepney-0.9.0-py3-none-any.whl (49 kB)
+Using cached msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (475 kB)
+Using cached python_discovery-1.9.14-py3-none-any.whl (101 kB)
+Downloading rapidfuzz-3.14.7-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 14.1 MB/s eta 0:00:00
+Using cached secretstorage-3.5.0-py3-none-any.whl (15 kB)
+Using cached urllib3-2.8.1-py3-none-any.whl (137 kB)
+Using cached jaraco.classes-3.4.0-py3-none-any.whl (6.8 kB)
+Using cached jaraco_context-6.1.2-py3-none-any.whl (7.9 kB)
+Using cached jaraco_functools-4.6.0-py3-none-any.whl (11 kB)
+Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+Using cached cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+Using cached truststore-0.10.5-py3-none-any.whl (19 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached more_itertools-11.2.1-py3-none-any.whl (74 kB)
+Using cached cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+Installing collected packages: trove-classifiers, distlib, urllib3, typing-extensions, truststore, tomlkit, shellingham, rapidfuzz, pyproject-hooks, pycparser, poetry-core, platformdirs, pkginfo, pbs-installer, packaging, msgpack, more-itertools, jeepney, jaraco.context, installer, idna, h11, filelock, fastjsonschema, crashtest, charset_normalizer, certifi, backports.zstd, requests, python-discovery, jaraco.functools, jaraco.classes, httpcore2, findpython, dulwich, cleo, cffi, build, anyio, virtualenv, requests-toolbelt, httpx2, cryptography, cachecontrol, SecretStorage, keyring, poetry
+Successfully installed SecretStorage-3.5.0 anyio-4.16.0 backports.zstd-1.9.0 build-1.6.1 cachecontrol-0.14.4 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cleo-2.1.0 crashtest-0.4.1 cryptography-51.0.1 distlib-0.4.5 dulwich-1.2.22 fastjsonschema-2.22.3 filelock-4.6.1 findpython-0.8.0 h11-0.16.0 httpcore2-2.18.1 httpx2-2.18.1 idna-3.22 installer-1.1.0 jaraco.classes-3.4.0 jaraco.context-6.1.2 jaraco.functools-4.6.0 jeepney-0.9.0 keyring-25.7.0 more-itertools-11.2.1 msgpack-1.2.4 packaging-26.4 pbs-installer-2026.12.11 pkginfo-2.0 platformdirs-4.15.1 poetry-2.5.3 poetry-core-2.5.0 pycparser-3.12 pyproject-hooks-1.3.3 python-discovery-1.9.14 rapidfuzz-3.14.7 requests-2.34.2 requests-toolbelt-1.0.0 shellingham-1.5.4 tomlkit-0.15.3 trove-classifiers-2026.9.21.13 truststore-0.10.5 typing-extensions-4.16.0 urllib3-2.8.1 virtualenv-21.18.1
+##runok step 0 exit 0
+##runok step 1 start
+Creating virtualenv deepgram-sdk-z6b0oOB_-py3.12 in /home/runner/.cache/pypoetry/virtualenvs
+Installing dependencies from lock file
+
+Package operations: 33 installs, 0 updates, 0 removals
+
+  - Installing annotated-types (0.8.0)
+  - Installing anyio (4.16.0)
+  - Installing certifi (2026.11.20)
+  - Installing charset-normalizer (3.5.3)
+  - Installing coverage (7.16.2)
+  - Installing execnet (2.1.2)
+  - Installing h11 (0.16.0)
+  - Installing httpcore (1.0.9)
+  - Installing httpx (0.29.0)
+  - Installing idna (3.21)
+  - Installing mypy (1.13.0)
+  - Installing iniconfig (2.3.1)
+  - Installing mypy-extensions (1.2.0)
+  - Installing packaging (26.4)
+  - Installing pluggy (1.7.0)
+  - Installing pydantic (2.14.4)
+  - Installing pydantic-core (2.50.5)
+  - Installing pygments (2.21.0)
+  - Installing pytest (9.2.0)
+  - Installing pytest-asyncio (1.5.0)
+  - Installing pytest-cov (7.1.0)
+  - Installing pytest-xdist (3.8.0)
+  - Installing python-dateutil (2.9.0.post0)
+  - Installing requests (2.34.2)
+  - Installing respx (0.23.1)
+  - Installing ruff (0.11.5)
+  - Installing six (1.17.0)
+  - Installing types-python-dateutil (2.9.0.20261122)
+  - Installing types-requests (2.33.0.20261030)
+  - Installing typing-extensions (4.16.0)
+  - Installing typing-inspection (0.4.5)
+  - Installing urllib3 (2.8.0)
+  - Installing websockets (16.1.1)
+
+Installing the current project: deepgram-sdk (7.22.0)
+##runok step 1 exit 0
+##runok step 2 start
+INTERNALERROR> Traceback (most recent call last):
+INTERNALERROR>   File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/lib/python3.12/site-packages/_pytest/main.py", line 329, in wrap_session
+INTERNALERROR>     config._do_configure()
+INTERNALERROR>   File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py", line 1370, in _do_configure
+INTERNALERROR>     self.hook.pytest_configure.call_historic(kwargs=dict(config=self))
+INTERNALERROR>   File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/lib/python3.12/site-packages/pluggy/_caller.py", line 222, in call_historic
+INTERNALERROR>     res = self._hookexec(self.name, self._hookimpls.copy(), kwargs, False)
+INTERNALERROR>           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
+INTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+INTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
+INTERNALERROR>     raise exception
+INTERNALERROR>   File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/lib/python3.12/site-packages/pluggy/_execution.py", line 147, in _multicall
+INTERNALERROR>     res = hook_impl.function(*args)
+INTERNALERROR>           ^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/home/runner/work/repo/tests/conftest.py", line 132, in pytest_configure
+INTERNALERROR>     _start_wiremock()
+INTERNALERROR>   File "/home/runner/work/repo/tests/conftest.py", line 60, in _start_wiremock
+INTERNALERROR>     subprocess.run(
+INTERNALERROR>   File "/usr/local/lib/python3.12/subprocess.py", line 548, in run
+INTERNALERROR>     with Popen(*popenargs, **kwargs) as process:
+INTERNALERROR>          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/usr/local/lib/python3.12/subprocess.py", line 1026, in __init__
+INTERNALERROR>     self._execute_child(args, executable, preexec_fn, close_fds,
+INTERNALERROR>   File "/usr/local/lib/python3.12/subprocess.py", line 1955, in _execute_child
+INTERNALERROR>     raise child_exception_type(errno_num, err_msg, err_filename)
+INTERNALERROR> FileNotFoundError: [Errno 2] No such file or directory: 'docker'
+
+Starting WireMock container (project: deepgram-api)...
+
+Stopping WireMock container...
+Traceback (most recent call last):
+  File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/bin/pytest", line 8, in <module>
+    sys.exit(_console_main())
+             ^^^^^^^^^^^^^^^
+  File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py", line 286, in _console_main
+    code = _main(prog=_get_prog_name(sys.argv))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py", line 262, in _main
+    ret: ExitCode | int = config.hook.pytest_cmdline_main(config=config)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/lib/python3.12/site-packages/pluggy/_caller.py", line 197, in __call__
+    return self._hookexec(
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
+    raise exception
+  File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/lib/python3.12/site-packages/pluggy/_execution.py", line 147, in _multicall
+    res = hook_impl.function(*args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/lib/python3.12/site-packages/_pytest/main.py", line 380, in pytest_cmdline_main
+    return wrap_session(config, _main)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/lib/python3.12/site-packages/_pytest/main.py", line 375, in wrap_session
+    config._ensure_unconfigure()
+  File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/lib/python3.12/site-packages/_pytest/config/__init__.py", line 1377, in _ensure_unconfigure
+    self.hook.pytest_unconfigure(config=self)
+  File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/lib/python3.12/site-packages/pluggy/_caller.py", line 197, in __call__
+    return self._hookexec(
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
+    raise exception
+  File "/home/runner/.cache/pypoetry/virtualenvs/deepgram-sdk-z6b0oOB_-py3.12/lib/python3.12/site-packages/pluggy/_execution.py", line 147, in _multicall
+    res = hook_impl.function(*args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repo/tests/conftest.py", line 147, in pytest_unconfigure
+    _stop_wiremock()
+  File "/home/runner/work/repo/tests/conftest.py", line 83, in _stop_wiremock
+    subprocess.run(
+  File "/usr/local/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/local/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'docker'
+##runok step 2 exit 1

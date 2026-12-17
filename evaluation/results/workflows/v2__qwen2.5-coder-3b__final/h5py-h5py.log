@@ -1,0 +1,400 @@
+warning: no previously-included files matching '*' found under directory 'ci'
+warning: no previously-included files matching '*' found under directory 'other'
+warning: no previously-included files matching '*' found under directory '.github'
+warning: no previously-included files found matching '*.yml'
+warning: no previously-included files found matching '*.yaml'
+warning: no previously-included files matching '__pycache__' found under directory '*'
+warning: no previously-included files matching '*.py[co]' found under directory '*'
+warning: no previously-included files found matching '.coveragerc'
+warning: no previously-included files found matching '.coverage_dir'
+warning: no previously-included files matching '*' found under directory '.coverage_dir'
+warning: no previously-included files found matching '.mailmap'
+warning: no previously-included files found matching 'github_deploy_key_h5py_h5py.enc'
+adding license file 'LICENSE'
+adding license file 'lzf/LICENSE.txt'
+adding license file 'licenses/hdf5.txt'
+adding license file 'licenses/license.txt'
+adding license file 'licenses/pytables.txt'
+adding license file 'licenses/python.txt'
+adding license file 'licenses/stdint.txt'
+no previously-included directories found matching 'news'
+writing manifest file 'h5py.egg-info/SOURCES.txt'
+* Installed build dependency versions:
+  - cython==3.3.2
+  - numpy==2.5.5
+  - packaging==26.4
+  - pkgconfig==1.6.0
+  - setuptools==84.2.1
+* Building sdist...
+running sdist
+running egg_info
+writing h5py.egg-info/PKG-INFO
+writing dependency_links to h5py.egg-info/dependency_links.txt
+writing requirements to h5py.egg-info/requires.txt
+writing top-level names to h5py.egg-info/top_level.txt
+reading manifest file 'h5py.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no files found matching 'AUTHORS'
+no previously-included directories found matching 'docs/_build'
+no previously-included directories found matching 'docs_api/_build'
+warning: no previously-included files matching '_conv.pyx' found under directory 'h5py'
+warning: no previously-included files matching '_errors.pyx' found under directory 'h5py'
+warning: no previously-included files matching '_npystrings.pyx' found under directory 'h5py'
+warning: no previously-included files matching '_objects.pyx' found under directory 'h5py'
+warning: no previously-included files matching '_proxy.pyx' found under directory 'h5py'
+warning: no previously-included files matching 'h5d.pyx' found under directory 'h5.pyx'
+warning: no previously-included files matching 'h5f.pyx' found under directory 'h5.pyx'
+warning: no previously-included files matching 'h5fd.pyx' found under directory 'h5.pyx'
+warning: no previously-included files matching 'h5i.pyx' found under directory 'h5.pyx'
+warning: no previously-included files matching 'h5p.pyx' found under directory 'h5.pyx'
+warning: no previously-included files matching 'h5t.pyx' found under directory 'h5.pyx'
+warning: no previously-included files matching '_errors.pxd' found under directory 'h5py'
+warning: no previously-included files matching 'api_types_ext.pxd' found under directory 'h5py'
+warning: no previously-included files matching 'api_types_hdf5.pxd' found under directory 'h5py'
+warning: no previously-included files matching 'h5r.pxd' found under directory 'h5py'
+warning: no previously-included files found matching 'h5py/defs.pxd'
+warning: no previously-included files found matching 'h5py/defs.pyx'
+warning: no previously-included files found matching 'h5py/_hdf5.pxd'
+warning: no previously-included files matching '.DS_Store' found under directory '*'
+warning: no previously-included files found matching 'ci'
+warning: no previously-included files found matching 'other'
+warning: no previously-included files found matching '.github'
+warning: no previously-included files matching '*' found under directory 'ci'
+warning: no previously-included files matching '*' found under directory 'other'
+warning: no previously-included files matching '*' found under directory '.github'
+warning: no previously-included files found matching '*.yml'
+warning: no previously-included files found matching '*.yaml'
+warning: no previously-included files matching '__pycache__' found under directory '*'
+warning: no previously-included files matching '*.py[co]' found under directory '*'
+warning: no previously-included files found matching '.coveragerc'
+warning: no previously-included files found matching '.coverage_dir'
+warning: no previously-included files matching '*' found under directory '.coverage_dir'
+warning: no previously-included files found matching '.mailmap'
+warning: no previously-included files found matching 'github_deploy_key_h5py_h5py.enc'
+no previously-included directories found matching 'news'
+adding license file 'LICENSE'
+adding license file 'lzf/LICENSE.txt'
+adding license file 'licenses/hdf5.txt'
+adding license file 'licenses/license.txt'
+adding license file 'licenses/pytables.txt'
+adding license file 'licenses/python.txt'
+adding license file 'licenses/stdint.txt'
+writing manifest file 'h5py.egg-info/SOURCES.txt'
+running check
+creating h5py-3.17.0.dev0
+creating h5py-3.17.0.dev0/_custom_build
+creating h5py-3.17.0.dev0/benchmarks
+creating h5py-3.17.0.dev0/docs
+creating h5py-3.17.0.dev0/docs/high
+creating h5py-3.17.0.dev0/docs/whatsnew
+creating h5py-3.17.0.dev0/docs_api
+creating h5py-3.17.0.dev0/docs_api/_static
+creating h5py-3.17.0.dev0/examples
+creating h5py-3.17.0.dev0/h5py
+creating h5py-3.17.0.dev0/h5py.egg-info
+creating h5py-3.17.0.dev0/h5py/_hl
+creating h5py-3.17.0.dev0/h5py/tests
+creating h5py-3.17.0.dev0/h5py/tests/data_files
+creating h5py-3.17.0.dev0/h5py/tests/test_vds
+creating h5py-3.17.0.dev0/licenses
+creating h5py-3.17.0.dev0/lzf
+creating h5py-3.17.0.dev0/lzf/lzf
+copying files to h5py-3.17.0.dev0...
+copying LICENSE -> h5py-3.17.0.dev0
+copying MANIFEST.in -> h5py-3.17.0.dev0
+copying README.rst -> h5py-3.17.0.dev0
+copying api_gen.py -> h5py-3.17.0.dev0
+copying asv.conf.json -> h5py-3.17.0.dev0
+copying dev-install.sh -> h5py-3.17.0.dev0
+copying pylintrc -> h5py-3.17.0.dev0
+copying pyproject.toml -> h5py-3.17.0.dev0
+copying pytest.ini -> h5py-3.17.0.dev0
+copying setup.py -> h5py-3.17.0.dev0
+copying setup_build.py -> h5py-3.17.0.dev0
+copying setup_configure.py -> h5py-3.17.0.dev0
+copying tox.ini -> h5py-3.17.0.dev0
+copying _custom_build/backend.py -> h5py-3.17.0.dev0/_custom_build
+copying benchmarks/__init__.py -> h5py-3.17.0.dev0/benchmarks
+copying benchmarks/benchmark_slicing.py -> h5py-3.17.0.dev0/benchmarks
+copying benchmarks/benchmarks.py -> h5py-3.17.0.dev0/benchmarks
+copying docs/Makefile -> h5py-3.17.0.dev0/docs
+copying docs/build.rst -> h5py-3.17.0.dev0/docs
+copying docs/conf.py -> h5py-3.17.0.dev0/docs
+copying docs/config.rst -> h5py-3.17.0.dev0/docs
+copying docs/contributing.rst -> h5py-3.17.0.dev0/docs
+copying docs/faq.rst -> h5py-3.17.0.dev0/docs
+copying docs/index.rst -> h5py-3.17.0.dev0/docs
+copying docs/licenses.rst -> h5py-3.17.0.dev0/docs
+copying docs/mpi.rst -> h5py-3.17.0.dev0/docs
+copying docs/quick.rst -> h5py-3.17.0.dev0/docs
+copying docs/refs.rst -> h5py-3.17.0.dev0/docs
+copying docs/related_projects.rst -> h5py-3.17.0.dev0/docs
+copying docs/release_guide.rst -> h5py-3.17.0.dev0/docs
+copying docs/requirements-rtd.txt -> h5py-3.17.0.dev0/docs
+copying docs/special.rst -> h5py-3.17.0.dev0/docs
+copying docs/strings.rst -> h5py-3.17.0.dev0/docs
+copying docs/swmr.rst -> h5py-3.17.0.dev0/docs
+copying docs/threads.rst -> h5py-3.17.0.dev0/docs
+copying docs/vds.rst -> h5py-3.17.0.dev0/docs
+copying docs/high/attr.rst -> h5py-3.17.0.dev0/docs/high
+copying docs/high/dataset.rst -> h5py-3.17.0.dev0/docs/high
+copying docs/high/dims.rst -> h5py-3.17.0.dev0/docs/high
+copying docs/high/file.rst -> h5py-3.17.0.dev0/docs/high
+copying docs/high/group.rst -> h5py-3.17.0.dev0/docs/high
+copying docs/high/lowlevel.rst -> h5py-3.17.0.dev0/docs/high
+copying docs/whatsnew/2.0.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/2.1.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/2.10.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/2.2.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/2.3.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/2.4.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/2.5.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/2.6.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/2.7.1.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/2.7.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/2.8.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/2.9.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/3.0.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/3.1.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/3.10.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/3.11.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/3.12.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/3.13.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/3.14.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/3.15.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/3.16.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/3.2.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/3.3.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/3.4.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/3.5.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/3.6.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/3.7.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/3.8.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/3.9.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs/whatsnew/index.rst -> h5py-3.17.0.dev0/docs/whatsnew
+copying docs_api/Makefile -> h5py-3.17.0.dev0/docs_api
+copying docs_api/automod.py -> h5py-3.17.0.dev0/docs_api
+copying docs_api/conf.py -> h5py-3.17.0.dev0/docs_api
+copying docs_api/h5.rst -> h5py-3.17.0.dev0/docs_api
+copying docs_api/h5a.rst -> h5py-3.17.0.dev0/docs_api
+copying docs_api/h5ac.rst -> h5py-3.17.0.dev0/docs_api
+copying docs_api/h5d.rst -> h5py-3.17.0.dev0/docs_api
+copying docs_api/h5ds.rst -> h5py-3.17.0.dev0/docs_api
+copying docs_api/h5f.rst -> h5py-3.17.0.dev0/docs_api
+copying docs_api/h5fd.rst -> h5py-3.17.0.dev0/docs_api
+copying docs_api/h5g.rst -> h5py-3.17.0.dev0/docs_api
+copying docs_api/h5i.rst -> h5py-3.17.0.dev0/docs_api
+copying docs_api/h5l.rst -> h5py-3.17.0.dev0/docs_api
+copying docs_api/h5o.rst -> h5py-3.17.0.dev0/docs_api
+copying docs_api/h5p.rst -> h5py-3.17.0.dev0/docs_api
+copying docs_api/h5pl.rst -> h5py-3.17.0.dev0/docs_api
+copying docs_api/h5r.rst -> h5py-3.17.0.dev0/docs_api
+copying docs_api/h5s.rst -> h5py-3.17.0.dev0/docs_api
+copying docs_api/h5t.rst -> h5py-3.17.0.dev0/docs_api
+copying docs_api/h5z.rst -> h5py-3.17.0.dev0/docs_api
+copying docs_api/index.rst -> h5py-3.17.0.dev0/docs_api
+copying docs_api/objects.rst -> h5py-3.17.0.dev0/docs_api
+copying docs_api/_static/.keep -> h5py-3.17.0.dev0/docs_api/_static
+copying examples/bytesio.py -> h5py-3.17.0.dev0/examples
+copying examples/collective_io.py -> h5py-3.17.0.dev0/examples
+copying examples/dataset_concatenation.py -> h5py-3.17.0.dev0/examples
+copying examples/dual_pco_edge.py -> h5py-3.17.0.dev0/examples
+copying examples/eiger_use_case.py -> h5py-3.17.0.dev0/examples
+copying examples/excalibur_detector_modules.py -> h5py-3.17.0.dev0/examples
+copying examples/multiblockslice_interleave.py -> h5py-3.17.0.dev0/examples
+copying examples/multiprocessing_example.py -> h5py-3.17.0.dev0/examples
+copying examples/percival_use_case.py -> h5py-3.17.0.dev0/examples
+copying examples/store_and_retrieve_units_example.py -> h5py-3.17.0.dev0/examples
+copying examples/store_datetimes.py -> h5py-3.17.0.dev0/examples
+copying examples/swmr_inotify_example.py -> h5py-3.17.0.dev0/examples
+copying examples/swmr_multiprocess.py -> h5py-3.17.0.dev0/examples
+copying examples/threading_example.py -> h5py-3.17.0.dev0/examples
+copying examples/vds_simple.py -> h5py-3.17.0.dev0/examples
+copying examples/write-direct-compressed.py -> h5py-3.17.0.dev0/examples
+copying h5py/__init__.py -> h5py-3.17.0.dev0/h5py
+copying h5py/_conv.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/_conv.templ.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/_errors.templ.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/_errors.templ.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/_locks.pxi -> h5py-3.17.0.dev0/h5py
+copying h5py/_npystrings.templ.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/_objects.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/_objects.templ.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/_proxy.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/_proxy.templ.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/_selector.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/api_compat.h -> h5py-3.17.0.dev0/h5py
+copying h5py/api_functions.txt -> h5py-3.17.0.dev0/h5py
+copying h5py/api_types_ext.templ.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/api_types_hdf5.templ.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/h5.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/h5.templ.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/h5a.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/h5a.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/h5ac.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/h5ac.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/h5d.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/h5d.templ.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/h5ds.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/h5ds.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/h5f.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/h5f.templ.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/h5fd.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/h5fd.templ.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/h5g.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/h5g.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/h5i.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/h5i.templ.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/h5l.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/h5l.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/h5o.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/h5o.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/h5p.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/h5p.templ.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/h5pl.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/h5pl.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/h5py_warnings.py -> h5py-3.17.0.dev0/h5py
+copying h5py/h5r.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/h5r.templ.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/h5s.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/h5s.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/h5t.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/h5t.templ.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/h5z.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/h5z.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/ipy_completer.py -> h5py-3.17.0.dev0/h5py
+copying h5py/utils.pxd -> h5py-3.17.0.dev0/h5py
+copying h5py/utils.pyx -> h5py-3.17.0.dev0/h5py
+copying h5py/version.py -> h5py-3.17.0.dev0/h5py
+copying h5py.egg-info/PKG-INFO -> h5py-3.17.0.dev0/h5py.egg-info
+copying h5py.egg-info/SOURCES.txt -> h5py-3.17.0.dev0/h5py.egg-info
+copying h5py.egg-info/dependency_links.txt -> h5py-3.17.0.dev0/h5py.egg-info
+copying h5py.egg-info/requires.txt -> h5py-3.17.0.dev0/h5py.egg-info
+copying h5py.egg-info/top_level.txt -> h5py-3.17.0.dev0/h5py.egg-info
+copying h5py/_hl/__init__.py -> h5py-3.17.0.dev0/h5py/_hl
+copying h5py/_hl/attrs.py -> h5py-3.17.0.dev0/h5py/_hl
+copying h5py/_hl/base.py -> h5py-3.17.0.dev0/h5py/_hl
+copying h5py/_hl/compat.py -> h5py-3.17.0.dev0/h5py/_hl
+copying h5py/_hl/dataset.py -> h5py-3.17.0.dev0/h5py/_hl
+copying h5py/_hl/datatype.py -> h5py-3.17.0.dev0/h5py/_hl
+copying h5py/_hl/dims.py -> h5py-3.17.0.dev0/h5py/_hl
+copying h5py/_hl/files.py -> h5py-3.17.0.dev0/h5py/_hl
+copying h5py/_hl/filters.py -> h5py-3.17.0.dev0/h5py/_hl
+copying h5py/_hl/group.py -> h5py-3.17.0.dev0/h5py/_hl
+copying h5py/_hl/selections.py -> h5py-3.17.0.dev0/h5py/_hl
+copying h5py/_hl/selections2.py -> h5py-3.17.0.dev0/h5py/_hl
+copying h5py/_hl/vds.py -> h5py-3.17.0.dev0/h5py/_hl
+copying h5py/tests/__init__.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/common.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/conftest.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_attribute_create.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_attrs.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_attrs_data.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_base.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_big_endian_file.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_completions.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_dataset.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_dataset_getitem.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_dataset_swmr.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_datatype.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_dimension_scales.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_dims_dimensionproxy.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_dtype.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_errors.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_file.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_file2.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_file_alignment.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_file_image.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_filters.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_group.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_h5.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_h5d_direct_chunk.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_h5f.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_h5o.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_h5p.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_h5pl.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_h5s.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_h5t.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_h5z.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_native_complex.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_npystrings.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_objects.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_ros3.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_run_tests.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_selections.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_slicing.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/test_version.py -> h5py-3.17.0.dev0/h5py/tests
+copying h5py/tests/data_files/__init__.py -> h5py-3.17.0.dev0/h5py/tests/data_files
+copying h5py/tests/data_files/compound-dtype-complex.h5 -> h5py-3.17.0.dev0/h5py/tests/data_files
+copying h5py/tests/data_files/vlen_seq_fillvalue.h5 -> h5py-3.17.0.dev0/h5py/tests/data_files
+copying h5py/tests/data_files/vlen_string_dset.h5 -> h5py-3.17.0.dev0/h5py/tests/data_files
+copying h5py/tests/data_files/vlen_string_dset_utc.h5 -> h5py-3.17.0.dev0/h5py/tests/data_files
+copying h5py/tests/data_files/vlen_string_s390x.h5 -> h5py-3.17.0.dev0/h5py/tests/data_files
+copying h5py/tests/test_vds/__init__.py -> h5py-3.17.0.dev0/h5py/tests/test_vds
+copying h5py/tests/test_vds/test_highlevel_vds.py -> h5py-3.17.0.dev0/h5py/tests/test_vds
+copying h5py/tests/test_vds/test_lowlevel_vds.py -> h5py-3.17.0.dev0/h5py/tests/test_vds
+copying h5py/tests/test_vds/test_virtual_source.py -> h5py-3.17.0.dev0/h5py/tests/test_vds
+copying licenses/hdf5.txt -> h5py-3.17.0.dev0/licenses
+copying licenses/license.txt -> h5py-3.17.0.dev0/licenses
+copying licenses/pytables.txt -> h5py-3.17.0.dev0/licenses
+copying licenses/python.txt -> h5py-3.17.0.dev0/licenses
+copying licenses/stdint.txt -> h5py-3.17.0.dev0/licenses
+copying lzf/LICENSE.txt -> h5py-3.17.0.dev0/lzf
+copying lzf/README.txt -> h5py-3.17.0.dev0/lzf
+copying lzf/example.c -> h5py-3.17.0.dev0/lzf
+copying lzf/lzf_filter.c -> h5py-3.17.0.dev0/lzf
+copying lzf/lzf_filter.h -> h5py-3.17.0.dev0/lzf
+copying lzf/lzf/lzf.h -> h5py-3.17.0.dev0/lzf/lzf
+copying lzf/lzf/lzfP.h -> h5py-3.17.0.dev0/lzf/lzf
+copying lzf/lzf/lzf_c.c -> h5py-3.17.0.dev0/lzf/lzf
+copying lzf/lzf/lzf_d.c -> h5py-3.17.0.dev0/lzf/lzf
+Writing h5py-3.17.0.dev0/setup.cfg
+Creating tar archive
+removing 'h5py-3.17.0.dev0' (and everything under it)
+Successfully built h5py-3.17.0.dev0.tar.gz
+checkreadme: commands[1]> twine check --strict 'dist/*'
+Checking dist/h5py-3.17.0.dev0.tar.gz: [32mPASSED[0m
+checkreadme: OK ✔ in 6.68 seconds
+pre-commit: install_dependency-groups> python -I -m pip install --pre 'pre-commit>=4.2.0'
+pre-commit: freeze> python -Es -c 'import sys; sys.path[:] = filter(None, sys.path); import runpy; runpy.run_module('"'"'pip'"'"', run_name='"'"'__main__'"'"', alter_sys=True)' freeze --all
+pre-commit: cfgv==3.5.0,distlib==0.4.5,filelock==4.6.1,identify==2.6.20,nodeenv==1.12.0,packaging==26.4,pip==26.3.1,platformdirs==4.15.1,pre_commit==4.7.0,python-discovery==1.9.14,PyYAML==6.0.5,virtualenv==21.18.1
+pre-commit: commands[0]> pre-commit run --all-files
+[INFO] Initializing environment for https://github.com/pre-commit/pre-commit-hooks.
+[WARNING] repo `https://github.com/pre-commit/pre-commit-hooks` uses deprecated stage names (commit, push) which will be removed in a future version.  Hint: often `pre-commit autoupdate --repo https://github.com/pre-commit/pre-commit-hooks` will fix this.  if it does not -- consider reporting an issue to that repo.
+[INFO] Initializing environment for https://github.com/zizmorcore/zizmor-pre-commit.
+[INFO] Installing environment for https://github.com/pre-commit/pre-commit-hooks.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+[INFO] Installing environment for https://github.com/zizmorcore/zizmor-pre-commit.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+fix end of files.........................................................Passed
+trim trailing whitespace.................................................Passed
+zizmor...................................................................Passed
+[39m  py311-test-deps: FAIL code 1 (0.18 seconds)
+  py311-test-mindeps: FAIL code 1 (0.01 seconds)
+  py312-test-deps: FAIL code 1 (15.68 seconds)
+  py312-test-mindeps: FAIL code 1 (6.40 seconds)
+  py313-test-deps: FAIL code 1 (7.69 seconds)
+  py313-test-mindeps: FAIL code 1 (6.29 seconds)
+  py313t-test-deps: FAIL code 1 (0.07 seconds)
+  py313t-test-mindeps: FAIL code 1 (0.01 seconds)
+  py314-test-deps: FAIL code 1 (0.01 seconds)
+  py314-test-mindeps: FAIL code 1 (0.01 seconds)
+  py314t-test-deps: FAIL code 1 (0.01 seconds)
+  py314t-test-mindeps: FAIL code 1 (0.01 seconds)
+  py315-test-deps: FAIL code 1 (0.01 seconds)
+  py315-test-mindeps: FAIL code 1 (0.01 seconds)
+  py315t-test-deps: FAIL code 1 (0.01 seconds)
+  py315t-test-mindeps: FAIL code 1 (0.01 seconds)
+  pypy3-test-deps: FAIL code 1 (0.01 seconds)
+  pypy3-test-mindeps: FAIL code 1 (0.01 seconds)
+  nightly: FAIL code 1 (0.01 seconds)
+  py314t-test-concurrency: FAIL code 1 (0.01 seconds)
+  py315t-test-concurrency: FAIL code 1 (0.01 seconds)
+  docs: OK (12.21=setup[7.68]+cmd[4.53] seconds)
+  apidocs: FAIL code 1 (10.97 seconds)
+  checkreadme: OK (6.68=setup[4.19]+cmd[2.28,0.21] seconds)
+  pre-commit: OK (11.19=setup[2.04]+cmd[9.16] seconds)
+  evaluation failed :( (77.50 seconds)
+##runok step 2 exit 1
