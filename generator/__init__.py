@@ -6,10 +6,12 @@ from .core import (
     GeneratorInfraError,
     generate,
     generate_detailed,
+    model_digest,
+    prompt_version,
     settings,
 )
 
 __all__ = [
     "MAX_RETRIES", "MODEL", "PROMPT_VERSION", "GeneratorInfraError",
-    "generate", "generate_detailed", "settings",
+    "generate", "generate_detailed", "model_digest", "prompt_version", "settings",
 ]

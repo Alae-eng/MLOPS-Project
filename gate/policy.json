@@ -4,7 +4,19 @@
   "max_error_rate": 0.1,
   "max_slowdown_on_tie": 1.2,
   "tracks": {
-    "api":    {"metric": "run_pass_rate",      "min": 0.4, "time": "avg_seconds"},
-    "repair": {"metric": "repaired_pass_rate", "min": 0.5, "time": "avg_repair_seconds"}
+    "api": {
+      "metric": "run_pass_rate",
+      "min": 0.4,
+      "time": "avg_seconds"
+    },
+    "repair": {
+      "metric": "repaired_pass_rate",
+      "min": 0.5,
+      "time": "avg_repair_seconds"
+    }
+  },
+  "feedback": {
+    "min_votes": 20,
+    "max_down_rate": 0.5
   }
 }

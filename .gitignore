@@ -8,3 +8,6 @@ __pycache__/
 evaluation/.clones/
 tools/
 evaluation/.runok_cache/
+.claude/
+.gitignore
+feedback/votes.jsonl

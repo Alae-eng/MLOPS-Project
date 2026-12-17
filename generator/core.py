@@ -27,7 +27,9 @@ import yaml
 
 from . import checks, prompts
 
-PROMPT_VERSION = os.environ.get("GENERATOR_PROMPT_VERSION") or prompts.current_version()
+_PINNED_VERSION = os.environ.get("GENERATOR_PROMPT_VERSION")
+PROMPT_VERSION = _PINNED_VERSION or prompts.current_version()   # value at start (scorer run names)
+_START_VERSION = PROMPT_VERSION
 MODEL = os.environ.get("GENERATOR_MODEL", "qwen2.5-coder:3b")
 MAX_RETRIES = int(os.environ.get("GENERATOR_MAX_RETRIES", "3"))
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
@@ -56,10 +58,40 @@ class GeneratorInfraError(RuntimeError):
     """Ollama (or another tool) is unavailable. Not the model's fault."""
 
 
-def settings() -> dict:
+def prompt_version() -> str:
+    """The prompt version to use for this request.
+
+    The env var (an experiment) or a code override (tests) wins. Otherwise
+    prompts/CURRENT is read again on every call, so a rollback (registry or
+    feedback) changes what a running API serves without a restart.
+    """
+    if _PINNED_VERSION:
+        return _PINNED_VERSION
+    if PROMPT_VERSION != _START_VERSION:
+        return PROMPT_VERSION
+    return prompts.current_version()
+
+
+def model_digest(model: str | None = None) -> str | None:
+    """Ollama's sha256 of the model file. A tag like 'qwen2.5-coder:3b' can point to a
+    new file after a re-pull; the digest can't, so it is what makes a run reproducible.
+    None if Ollama can't be reached (never stops a run)."""
+    model = model or MODEL
+    try:
+        resp = requests.get(f"{OLLAMA_URL}/api/tags", timeout=10)
+        resp.raise_for_status()
+        for m in resp.json().get("models", []):
+            if model in (m.get("name"), m.get("model")):
+                return m.get("digest")
+    except (requests.RequestException, ValueError):
+        pass
+    return None
+
+
+def settings(version: str | None = None) -> dict:
     """Everything that defines this generator version, for the registry."""
     return {
-        "prompt_version": PROMPT_VERSION,
+        "prompt_version": version or prompt_version(),
         "model": MODEL,
         "max_retries": MAX_RETRIES,
         "options": dict(OLLAMA_OPTIONS),
@@ -198,7 +230,8 @@ def generate_detailed(detected: dict, max_retries: int | None = None) -> dict:
     """Same as generate(), but also returns every attempt (for debugging/registry)."""
     max_retries = MAX_RETRIES if max_retries is None else max_retries
     facts = _facts(detected)
-    sections = prompts.load(PROMPT_VERSION)
+    version = prompt_version()
+    sections = prompts.load(version)
     if "<<env_rule>>" not in sections["USER"]:
         facts["env_vars"] = {}  # older prompts (v1) can't ask for env vars: don't demand them
     # v3+: the prompt forbids install steps that aren't in the list, so the check enforces it.
@@ -242,7 +275,7 @@ def generate_detailed(detected: dict, max_retries: int | None = None) -> dict:
         "attempts": attempts,
         "seconds": round(time.perf_counter() - start, 2),
         "actionlint_used": checks.find_actionlint() is not None,
-        **settings(),
+        **settings(version),
     }
 
 

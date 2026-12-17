@@ -193,6 +193,8 @@ def main():
     results_file = RESULTS / f"{run_name}.jsonl"
 
     code = code_version()
+    # exact model file (a tag can be re-pulled); the stub generator has none
+    code["model_digest"] = generator.model_digest() if hasattr(generator, "model_digest") else None
     if code["code_dirty"]:
         print("warning: uncommitted code changes: the gate will not accept these results "
               "(commit first, then score)", flush=True)

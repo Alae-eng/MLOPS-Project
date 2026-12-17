@@ -1,5 +1,8 @@
-requests>=2.31
-python-dotenv>=1.0
-pyyaml>=6.0
-packaging>=24.0
-pytest>=8.0
+# Exact versions, so every run (local, Docker, GitHub Actions) uses the same code.
+# These are the versions the registered experiments were run with (Python 3.11).
+# To upgrade: change a line, run pytest, commit.
+requests==2.33.1
+python-dotenv==1.2.2
+pyyaml==6.0.3
+packaging==26.1
+pytest==8.3.4

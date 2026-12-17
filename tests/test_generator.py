@@ -299,3 +299,31 @@ def test_joined_commands_are_split_by_the_fallback(monkeypatch):
     assert r["ok"] and r["template_fallback"]
     assert [s.get("run") for s in yaml.safe_load(r["text"])["jobs"]["test"]["steps"] if "run" in s] == \
         ["pip install -r requirements.txt", "pytest"]
+
+
+def test_prompt_version_follows_current_file(monkeypatch):
+    """A rollback rewrites prompts/CURRENT: the running generator must follow it."""
+    from generator import prompts as prompts_mod
+    monkeypatch.setattr(gen_mod, "_PINNED_VERSION", None)
+    monkeypatch.setattr(gen_mod, "PROMPT_VERSION", gen_mod._START_VERSION)
+    monkeypatch.setattr(prompts_mod, "current_version", lambda: "v1")
+    assert gen_mod.prompt_version() == "v1"
+    monkeypatch.setattr(prompts_mod, "current_version", lambda: "v3")
+    assert gen_mod.prompt_version() == "v3"
+    monkeypatch.setattr(gen_mod, "_PINNED_VERSION", "v2")          # an experiment pins it
+    assert gen_mod.prompt_version() == "v2"
+
+
+def test_model_digest(monkeypatch):
+    class Resp:
+        def raise_for_status(self): pass
+        def json(self): return {"models": [{"name": "other:1b", "digest": "x"},
+                                           {"name": gen_mod.MODEL, "digest": "abc123"}]}
+    monkeypatch.setattr(gen_mod.requests, "get", lambda *a, **k: Resp())
+    assert gen_mod.model_digest() == "abc123"
+    assert gen_mod.model_digest("missing:7b") is None
+
+    def down(*a, **k):
+        raise gen_mod.requests.ConnectionError("no ollama")
+    monkeypatch.setattr(gen_mod.requests, "get", down)
+    assert gen_mod.model_digest() is None          # never stops a run
